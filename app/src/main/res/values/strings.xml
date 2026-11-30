@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Notes</string>
+    <string name="alias_notes">Notes</string>
+    <string name="alias_calc">Calculator</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_board">Board</string>
+    <string name="tab_settings">Settings</string>
+    <string name="chats_title">Chats</string>
+    <string name="chats_empty">No chats yet. Adding people in person will arrive in a later version.</string>
+    <string name="board_title">Board</string>
+    <string name="board_empty">Announcements from your groups will appear here.</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_disguise">App name and icon</string>
+    <string name="settings_disguise_hint">Changes how the app looks on your home screen. Some launchers take a few seconds to refresh.</string>
+    <string name="disguise_notes">Notes</string>
+    <string name="disguise_calc">Calculator</string>
+    <string name="settings_about">About this version</string>
+    <string name="about_body">This is an early test version. It has not been independently reviewed and must not replace tools such as Briar or Signal when your safety is at risk. Nothing is stored or sent yet.</string>
+</resources>

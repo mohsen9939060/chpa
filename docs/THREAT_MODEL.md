@@ -1,0 +1,57 @@
+# Threat Model (v0.1, Step 0)
+
+This document is updated every step. It states what we try to protect, against whom,
+and what we explicitly do **not** protect against.
+
+## Assets
+
+1. Users' physical safety and freedom.
+2. Message content and the social graph (who talks to whom, who is in which cell).
+3. Meeting information (time and place announcements) before it is public.
+4. The developer's safety. The developer works under their own, real GitHub account (decision: private repo, nothing shared until the app is final, delete the repo if in danger, make it public only if safe).
+
+## Adversary
+
+A state that controls domestic ISPs and servers. Assumed capabilities:
+
+- Deep packet inspection, blocking of IPs, domains and protocols, throttling.
+- Running or seizing any central server; legal pressure on foreign platforms.
+- Infiltrating groups with fake participants.
+- Seizing and forensically examining phones; coercing owners to unlock them.
+- Traffic analysis on the national network (timing, volume, endpoints).
+- Pressuring or deceiving the developer, and tampering with distributed APKs.
+
+## Out of scope (we cannot defend against these)
+
+- Targeted spyware or zero-day exploits on the phone.
+- A global passive adversary correlating Tor traffic on both ends.
+- Users who reveal information outside the app (screenshots by others, spoken words).
+- Physical coercion that forces a user to hand over real credentials.
+
+## Threats and planned mitigations
+
+| Threat | Planned mitigation | Step | Residual risk |
+|---|---|---|---|
+| Central server seized or blocked | No server; P2P over Tor Onion Services | 3 | Tor itself can be blocked |
+| Tor blocked by DPI | Bridges: obfs4, Snowflake, WebTunnel | 3 | Bridges can be enumerated and blocked |
+| Message content read in transit | E2EE, forward secrecy | 4-5 | Implementation bugs (no audit) |
+| Phone seized, locked | Encrypted DB, key in Android Keystore, PIN | 2 | Weak PIN, hardware attacks |
+| Phone seized, coerced unlock | Duress PIN, panic wipe | 2 | Adversary may suspect a decoy |
+| Screenshots or recent-apps leak | FLAG_SECURE | 2 | Camera pointed at screen |
+| App identified on the phone | Neutral name and icon (activity-alias), no permissions, backups off | 1 (done) | Package name `org.pocketpad.app` and the APK are still findable in system settings |
+| Infiltrators | Invite-only web of trust, minimal metadata | 4, 6, 7 | A trusted member can still leak |
+| Tampered APK | Signed releases, published checksum | 8 | Users must verify; no store review |
+| Developer identified | Private repo, noreply email, no personal data in files, nothing published until final, delete-and-wipe plan (Manual, "Delete or go public") | 0 | Real account is linked to the project; GitHub/Microsoft keep data and deletion does not guarantee erasure |
+
+## Developer risks (honest list)
+
+- GitHub and Actions belong to Microsoft. They can log IPs and disclose repo contents.
+- Using GitHub Secrets for a signing key means GitHub could sign builds in your name.
+  Decision deferred to Step 8 (see ARCHITECTURE.md, D9).
+- Because the account is real, the repo, commits and builds are tied to the developer's identity.
+- Making the repo public publishes the whole history permanently. Check authors and secrets first.
+- Deleting the repo does not guarantee that every copy is gone (backups, caches, clones).
+
+## Non-goals
+
+No media or files. No features that facilitate violence or harm to others.

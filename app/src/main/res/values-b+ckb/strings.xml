@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">تێبینیەکان</string>
+    <string name="alias_notes">تێبینیەکان</string>
+    <string name="alias_calc">ژمێرەر</string>
+    <string name="tab_chats">گفتوگۆکان</string>
+    <string name="tab_board">تابلۆ</string>
+    <string name="tab_settings">ڕێکخستنەکان</string>
+    <string name="chats_title">گفتوگۆکان</string>
+    <string name="chats_empty">هێشتا گفتوگۆیەک نییە. زیادکردنی کەس بە ڕووبەڕوو لە وەشانە داهاتووەکان دێت.</string>
+    <string name="board_title">تابلۆ</string>
+    <string name="board_empty">ڕاگەیاندنەکانی گرووپەکانت لێرە پیشان دەدرێن.</string>
+    <string name="settings_title">ڕێکخستنەکان</string>
+    <string name="settings_language">زمان</string>
+    <string name="settings_theme">ڕووکار</string>
+    <string name="theme_system">وەک سیستەم</string>
+    <string name="theme_light">ڕووناک</string>
+    <string name="theme_dark">تاریک</string>
+    <string name="settings_disguise">ناو و ئایکۆنی ئەپ</string>
+    <string name="settings_disguise_hint">دیمەنی ئەپ لەسەر شاشەی سەرەکی مۆبایل دەگۆڕێت. هەندێک لاونچەر چەند چرکەیەک پێویستیان بە نوێبوونەوە هەیە.</string>
+    <string name="disguise_notes">تێبینیەکان</string>
+    <string name="disguise_calc">ژمێرەر</string>
+    <string name="settings_about">دەربارەی ئەم وەشانە</string>
+    <string name="about_body">ئەمە وەشانێکی تاقیکاری سەرەتاییە. هێشتا کەسێکی سەربەخۆ نەیپشکنیوە و کاتێک ئاسایشت لە مەترسیدایە نابێت جێگەی ئامرازێکی وەک Briar یان Signal بگرێتەوە. هێشتا هیچ شتێک هەڵناگیرێت یان نانێردرێت.</string>
+</resources>

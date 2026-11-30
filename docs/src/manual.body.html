@@ -1,0 +1,423 @@
+<!-- Manual content. Every text block exists in three languages via data-l="en|fa|ckb".
+     Edit this file, then run: python3 tools/build_docs_html.py -->
+<div class="hero">
+  <h1 data-l="en">chpa manual</h1>
+  <h1 data-l="fa">راهنمای chpa</h1>
+  <h1 data-l="ckb">ڕێنمایی chpa</h1>
+  <p data-l="en">Everything you need to set the project up, build it and test it on a phone, safely and for free. Read it once, then keep it as a reference.</p>
+  <p data-l="fa">همهٔ چیزهایی که برای راه‌اندازی، ساخت و تست پروژه روی گوشی لازم است، امن و رایگان. یک بار بخوان، بعد به‌عنوان مرجع نگهش دار.</p>
+  <p data-l="ckb">هەموو ئەو شتانەی بۆ ڕێکخستن، دروستکردن و تاقیکردنەوەی پرۆژەکە لەسەر مۆبایل پێویستن، پارێزراو و بێبەرامبەر. یەک جار بیخوێنەوە، پاشان وەک سەرچاوە بیپارێزە.</p>
+  <div class="badges">
+    <span class="badge" data-l="en">Steps 0 and 1</span><span class="badge" data-l="fa">مراحل ۰ و ۱</span><span class="badge" data-l="ckb">قۆناغەکانی ٠ و ١</span>
+    <span class="badge">Tor</span>
+    <span class="badge" data-l="en">Zero cost</span><span class="badge" data-l="fa">هزینهٔ صفر</span><span class="badge" data-l="ckb">تێچووی سفر</span>
+    <span class="badge" data-l="en">Not audited</span><span class="badge" data-l="fa">audit نشده</span><span class="badge" data-l="ckb">audit نەکراوە</span>
+  </div>
+  <a class="cta" href="#tools" data-l="en">Start setup</a><a class="cta" href="#tools" data-l="fa">شروع راه‌اندازی</a><a class="cta" href="#tools" data-l="ckb">دەستپێکردنی ڕێکخستن</a>
+  <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#notsecure" data-l="en">What is not safe yet?</a>
+  <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#notsecure" data-l="fa">چه چیزی هنوز امن نیست؟</a>
+  <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#notsecure" data-l="ckb">چی هێشتا پارێزراو نییە؟</a>
+</div>
+
+<!-- ================= Overview ================= -->
+<section id="overview" data-title-en="What this step is" data-title-fa="این مرحله چیست" data-title-ckb="ئەم قۆناغە چییە"
+  data-group-en="Start" data-group-fa="شروع" data-group-ckb="دەستپێک" data-k="threat model architecture layers">
+<h2 data-l="en">What this step is</h2><h2 data-l="fa">این مرحله چیست</h2><h2 data-l="ckb">ئەم قۆناغە چییە</h2>
+<p class="lead" data-l="en">Step 0 prepares the ground: threat model, architecture decisions, repository layout, the build workflow and a simple, private way to keep the code on GitHub. There is no Android code yet; it starts in Step 1.</p>
+<p class="lead" data-l="fa">مرحلهٔ ۰ زمین کار را آماده می‌کند: مدل تهدید، تصمیمات معماری، ساختار ریپو، workflow ساخت و روشی ساده و خصوصی برای نگه‌داشتن کد در GitHub. هنوز کد اندروید وجود ندارد؛ از مرحلهٔ ۱ شروع می‌شود.</p>
+<p class="lead" data-l="ckb">قۆناغی ٠ زەمینەکە ئامادە دەکات: مۆدێلی هەڕەشە، بڕیارەکانی ئەندازیاری، پێکهاتەی ڕیپۆ، workflowـی دروستکردن و ڕێگایەکی سادە و تایبەت بۆ هێشتنەوەی کۆد لە GitHub. هێشتا کۆدی ئەندرۆید نییە؛ لە قۆناغی ١ دەست پێدەکات.</p>
+
+<div class="grid2">
+  <div class="card">
+    <b data-l="en">Included now</b><b data-l="fa">در این مرحله هست</b><b data-l="ckb">لەم قۆناغەدا هەیە</b>
+    <ul data-l="en"><li>Threat model and architecture decisions</li><li>Repository layout and <code>.gitignore</code></li><li>Build workflow with a Gradle cache</li><li>This manual and the docs builder</li></ul>
+    <ul data-l="fa"><li>مدل تهدید و تصمیمات معماری</li><li>ساختار ریپو و <code>.gitignore</code></li><li>workflow ساخت با کش Gradle</li><li>همین راهنما و سازندهٔ مستندات</li></ul>
+    <ul data-l="ckb"><li>مۆدێلی هەڕەشە و بڕیارەکانی ئەندازیاری</li><li>پێکهاتەی ڕیپۆ و <code>.gitignore</code></li><li>workflowـی دروستکردن لەگەڵ cacheـی Gradle</li><li>ئەم ڕێنماییە و دروستکەری بەڵگەکان</li></ul>
+  </div>
+  <div class="card">
+    <b data-l="en">Not yet</b><b data-l="fa">هنوز نیست</b><b data-l="ckb">هێشتا نییە</b>
+    <ul data-l="en"><li>Any Android code (Step 1)</li><li>Encryption and identity (Steps 2 and 4)</li><li>Tor connection (Step 3)</li><li>Release signing (Step 8)</li></ul>
+    <ul data-l="fa"><li>هر کد اندروید (مرحلهٔ ۱)</li><li>رمزنگاری و هویت (مراحل ۲ و ۴)</li><li>اتصال Tor (مرحلهٔ ۳)</li><li>امضای release (مرحلهٔ ۸)</li></ul>
+    <ul data-l="ckb"><li>هەر کۆدێکی ئەندرۆید (قۆناغی ١)</li><li>نهێنیکردن و ناسنامە (قۆناغەکانی ٢ و ٤)</li><li>پەیوەندی Tor (قۆناغی ٣)</li><li>واژۆکردنی release (قۆناغی ٨)</li></ul>
+  </div>
+</div>
+
+<h3 data-l="en">Planned layers (built from Step 2)</h3><h3 data-l="fa">لایه‌های برنامه‌ریزی‌شده (از مرحلهٔ ۲ ساخته می‌شود)</h3><h3 data-l="ckb">چینە پلاندانراوەکان (لە قۆناغی ٢ەوە دروست دەکرێن)</h3>
+<div class="flow">
+  <div class="box"><b data-l="en">UI (Compose)</b><b data-l="fa">رابط (Compose)</b><b data-l="ckb">ڕووکار (Compose)</b><span data-l="en">Screens, theme, languages</span><span data-l="fa">صفحه‌ها، تم و زبان‌ها</span><span data-l="ckb">لاپەڕەکان، ڕووکار و زمانەکان</span></div><div class="arr">←</div>
+  <div class="box"><b data-l="en">App logic</b><b data-l="fa">منطق برنامه</b><b data-l="ckb">لۆژیکی ئەپ</b><span data-l="en">ViewModels and use cases</span><span data-l="fa">ViewModel و use caseها</span><span data-l="ckb">ViewModel و use caseەکان</span></div><div class="arr">←</div>
+  <div class="box"><b data-l="en">Data and crypto</b><b data-l="fa">داده و رمزنگاری</b><b data-l="ckb">داتا و نهێنیکردن</b><span data-l="en">Encrypted database, keys</span><span data-l="fa">پایگاه‌دادهٔ رمزشده، کلیدها</span><span data-l="ckb">داتابەیسی نهێنیکراو، کلیلەکان</span></div><div class="arr">←</div>
+  <div class="box"><b data-l="en">Transport (Tor)</b><b data-l="fa">انتقال (Tor)</b><b data-l="ckb">گواستنەوە (Tor)</b><span data-l="en">Onion Service and bridges</span><span data-l="fa">Onion Service و bridge</span><span data-l="ckb">Onion Service و bridge</span></div>
+</div>
+
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en"><b>Security honesty:</b> this project is not audited. If your life is at risk, use Briar or Signal first. This manual is about working safely on the code; user protections come in later steps.</p>
+  <p data-l="fa"><b>صداقت امنیتی:</b> این پروژه audit نشده است. اگر جانت در خطر است اول از Briar یا Signal استفاده کن. این راهنما دربارهٔ کار امن روی کد است؛ محافظت از کاربران در مراحل بعد می‌آید.</p>
+  <p data-l="ckb"><b>ڕاستگۆیی ئاسایش:</b> ئەم پرۆژەیە audit نەکراوە. ئەگەر گیانت لە مەترسیدایە، سەرەتا Briar یان Signal بەکاربهێنە. ئەم ڕێنماییە دەربارەی کارکردنی پارێزراوە لەسەر کۆدەکە؛ پاراستنی بەکارهێنەران لە قۆناغەکانی دواتر دێت.</p>
+</div></div>
+</section>
+
+<!-- ================= Anonymity ================= -->
+<section id="model" data-title-en="Working model" data-title-fa="روش کار" data-title-ckb="شێوازی کارکردن"
+  data-group-en="Safety" data-group-fa="ایمنی" data-group-ckb="پاراستن" data-k="private public delete plan decision">
+<h2 data-l="en">Working model</h2><h2 data-l="fa">روش کار</h2><h2 data-l="ckb">شێوازی کارکردن</h2>
+<p class="lead" data-l="en">Private first: nothing is shared until the app is final. This is your decision, and these are its consequences.</p>
+<p class="lead" data-l="fa">اول خصوصی: تا وقتی اپ نهایی نشده هیچ چیز پخش نمی‌شود. این تصمیم خودت است و این‌ها پیامدهایش هستند.</p>
+<p class="lead" data-l="ckb">یەکەم تایبەت: تا ئەپەکە کۆتایی نەبێت هیچ شتێک بڵاو ناکرێتەوە. ئەمە بڕیاری خۆتە و ئەمانە دەرەنجامەکانین.</p>
+<ol class="steps">
+  <li>
+    <div class="st" data-l="en"><b>Now: private repository</b>The code lives in a private repo on your own GitHub account. Only you can see it. Builds run on GitHub Actions.</div>
+    <div class="st" data-l="fa"><b>الان: ریپوی خصوصی</b>کد در یک ریپوی private در حساب GitHub خودت است. فقط خودت می‌بینی. ساخت‌ها روی GitHub Actions انجام می‌شود.</div>
+    <div class="st" data-l="ckb"><b>ئێستا: ڕیپۆی تایبەت</b>کۆدەکە لە ڕیپۆیەکی private دایە لەسەر ئەکاونتی GitHubی خۆت. تەنها تۆ دەیبینیت. دروستکردنەکان لەسەر GitHub Actions دەکرێن.</div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Final: build the release</b>When the app is finished and tested, we build the signed APK (Step 8).</div>
+    <div class="st" data-l="fa"><b>نهایی: ساخت نسخهٔ release</b>وقتی اپ کامل و تست شد، APK امضاشده را می‌سازیم (مرحلهٔ ۸).</div>
+    <div class="st" data-l="ckb"><b>کۆتایی: دروستکردنی وەشانی release</b>کاتێک ئەپەکە تەواو و تاقی کرایەوە، APKی واژۆکراو دروست دەکەین (قۆناغی ٨).</div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Then decide</b>If you are safe, make the repo public. If you are in danger, delete it. Both procedures are in the next section.</div>
+    <div class="st" data-l="fa"><b>بعد تصمیم بگیر</b>اگر امن بودی، ریپو را عمومی کن. اگر در خطر بودی، آن را حذف کن. هر دو روش در بخش بعد است.</div>
+    <div class="st" data-l="ckb"><b>پاشان بڕیار بدە</b>ئەگەر پارێزراو بوویت، ڕیپۆکە گشتی بکە. ئەگەر لە مەترسیدا بوویت، بیسڕەوە. هەردوو ڕێگا لە بەشی دواتردایە.</div>
+  </li>
+</ol>
+<ul data-l="en">
+  <li>GitHub knows who you are. The repo, commits and builds are tied to your real account, and GitHub (Microsoft) can see everything and answer legal requests.</li>
+  <li>Keep your real email out of commits by using GitHub's noreply address (set up below). This matters most on the day the repo becomes public, because history is permanent.</li>
+  <li>Never put your real name, phone number or address in code, README or docs.</li>
+  <li>Keep a local copy. Your <code>~/chpa</code> folder and the step ZIPs are your backup, so deleting the repo never loses work.</li>
+  <li>Never commit passwords, tokens or signing keys.</li>
+</ul>
+<ul data-l="fa">
+  <li>GitHub می‌داند تو کیستی. ریپو، کامیت‌ها و ساخت‌ها به حساب واقعی‌ات وصل‌اند و GitHub (مایکروسافت) همه چیز را می‌بیند و می‌تواند به درخواست‌های قانونی پاسخ دهد.</li>
+  <li>ایمیل واقعی‌ات را با آدرس noreply خود GitHub (در بخش‌های بعد تنظیم می‌شود) از کامیت‌ها دور نگه دار. این مهم‌ترین موضوع روزی است که ریپو عمومی می‌شود، چون تاریخچه ماندگار است.</li>
+  <li>هرگز نام واقعی، شمارهٔ تلفن یا آدرس را در کد، README یا مستندات ننویس.</li>
+  <li>یک نسخهٔ محلی نگه دار. پوشهٔ <code>~/chpa</code> و ZIPهای مراحل پشتیبان توست؛ پس حذف ریپو هیچ کاری را از بین نمی‌برد.</li>
+  <li>هرگز رمز، توکن یا کلید امضا را commit نکن.</li>
+</ul>
+<ul data-l="ckb">
+  <li>GitHub دەزانێت تۆ کێیت. ڕیپۆ، commitەکان و دروستکردنەکان بە ئەکاونتی ڕاستەقینەتەوە بەستراون و GitHub (مایکرۆسۆفت) هەموو شتێک دەبینێت و دەتوانێت وەڵامی داواکاری یاسایی بداتەوە.</li>
+  <li>ئیمەیڵی ڕاستەقینەت بە ناونیشانی noreplyی خودی GitHub (لە بەشەکانی دواتر ڕێک دەخرێت) لە commitەکان دووربخەرەوە. ئەمە لە ڕۆژی گشتیکردنی ڕیپۆدا گرنگترینە، چونکە مێژوو بەردەوامە.</li>
+  <li>هەرگیز ناوی ڕاستەقینە، ژمارەی مۆبایل یان ناونیشان لە کۆد، README یان بەڵگەکاندا مەنووسە.</li>
+  <li>کۆپییەکی ناوخۆیی بهێڵەرەوە. بوخچەی <code>~/chpa</code> و ZIPـی قۆناغەکان پشتگیری تۆن؛ بۆیە سڕینەوەی ڕیپۆ هیچ کارێک لەناو نابات.</li>
+  <li>هەرگیز تێپەڕەوشە، token یان کلیلی واژۆ commit مەکە.</li>
+</ul>
+<div class="callout bad"><span class="ic">!</span><div>
+  <p data-l="en">Deleting the repo is not a guarantee of erasure. Copies, caches and backups can remain outside your control. If you are in real danger, delete early rather than late, and also remove local copies and sign out (see the next section).</p>
+  <p data-l="fa">حذف ریپو تضمین پاک‌شدن کامل نیست. کپی‌ها، کش‌ها و پشتیبان‌ها ممکن است خارج از کنترل تو بمانند. اگر واقعاً در خطری، زود حذف کن نه دیر، و کپی‌های محلی را هم پاک کن و از حساب خارج شو (بخش بعد).</p>
+  <p data-l="ckb">سڕینەوەی ڕیپۆ بەڵێنی سڕینەوەی تەواو نییە. کۆپی، cache و باکئەپەکان لەوانەیە لە دەرەوەی کۆنترۆڵی تۆ بمێننەوە. ئەگەر بەڕاستی لە مەترسیدایت، زوو بیسڕەوە نەک درەنگ، و کۆپییە ناوخۆییەکانیش بسڕەوە و لە ئەکاونت بێرە دەرەوە (بەشی دواتر).</p>
+</div></div>
+</section>
+<section id="exit" data-title-en="Delete or go public" data-title-fa="حذف یا عمومی‌کردن" data-title-ckb="سڕینەوە یان گشتیکردن"
+  data-group-en="Safety" data-group-fa="ایمنی" data-group-ckb="پاراستن" data-k="delete public emergency license history">
+<h2 data-l="en">Delete or go public</h2><h2 data-l="fa">حذف یا عمومی‌کردن</h2><h2 data-l="ckb">سڕینەوە یان گشتیکردن</h2>
+<h3 data-l="en">If you are in danger: delete</h3><h3 data-l="fa">اگر در خطری: حذف کن</h3><h3 data-l="ckb">ئەگەر لە مەترسیدایت: بیسڕەوە</h3>
+<ol class="steps">
+  <li>
+    <div class="st" data-l="en"><b>Delete the repository</b>Replace USERNAME. The first command asks GitHub for permission to delete. The web way is Settings, Danger Zone, Delete this repository.</div>
+    <div class="st" data-l="fa"><b>ریپو را حذف کن</b>USERNAME را عوض کن. دستور اول از GitHub اجازهٔ حذف می‌گیرد. راه وب: Settings، بخش Danger Zone، گزینهٔ Delete this repository.</div>
+    <div class="st" data-l="ckb"><b>ڕیپۆکە بسڕەوە</b>USERNAME بگۆڕە. فەرمانی یەکەم لە GitHub مۆڵەتی سڕینەوە دەخوازێت. ڕێگای وێب: Settings، بەشی Danger Zone، Delete this repository.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>gh auth refresh -h github.com -s delete_repo
+gh repo delete USERNAME/chpa --yes</code></pre></div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Remove local copies</b>Delete the project folder and the ZIPs. Full-disk encryption protects deleted files far better than any delete command.</div>
+    <div class="st" data-l="fa"><b>کپی‌های محلی را پاک کن</b>پوشهٔ پروژه و ZIPها را حذف کن. رمزگذاری کل دیسک از فایل‌های حذف‌شده خیلی بهتر از هر دستور حذف محافظت می‌کند.</div>
+    <div class="st" data-l="ckb"><b>کۆپییە ناوخۆییەکان بسڕەوە</b>بوخچەی پرۆژە و ZIPەکان بسڕەوە. نهێنیکردنی تەواوی دیسک لە هەر فەرمانێکی سڕینەوە باشتر فایلە سڕاوەکان دەپارێزێت.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>rm -rf ~/chpa /tmp/chpa-new ~/Downloads/chpa-step-*.zip</code></pre></div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Sign out and revoke access</b>Log out of <code>gh</code>, then in GitHub open Settings, Applications and revoke "GitHub CLI". Uninstall the app and delete APK files from your phone.</div>
+    <div class="st" data-l="fa"><b>خارج شو و دسترسی را لغو کن</b>از <code>gh</code> خارج شو، بعد در GitHub به Settings، بخش Applications برو و «GitHub CLI» را revoke کن. برنامه را از گوشی پاک کن و فایل‌های APK را حذف کن.</div>
+    <div class="st" data-l="ckb"><b>بچۆ دەرەوە و دەستڕاگەیشتن هەڵوەشێنەوە</b>لە <code>gh</code> بچۆ دەرەوە، پاشان لە GitHub بچۆ Settings، بەشی Applications و «GitHub CLI» revoke بکە. ئەپەکە لە مۆبایل بسڕەوە و فایلەکانی APK بسڕەوە.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>gh auth logout</code></pre></div>
+  </li>
+</ol>
+<h3 data-l="en">If you are safe: go public</h3><h3 data-l="fa">اگر امن هستی: عمومی کن</h3><h3 data-l="ckb">ئەگەر پارێزراویت: گشتی بکە</h3>
+<p data-l="en">Making a repo public publishes its whole history. Check each item first.</p>
+<p data-l="fa">عمومی‌کردن ریپو کل تاریخچه‌اش را منتشر می‌کند. اول هر مورد را بررسی کن.</p>
+<p data-l="ckb">گشتیکردنی ڕیپۆ هەموو مێژووەکەی بڵاو دەکاتەوە. سەرەتا هەر خاڵێک بپشکنە.</p>
+<div class="cl" data-cl="public">
+  <div class="cl-head"><b data-l="en">Before going public</b><b data-l="fa">قبل از عمومی‌کردن</b><b data-l="ckb">پێش گشتیکردن</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="p1"><span><span data-l="en">The app is finished and every step checklist passed.</span><span data-l="fa">اپ کامل است و چک‌لیست همهٔ مراحل پاس شده.</span><span data-l="ckb">ئەپەکە تەواوە و پشکنینی هەموو قۆناغەکان تێپەڕیوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="p2"><span><span data-l="en">The author list shows only your username and the noreply email (command below).</span><span data-l="fa">فهرست نویسندگان فقط نام کاربری و ایمیل noreply تو را نشان می‌دهد (دستور زیر).</span><span data-l="ckb">لیستی نووسەرەکان تەنها ناوی بەکارهێنەر و ئیمەیڵی noreplyی تۆ نیشان دەدات (فەرمانی خوارەوە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="p3"><span><span data-l="en">No passwords, tokens, keystores or personal data in the files or the history.</span><span data-l="fa">هیچ رمز، توکن، keystore یا اطلاعات شخصی در فایل‌ها و تاریخچه نیست.</span><span data-l="ckb">هیچ تێپەڕەوشە، token، keystore یان زانیاری کەسی لە فایلەکان و مێژووەکەدا نییە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="p4"><span><span data-l="en">A license is chosen and a <code>LICENSE</code> file is added (we decide this together).</span><span data-l="fa">لایسنس انتخاب شده و فایل <code>LICENSE</code> اضافه شده (با هم تصمیم می‌گیریم).</span><span data-l="ckb">مۆڵەتنامەیەک هەڵبژێردراوە و فایلی <code>LICENSE</code> زیاد کراوە (پێکەوە بڕیار دەدەین).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="p5"><span><span data-l="en">The README states the limitations and says the app is not audited (use Briar or Signal when in danger).</span><span data-l="fa">README محدودیت‌ها را می‌گوید و اعلام می‌کند اپ audit نشده (در خطر از Briar یا Signal استفاده کن).</span><span data-l="ckb">README سنوورەکان دەڵێت و ڕایدەگەیەنێت ئەپەکە audit نەکراوە (لە مەترسیدا Briar یان Signal بەکاربهێنە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="p6"><span><span data-l="en">You chose: publish the full history, or a fresh repo with one clean first commit (safer if you have any doubt).</span><span data-l="fa">انتخاب کرده‌ای: انتشار کل تاریخچه، یا یک ریپوی تازه با یک کامیت اول تمیز (اگر کمی شک داری امن‌تر است).</span><span data-l="ckb">هەڵتبژاردووە: بڵاوکردنەوەی هەموو مێژوو، یان ڕیپۆیەکی نوێ بە یەک commitی یەکەمی پاک (ئەگەر کەمێک گومانت هەیە پارێزراوترە).</span></span></label>
+</div>
+<div class="codewrap"><pre data-lang="bash"><code>git log --format='%an | %ae' | sort -u
+git grep -niE 'password|secret|token|api[_-]?key' -- . ':!docs'
+gh repo edit USERNAME/chpa --visibility public --accept-visibility-change-consequences</code></pre></div>
+<div class="callout note"><span class="ic">i</span><div>
+  <p data-l="en">Public repos get free Actions minutes (I believe without a monthly cap, but check GitHub's current pricing page). Only run the last command when every box above is ticked.</p>
+  <p data-l="fa">ریپوهای عمومی دقیقهٔ Actions رایگان دارند (فکر می‌کنم بدون سقف ماهانه، ولی صفحهٔ قیمت‌گذاری فعلی GitHub را ببین). دستور آخر را فقط وقتی بزن که همهٔ موارد بالا تیک خورده باشند.</p>
+  <p data-l="ckb">ڕیپۆ گشتییەکان خولەکی Actionsی بێبەرامبەریان هەیە (پێم وایە بێ سنووری مانگانە، بەڵام پەڕەی نرخی ئێستای GitHub ببینە). فەرمانی کۆتایی تەنها کاتێک بکە کە هەموو خاڵەکانی سەرەوە نیشانە کرابن.</p>
+</div></div>
+</section>
+
+
+<!-- ================= Tools ================= -->
+<section id="tools" data-title-en="Install tools" data-title-fa="نصب ابزارها" data-title-ckb="دامەزراندنی ئامرازەکان"
+  data-group-en="Setup" data-group-fa="راه‌اندازی" data-group-ckb="ڕێکخستن" data-k="apt git gh ubuntu">
+<h2 data-l="en">Install tools</h2><h2 data-l="fa">نصب ابزارها</h2><h2 data-l="ckb">دامەزراندنی ئامرازەکان</h2>
+<p class="lead" data-l="en">On Ubuntu, in a terminal. Git keeps the history; the GitHub CLI (<code>gh</code>) signs you in and talks to GitHub, so there are no SSH keys to manage.</p>
+<p class="lead" data-l="fa">روی Ubuntu و در ترمینال. Git تاریخچه را نگه می‌دارد؛ GitHub CLI (<code>gh</code>) تو را وارد می‌کند و با GitHub ارتباط می‌گیرد، پس نیازی به مدیریت کلید SSH نیست.</p>
+<p class="lead" data-l="ckb">لەسەر Ubuntu و لە تێرمینال. Git مێژوو دەپارێزێت؛ GitHub CLI (<code>gh</code>) دەتخاتە ژوورەوە و لەگەڵ GitHub قسە دەکات، بۆیە پێویست بە بەڕێوەبردنی کلیلی SSH نییە.</p>
+<div class="codewrap"><pre data-lang="bash"><code>sudo apt update
+sudo apt install -y git gh zip unzip rsync adb python3-markdown
+git --version
+gh --version</code></pre></div>
+<p data-l="en">If <code>gh</code> is not found, tell me and I will give the official install method.</p>
+<p data-l="fa">اگر <code>gh</code> پیدا نشد، به من بگو تا روش نصب رسمی را بدهم.</p>
+<p data-l="ckb">ئەگەر <code>gh</code> نەدۆزرایەوە، پێم بڵێ تا ڕێگای دامەزراندنی فەرمی بدەمێ.</p>
+</section>
+
+<!-- ================= Account ================= -->
+<section id="account" data-title-en="Your GitHub account and Git identity" data-title-fa="حساب GitHub و هویت Git" data-title-ckb="ئەکاونتی GitHub و ناسنامەی Git"
+  data-group-en="Setup" data-group-fa="راه‌اندازی" data-group-ckb="ڕێکخستن" data-k="github 2fa noreply email git config">
+<h2 data-l="en">Your GitHub account and Git identity</h2><h2 data-l="fa">حساب GitHub و هویت Git</h2><h2 data-l="ckb">ئەکاونتی GitHub و ناسنامەی Git</h2>
+<ol class="steps">
+  <li>
+    <div class="st" data-l="en"><b>Turn on 2FA</b>Settings, Password and authentication. Use an authenticator app and keep the recovery codes offline, never in the repo.</div>
+    <div class="st" data-l="fa"><b>2FA را فعال کن</b>Settings، بخش Password and authentication. از یک اپ authenticator استفاده کن و کدهای بازیابی را آفلاین نگه دار، نه داخل ریپو.</div>
+    <div class="st" data-l="ckb"><b>2FA چالاک بکە</b>Settings، بەشی Password and authentication. ئەپی authenticator بەکاربهێنە و کۆدەکانی گەڕانەوە بە ئۆفلاین هەڵبگرە، نەک لە ڕیپۆدا.</div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Hide your real email</b>Settings, Emails: tick "Keep my email addresses private" and "Block command line pushes that expose my email". Note the noreply address on that page; it looks like <code>ID+USERNAME@users.noreply.github.com</code>.</div>
+    <div class="st" data-l="fa"><b>ایمیل واقعی را پنهان کن</b>Settings، بخش Emails: گزینه‌های «Keep my email addresses private» و «Block command line pushes that expose my email» را فعال کن. آدرس noreply همان صفحه را یادداشت کن؛ شکلش <code>ID+USERNAME@users.noreply.github.com</code> است.</div>
+    <div class="st" data-l="ckb"><b>ئیمەیڵی ڕاستەقینە بشارەوە</b>Settings، بەشی Emails: هەڵبژاردەکانی «Keep my email addresses private» و «Block command line pushes that expose my email» چالاک بکە. ناونیشانی noreplyی هەمان پەڕە تۆمار بکە؛ شێوەکەی <code>ID+USERNAME@users.noreply.github.com</code> ە.</div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Tell Git who you are</b>Use your GitHub username (not your real name) and the noreply address. Replace the placeholders.</div>
+    <div class="st" data-l="fa"><b>به Git بگو تو کیستی</b>نام کاربری GitHub (نه نام واقعی) و آدرس noreply را بده. جایگزین‌ها را عوض کن.</div>
+    <div class="st" data-l="ckb"><b>بە Git بڵێ تۆ کێیت</b>ناوی بەکارهێنەری GitHub (نەک ناوی ڕاستەقینە) و ناونیشانی noreply بدە. جێگرەوەکان بگۆڕە.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>git config --global user.name "USERNAME"
+git config --global user.email "ID+USERNAME@users.noreply.github.com"
+git config --global init.defaultBranch main</code></pre></div>
+  </li>
+</ol>
+</section>
+
+<!-- ================= SSH ================= -->
+<section id="login" data-title-en="Sign in with the GitHub CLI" data-title-fa="ورود با GitHub CLI" data-title-ckb="چوونەژوورەوە بە GitHub CLI"
+  data-group-en="Setup" data-group-fa="راه‌اندازی" data-group-ckb="ڕێکخستن" data-k="gh auth login token browser">
+<h2 data-l="en">Sign in with the GitHub CLI</h2><h2 data-l="fa">ورود با GitHub CLI</h2><h2 data-l="ckb">چوونەژوورەوە بە GitHub CLI</h2>
+<ol class="steps">
+  <li>
+    <div class="st" data-l="en"><b>Start the login</b>Choose GitHub.com, then HTTPS, then "Yes" to authenticate Git, then "Login with a web browser". Copy the one-time code, press Enter, and confirm in the browser.</div>
+    <div class="st" data-l="fa"><b>ورود را شروع کن</b>GitHub.com، بعد HTTPS، بعد «Yes» برای احراز هویت Git، بعد «Login with a web browser» را انتخاب کن. کد یک‌بارمصرف را کپی کن، Enter بزن و در مرورگر تأیید کن.</div>
+    <div class="st" data-l="ckb"><b>چوونەژوورەوە دەستپێبکە</b>GitHub.com، پاشان HTTPS، پاشان «Yes» بۆ ناسینەوەی Git، پاشان «Login with a web browser» هەڵبژێرە. کۆدی یەکجاری کۆپی بکە، Enter بکە و لە وێبگەڕ پەسەندی بکە.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>gh auth login</code></pre></div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Check it worked</b>You should see your username and "Logged in".</div>
+    <div class="st" data-l="fa"><b>بررسی کن کار کرد</b>باید نام کاربری‌ات و عبارت «Logged in» را ببینی.</div>
+    <div class="st" data-l="ckb"><b>بپشکنە کاری کردووە</b>دەبێت ناوی بەکارهێنەرەکەت و «Logged in» ببینیت.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>gh auth status</code></pre></div>
+  </li>
+</ol>
+<div class="callout note"><span class="ic">i</span><div>
+  <p data-l="en">The login token is stored on this computer. <code>gh auth logout</code> removes it. Use full-disk encryption on this machine.</p>
+  <p data-l="fa">توکن ورود روی همین کامپیوتر ذخیره می‌شود. <code>gh auth logout</code> آن را پاک می‌کند. روی این کامپیوتر رمزگذاری کل دیسک را فعال نگه دار.</p>
+  <p data-l="ckb">tokenی چوونەژوورەوە لەسەر ئەم کۆمپیوتەرە هەڵدەگیرێت. <code>gh auth logout</code> دەیسڕێتەوە. لەسەر ئەم کۆمپیوتەرە نهێنیکردنی تەواوی دیسک چالاک بهێڵەرەوە.</p>
+</div></div>
+</section>
+
+<!-- ================= Repo ================= -->
+<section id="repo" data-title-en="Create the private repo and push" data-title-fa="ساخت ریپوی خصوصی و اولین push" data-title-ckb="دروستکردنی ڕیپۆی تایبەت و یەکەم push"
+  data-group-en="Setup" data-group-fa="راه‌اندازی" data-group-ckb="ڕێکخستن" data-k="repository push remote origin first commit">
+<h2 data-l="en">Create the private repo and push</h2><h2 data-l="fa">ساخت ریپوی خصوصی و اولین push</h2><h2 data-l="ckb">دروستکردنی ڕیپۆی تایبەت و یەکەم push</h2>
+<ol class="steps">
+  <li>
+    <div class="st" data-l="en"><b>Unpack the project (first time only)</b>This creates the folder <code>~/chpa</code> in your home directory.</div>
+    <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>این کار پوشهٔ <code>~/chpa</code> را در پوشهٔ خانه می‌سازد.</div>
+    <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ئەمە بوخچەی <code>~/chpa</code> لە بوخچەی ماڵەوە دروست دەکات.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>unzip -q ~/Downloads/chpa-step-01b.zip -d ~</code></pre></div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
+    <div class="st" data-l="fa"><b>اولین commit را بساز</b>commit یعنی ذخیرهٔ یک نسخه از پروژه.</div>
+    <div class="st" data-l="ckb"><b>یەکەم commit دروست بکە</b>commit واتە هەڵگرتنی وێنەیەک لە پرۆژەکە.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>cd ~/chpa
+git init -b main
+git add -A
+git commit -m "Step 01: Android skeleton"</code></pre></div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Create the private repo and push</b>One command creates the repository on GitHub as private and uploads your commit.</div>
+    <div class="st" data-l="fa"><b>ریپوی خصوصی را بساز و push کن</b>یک دستور ریپو را در GitHub به‌صورت private می‌سازد و commit تو را آپلود می‌کند.</div>
+    <div class="st" data-l="ckb"><b>ڕیپۆی تایبەت دروست بکە و push بکە</b>یەک فەرمان ڕیپۆکە لە GitHub وەک private دروست دەکات و commitـەکەت بار دەکات.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>gh repo create chpa --private --source=. --remote=origin --push</code></pre></div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Confirm it is private</b>The answer must be PRIVATE.</div>
+    <div class="st" data-l="fa"><b>مطمئن شو خصوصی است</b>جواب باید PRIVATE باشد.</div>
+    <div class="st" data-l="ckb"><b>دڵنیابەرەوە تایبەتە</b>وەڵامەکە دەبێت PRIVATE بێت.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>gh repo view --json visibility</code></pre></div>
+  </li>
+</ol>
+</section>
+
+<!-- ================= Cycle ================= -->
+<section id="cycle" data-title-en="Update cycle (every step)" data-title-fa="چرخهٔ به‌روزرسانی (هر مرحله)" data-title-ckb="خولی نوێکردنەوە (هەموو قۆناغێک)"
+  data-group-en="Daily use" data-group-fa="استفادهٔ روزانه" data-group-ckb="بەکارهێنانی ڕۆژانە" data-k="zip rsync unzip commit push update gh run watch">
+<h2 data-l="en">Update cycle (every step)</h2><h2 data-l="fa">چرخهٔ به‌روزرسانی (هر مرحله)</h2><h2 data-l="ckb">خولی نوێکردنەوە (هەموو قۆناغێک)</h2>
+<p class="lead" data-l="en">Each step delivers a full project ZIP. Unpack it elsewhere and sync it into <code>~/chpa</code> while keeping the hidden <code>.git</code> folder. Then commit and push like any normal project.</p>
+<p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>~/chpa</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
+<p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>~/chpa</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
+<div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-02.zip -d /tmp/chpa-new
+rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ ~/chpa/
+cd ~/chpa
+git add -A
+git status --short       # review what changed
+git commit -m "Step 02: short description"
+git push
+gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en"><code>--delete</code> removes files that are absent from the new version. Never keep keystores or other personal files inside <code>~/chpa</code>.</p>
+  <p data-l="fa"><code>--delete</code> فایل‌هایی را که در نسخهٔ جدید نیستند پاک می‌کند. هرگز keystore یا فایل شخصی دیگر را داخل <code>~/chpa</code> نگه نداشته باش.</p>
+  <p data-l="ckb"><code>--delete</code> ئەو فایلانە دەسڕێتەوە کە لە وەشانی نوێ نین. هەرگیز keystore یان فایلی کەسیی تر لەناو <code>~/chpa</code> مەهێڵەرەوە.</p>
+</div></div>
+</section>
+
+<!-- ================= APK ================= -->
+<section id="apk" data-title-en="Getting the APK, minutes limit" data-title-fa="دریافت APK و سقف دقیقه‌ها" data-title-ckb="وەرگرتنی APK و سنووری خولەکەکان"
+  data-group-en="Daily use" data-group-fa="استفادهٔ روزانه" data-group-ckb="بەکارهێنانی ڕۆژانە" data-k="actions artifact minutes quota build">
+<h2 data-l="en">Getting the APK, minutes limit</h2><h2 data-l="fa">دریافت APK و سقف دقیقه‌ها</h2><h2 data-l="ckb">وەرگرتنی APK و سنووری خولەکەکان</h2>
+<ul data-l="en">
+  <li>After a push: GitHub, Actions tab, latest run, Artifacts, <code>debug-apk</code>. Artifacts are kept for 7 days.</li>
+  <li>Until Step 1 there is no Android code, so the workflow finishes green without building anything. That is expected.</li>
+  <li>The workflow skips pushes that only change docs or Markdown, and cancels older runs, to save minutes.</li>
+</ul>
+<ul data-l="fa">
+  <li>بعد از push: GitHub، تب Actions، آخرین run، بخش Artifacts، فایل <code>debug-apk</code>. Artifactها ۷ روز نگه داشته می‌شوند.</li>
+  <li>تا مرحلهٔ ۱ کد اندروید وجود ندارد، پس workflow بدون ساخت چیزی سبز تمام می‌شود. این طبیعی است.</li>
+  <li>workflow پوش‌هایی را که فقط docs یا Markdown را تغییر می‌دهند نادیده می‌گیرد و runهای قدیمی را لغو می‌کند تا دقیقه ذخیره شود.</li>
+</ul>
+<ul data-l="ckb">
+  <li>دوای push: GitHub، تابی Actions، دوایین run، Artifacts، <code>debug-apk</code>. Artifactەکان ٧ ڕۆژ دەمێننەوە.</li>
+  <li>تا قۆناغی ١ کۆدی ئەندرۆید نییە، بۆیە workflow بێ دروستکردنی هیچ شتێک سەوز تەواو دەبێت. ئەمە ئاساییە.</li>
+  <li>workflow ئەو pushانە دەپەڕێنێت کە تەنها docs یان Markdown دەگۆڕن و runـە کۆنەکان هەڵدەوەشێنێتەوە بۆ پاشەکەوتکردنی خولەک.</li>
+</ul>
+<div class="callout note"><span class="ic">i</span><div>
+  <p data-l="en">Free accounts get a monthly quota of Actions minutes for private repos (I believe 2,000 minutes, but I am not certain it is current). Check it in Settings, Billing and plans, Usage. Do not add a payment card: without one, nothing can be charged.</p>
+  <p data-l="fa">حساب‌های رایگان برای ریپوی private سهمیهٔ ماهانهٔ دقیقهٔ Actions دارند (فکر می‌کنم ۲٬۰۰۰ دقیقه، ولی مطمئن نیستم هنوز همین باشد). در Settings، بخش Billing and plans، قسمت Usage بررسی کن. کارت بانکی ثبت نکن: بدون کارت هیچ مبلغی کم نمی‌شود.</p>
+  <p data-l="ckb">ئەکاونتە بێبەرامبەرەکان بۆ ڕیپۆی private کۆتای مانگانەی خولەکی Actions یان هەیە (پێم وایە ٢٬٠٠٠ خولەک، بەڵام دڵنیا نیم هێشتا هەر ئەوەیە). لە Settings، Billing and plans، Usage بیپشکنە. کارتی بانکی تۆمار مەکە: بێ کارت هیچ پارەیەک ناڕوات.</p>
+</div></div>
+</section>
+
+<!-- ================= Phone ================= -->
+<section id="phone" data-title-en="Build and test on your phone" data-title-fa="ساخت و تست روی گوشی" data-title-ckb="دروستکردن و تاقیکردنەوە لەسەر مۆبایل"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="apk install adb step 1 android test">
+<h2 data-l="en">Build and test on your phone</h2><h2 data-l="fa">ساخت و تست روی گوشی</h2><h2 data-l="ckb">دروستکردن و تاقیکردنەوە لەسەر مۆبایل</h2>
+<p class="lead" data-l="en">Step 1 is an Android skeleton: three empty tabs, three languages, light and dark themes and a changeable name and icon. It cannot send or store anything yet.</p>
+<p class="lead" data-l="fa">مرحلهٔ ۱ یک اسکلت اندروید است: سه تب خالی، سه زبان، تم روشن و تیره و نام و آیکون قابل تغییر. هنوز نمی‌تواند چیزی بفرستد یا ذخیره کند.</p>
+<p class="lead" data-l="ckb">قۆناغی ١ سکێلێتێکی ئەندرۆیدە: سێ تابی بەتاڵ، سێ زمان، ڕووکاری ڕووناک و تاریک و ناو و ئایکۆنی گۆڕاو. هێشتا ناتوانێت هیچ بنێرێت یان هەڵبگرێت.</p>
+<ol class="steps">
+  <li>
+    <div class="st" data-l="en"><b>Push and wait for the build</b>The first build is slow because every dependency is downloaded; later builds use the cache. Open the Actions tab and wait for a green check.</div>
+    <div class="st" data-l="fa"><b>push کن و منتظر ساخت بمان</b>بار اول ساخت کند است چون همهٔ وابستگی‌ها دانلود می‌شوند؛ ساخت‌های بعدی از کش استفاده می‌کنند. تب Actions را باز کن و منتظر تیک سبز بمان.</div>
+    <div class="st" data-l="ckb"><b>push بکە و چاوەڕێی دروستکردن بە</b>یەکەم دروستکردن هێواشە چونکە هەموو پشتبەستراوەکان دادەبەزێن؛ دروستکردنەکانی دواتر cache بەکاردەهێنن. تابی Actions بکەرەوە و چاوەڕێی نیشانەی سەوز بە.</div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>If the build is red</b>Open the failed run, open the red step and copy its last 50 lines. Send them to me and I will fix only the files that are needed. This is the first real build, so a version problem is possible.</div>
+    <div class="st" data-l="fa"><b>اگر ساخت قرمز شد</b>run شکست‌خورده را باز کن، مرحلهٔ قرمز را باز کن و ۵۰ خط آخرش را کپی کن. برای من بفرست تا فقط فایل‌های لازم را اصلاح کنم. این اولین ساخت واقعی است، پس مشکل نسخه‌ها ممکن است.</div>
+    <div class="st" data-l="ckb"><b>ئەگەر دروستکردن سوور بوو</b>runـی شکستخواردوو بکەرەوە، هەنگاوی سوور بکەرەوە و ٥٠ دێڕی کۆتایی کۆپی بکە. بۆم بنێرە تا تەنها ئەو فایلانە ڕاست بکەمەوە کە پێویستن. ئەمە یەکەم دروستکردنی ڕاستەقینەیە، بۆیە کێشەی وەشان دەکرێت.</div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Download the APK</b>List the latest runs, pick the ID of the green one and download the artifact. It contains <code>app-debug.apk</code>. (You can also download it from the run page on GitHub.)</div>
+    <div class="st" data-l="fa"><b>APK را دانلود کن</b>آخرین runها را فهرست کن، ID مربوط به run سبز را بردار و artifact را دانلود کن. داخلش <code>app-debug.apk</code> است. (از صفحهٔ run در GitHub هم می‌شود دانلود کرد.)</div>
+    <div class="st" data-l="ckb"><b>APK دابەزێنە</b>دوایین runەکان لیست بکە، IDی runـی سەوز هەڵبگرە و artifact دابەزێنە. لەناوی <code>app-debug.apk</code> هەیە. (لە پەڕەی run لە GitHub یش دەکرێت دابەزێنرێت.)</div>
+    <div class="codewrap"><pre data-lang="bash"><code>gh run list --limit 3
+gh run download RUN_ID --name debug-apk</code></pre></div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Install it with a cable (adb)</b>Enable Developer options and USB debugging on the phone, connect it, and accept the prompt on the screen.</div>
+    <div class="st" data-l="fa"><b>با کابل نصب کن (adb)</b>در گوشی Developer options و USB debugging را فعال کن، گوشی را وصل کن و پیام روی صفحه را تأیید کن.</div>
+    <div class="st" data-l="ckb"><b>بە کابل دایبمەزرێنە (adb)</b>لە مۆبایل Developer options و USB debugging چالاک بکە، مۆبایلەکە ببەستەرەوە و پەیامی سەر شاشە پەسەند بکە.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>adb devices            # your phone must be listed as "device"
+adb install -r app-debug.apk</code></pre></div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Or copy the file to the phone</b>Open it from a file manager and allow "install unknown apps" for that file manager only.</div>
+    <div class="st" data-l="fa"><b>یا فایل را به گوشی منتقل کن</b>آن را از یک file manager باز کن و اجازهٔ «نصب برنامه‌های ناشناس» را فقط برای همان file manager بده.</div>
+    <div class="st" data-l="ckb"><b>یان فایلەکە بگوازەرەوە بۆ مۆبایل</b>لە file managerـێک بیکەرەوە و ڕێگەی «دامەزراندنی ئەپی نەناسراو» تەنها بۆ ئەو file managerە بدە.</div>
+  </li>
+</ol>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en">Turn USB debugging off again after testing. This version is signed with a debug key and is for testing only; do not share it.</p>
+  <p data-l="fa">بعد از تست، USB debugging را دوباره خاموش کن. این نسخه با کلید debug امضا شده و فقط برای تست است؛ پخشش نکن.</p>
+  <p data-l="ckb">دوای تاقیکردنەوە USB debugging دووبارە بکوژێنەوە. ئەم وەشانە بە کلیلی debug واژۆ کراوە و تەنها بۆ تاقیکردنەوەیە؛ بڵاوی مەکەرەوە.</p>
+</div></div>
+<div class="cl" data-cl="step1">
+  <div class="cl-head"><b data-l="en">Step 1 checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۱</b><b data-l="ckb">پشکنینەکانی قۆناغی ١</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="s1"><span><span data-l="en">The Actions run is green and the APK artifact downloads.</span><span data-l="fa">run در Actions سبز است و artifact مربوط به APK دانلود می‌شود.</span><span data-l="ckb">runـی Actions سەوزە و artifactـی APK دادەبەزێت.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="s2"><span><span data-l="en">The app installs and shows up with the neutral name "Notes".</span><span data-l="fa">برنامه نصب می‌شود و با نام خنثی «یادداشت‌ها / Notes» ظاهر می‌شود.</span><span data-l="ckb">ئەپەکە دادەمەزرێت و بە ناوی نیوترالی «تێبینیەکان / Notes» دەردەکەوێت.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="s3"><span><span data-l="en">The three tabs (Chats, Board, Settings) open without crashing.</span><span data-l="fa">سه تب (گفتگوها، تابلو، تنظیمات) بدون کرش باز می‌شوند.</span><span data-l="ckb">سێ تابەکە (گفتوگۆکان، تابلۆ، ڕێکخستنەکان) بێ کڕاش دەکرێنەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="s4"><span><span data-l="en">Persian and Kurdish are right-to-left and the Kurdish letters ڕ ڵ ێ ۆ ە display correctly; English is left-to-right.</span><span data-l="fa">فارسی و کوردی راست‌به‌چین هستند و حروف کوردی ڕ ڵ ێ ۆ ە درست نمایش داده می‌شوند؛ انگلیسی چپ‌به‌راست است.</span><span data-l="ckb">فارسی و کوردی لە ڕاستەوە بۆ چەپن و پیتەکانی ڕ ڵ ێ ۆ ە دروست پیشان دەدرێن؛ ئینگلیزی لە چەپەوە بۆ ڕاستە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="s5"><span><span data-l="en">Light, dark and follow-system themes all work.</span><span data-l="fa">تم روشن، تیره و مطابق سیستم هر سه کار می‌کنند.</span><span data-l="ckb">ڕووکاری ڕووناک، تاریک و وەک سیستەم هەرسێکیان کار دەکەن.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="s6"><span><span data-l="en">Choosing "Calculator" changes the home-screen name and icon (it may take a few seconds).</span><span data-l="fa">انتخاب «ماشین‌حساب» نام و آیکون صفحهٔ اصلی را عوض می‌کند (ممکن است چند ثانیه طول بکشد).</span><span data-l="ckb">هەڵبژاردنی «ژمێرەر» ناو و ئایکۆنی شاشەی سەرەکی دەگۆڕێت (ڕەنگە چەند چرکەیەک بخایەنێت).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="s7"><span><span data-l="en">Android Settings, Apps, this app, Permissions: no permission is requested.</span><span data-l="fa">تنظیمات اندروید، برنامه‌ها، این برنامه، دسترسی‌ها: هیچ دسترسی درخواست نشده است.</span><span data-l="ckb">ڕێکخستنەکانی ئەندرۆید، ئەپەکان، ئەم ئەپە، مۆڵەتەکان: هیچ مۆڵەتێک داوا نەکراوە.</span></span></label>
+</div>
+</section>
+
+<!-- ================= Checklist ================= -->
+<section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
+  data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
+<h2 data-l="en">Setup checklist</h2><h2 data-l="fa">چک‌لیست راه‌اندازی</h2><h2 data-l="ckb">لیستی پشکنینی ڕێکخستن</h2>
+<p class="lead" data-l="en">Tick each item once it works. Your progress is saved in this browser only.</p>
+<p class="lead" data-l="fa">هر مورد که درست کار کرد تیک بزن. پیشرفتت فقط در همین مرورگر ذخیره می‌شود.</p>
+<p class="lead" data-l="ckb">هەر شتێک کە کاری کرد نیشانەی بکە. پێشکەوتنەکەت تەنها لەم وێبگەڕە هەڵدەگیرێت.</p>
+<div class="cl" data-cl="setup2">
+  <div class="cl-head"><b data-l="en">Setup checks</b><b data-l="fa">بررسی‌های راه‌اندازی</b><b data-l="ckb">پشکنینەکانی ڕێکخستن</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="c1"><span><span data-l="en">This manual opens, and all three languages and both themes work.</span><span data-l="fa">این راهنما باز می‌شود و هر سه زبان و هر دو تم کار می‌کنند.</span><span data-l="ckb">ئەم ڕێنماییە دەکرێتەوە و هەرسێ زمان و هەردوو ڕووکار کار دەکەن.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c2"><span><span data-l="en"><code>gh auth status</code> shows that you are logged in.</span><span data-l="fa"><code>gh auth status</code> نشان می‌دهد وارد شده‌ای.</span><span data-l="ckb"><code>gh auth status</code> نیشان دەدات چوویتە ژوورەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c3"><span><span data-l="en">2FA is on and both email privacy options are on.</span><span data-l="fa">2FA فعال است و هر دو گزینهٔ پنهان‌سازی ایمیل فعال‌اند.</span><span data-l="ckb">2FA چالاکە و هەردوو هەڵبژاردەی شاردنەوەی ئیمەیڵ چالاکن.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c4"><span><span data-l="en">The last commit shows your username and the noreply email, not your real email (command below).</span><span data-l="fa">آخرین commit نام کاربری و ایمیل noreply را نشان می‌دهد، نه ایمیل واقعی‌ات (دستور زیر).</span><span data-l="ckb">دوایین commit ناوی بەکارهێنەر و ئیمەیڵی noreply نیشان دەدات، نەک ئیمەیڵی ڕاستەقینەت (فەرمانی خوارەوە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c5"><span><span data-l="en"><code>gh repo view --json visibility</code> answers PRIVATE.</span><span data-l="fa"><code>gh repo view --json visibility</code> جواب PRIVATE می‌دهد.</span><span data-l="ckb"><code>gh repo view --json visibility</code> وەڵامی PRIVATE دەداتەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c6"><span><span data-l="en">The Actions run is green.</span><span data-l="fa">run در Actions سبز است.</span><span data-l="ckb">runـی Actions سەوزە.</span></span></label>
+</div>
+<div class="codewrap"><pre data-lang="bash"><code>git log -1 --format='%an | %ae'</code></pre></div>
+</section>
+
+<!-- ================= Not secure ================= -->
+<section id="notsecure" data-title-en="What is not safe yet?" data-title-fa="چه چیزی هنوز امن نیست؟" data-title-ckb="چی هێشتا پارێزراو نییە؟"
+  data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="limitations risks github microsoft signing">
+<h2 data-l="en">What is not safe yet?</h2><h2 data-l="fa">چه چیزی هنوز امن نیست؟</h2><h2 data-l="ckb">چی هێشتا پارێزراو نییە؟</h2>
+<div class="callout bad"><span class="ic">!</span><div>
+  <ul data-l="en">
+    <li>Your real account is tied to the project. GitHub and Actions belong to Microsoft; they can see the code and build logs and answer legal requests.</li>
+    <li>If you make the repo public later, its whole history becomes public and permanent. Check it first.</li>
+    <li>Deleting the repo does not guarantee that every copy is gone.</li>
+    <li>If the signing key is stored in GitHub Secrets, GitHub could sign builds in your name. Decided in Step 8.</li>
+    <li>The free Actions quota figure is unverified; check it yourself.</li>
+    <li>Step 1 has no PIN and no screenshot protection yet. The disguise only changes the launcher: the real package name <code>org.pocketpad.app</code> is still visible in system settings.</li>
+    <li>The debug APK is signed with a throwaway debug key and the first CI build is untested, so expect to fix a version problem.</li>
+  </ul>
+  <ul data-l="fa">
+    <li>حساب واقعی تو به پروژه وصل است. GitHub و Actions متعلق به مایکروسافت‌اند؛ کد و لاگ ساخت را می‌بینند و می‌توانند به درخواست‌های قانونی پاسخ دهند.</li>
+    <li>اگر بعداً ریپو را عمومی کنی، کل تاریخچه عمومی و ماندگار می‌شود. اول بررسی کن.</li>
+    <li>حذف ریپو تضمین نمی‌کند همهٔ کپی‌ها از بین بروند.</li>
+    <li>اگر کلید امضا در GitHub Secrets باشد، GitHub می‌تواند به نام تو build امضاشده بسازد. در مرحلهٔ ۸ تصمیم می‌گیریم.</li>
+    <li>عدد سهمیهٔ رایگان Actions تأیید نشده؛ خودت بررسی کن.</li>
+    <li>مرحلهٔ ۱ هنوز PIN و جلوگیری از اسکرین‌شات ندارد. ظاهر مبدل فقط لانچر را عوض می‌کند: نام واقعی بسته <code>org.pocketpad.app</code> هنوز در تنظیمات سیستم دیده می‌شود.</li>
+    <li>APK دیباگ با یک کلید موقت debug امضا شده و اولین ساخت CI هنوز آزمایش نشده؛ پس انتظار داشته باش یک مشکل نسخه را اصلاح کنیم.</li>
+  </ul>
+  <ul data-l="ckb">
+    <li>ئەکاونتی ڕاستەقینەی تۆ بە پرۆژەکەوە بەستراوە. GitHub و Actions هی مایکرۆسۆفتن؛ کۆد و لۆگی دروستکردن دەبینن و دەتوانن وەڵامی داواکاری یاسایی بدەنەوە.</li>
+    <li>ئەگەر دواتر ڕیپۆکە گشتی بکەیت، هەموو مێژووەکەی گشتی و بەردەوام دەبێت. سەرەتا بیپشکنە.</li>
+    <li>سڕینەوەی ڕیپۆ دڵنیایی نادات کە هەموو کۆپییەکان نەماون.</li>
+    <li>ئەگەر کلیلی واژۆ لە GitHub Secrets بێت، GitHub دەتوانێت بە ناوی تۆ build ـی واژۆکراو دروست بکات. لە قۆناغی ٨ بڕیار دەدەین.</li>
+    <li>ژمارەی کۆتای بێبەرامبەری Actions پشتڕاست نەکراوەتەوە؛ خۆت بیپشکنە.</li>
+    <li>قۆناغی ١ هێشتا PIN و پاراستنی screenshotی نییە. ڕووکاری گۆڕاو تەنها لاونچەر دەگۆڕێت: ناوی ڕاستەقینەی پاکێج <code>org.pocketpad.app</code> هێشتا لە ڕێکخستنەکانی سیستەمدا دەبینرێت.</li>
+    <li>APKی debug بە کلیلێکی کاتی debug واژۆ کراوە و یەکەم دروستکردنی CI هێشتا تاقی نەکراوەتەوە؛ بۆیە چاوەڕێ بکە کێشەیەکی وەشان ڕاست بکەینەوە.</li>
+  </ul>
+</div></div>
+<footer class="end">
+  <span data-l="en">This manual ships with the project (<code>docs/Manual.html</code>) and works offline. Edit <code>docs/src/manual.body.html</code> and run <code>python3 tools/build_docs_html.py</code> to rebuild it.</span>
+  <span data-l="fa">این راهنما همراه پروژه است (<code>docs/Manual.html</code>) و بدون اینترنت کار می‌کند. برای تغییر، <code>docs/src/manual.body.html</code> را ویرایش کن و <code>python3 tools/build_docs_html.py</code> را اجرا کن.</span>
+  <span data-l="ckb">ئەم ڕێنماییە لەگەڵ پرۆژەکەیە (<code>docs/Manual.html</code>) و بێ ئینتەرنێت کار دەکات. بۆ گۆڕین، <code>docs/src/manual.body.html</code> دەستکاری بکە و <code>python3 tools/build_docs_html.py</code> کار پێ بکە.</span>
+</footer>
+</section>

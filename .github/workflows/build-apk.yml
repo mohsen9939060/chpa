@@ -1,0 +1,73 @@
+# Builds a debug APK on every push to main and uploads it as an artifact.
+# Minutes are limited on free private repos, so docs-only pushes are skipped
+# and in-flight runs are cancelled when a newer push arrives.
+#
+# No Gradle wrapper is committed (no binary jar in the repo): the Gradle version is pinned
+# here instead. Keep it in sync with the Android Gradle Plugin requirement (AGP 8.13 needs 8.13+).
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+      - "tools/**"
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Detect Android project
+        id: detect
+        run: |
+          if [ -f settings.gradle.kts ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No Gradle project found. Skipping build."
+          fi
+
+      - name: Set up JDK 17
+        if: steps.detect.outputs.present == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.13 (with dependency cache)
+        if: steps.detect.outputs.present == 'true'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Build debug APK
+        if: steps.detect.outputs.present == 'true'
+        run: gradle --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Print APK checksum
+        if: steps.detect.outputs.present == 'true'
+        run: sha256sum app/build/outputs/apk/debug/*.apk
+
+      - name: Upload APK artifact
+        if: steps.detect.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+          if-no-files-found: error

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">یادداشت‌ها</string>
+    <string name="alias_notes">یادداشت‌ها</string>
+    <string name="alias_calc">ماشین‌حساب</string>
+    <string name="tab_chats">گفتگوها</string>
+    <string name="tab_board">تابلو</string>
+    <string name="tab_settings">تنظیمات</string>
+    <string name="chats_title">گفتگوها</string>
+    <string name="chats_empty">هنوز گفتگویی نیست. افزودن افراد به‌صورت حضوری در نسخه‌های بعدی می‌آید.</string>
+    <string name="board_title">تابلو</string>
+    <string name="board_empty">اعلان‌های گروه‌هایت اینجا نمایش داده می‌شود.</string>
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_theme">ظاهر</string>
+    <string name="theme_system">مطابق سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+    <string name="settings_disguise">نام و آیکون برنامه</string>
+    <string name="settings_disguise_hint">ظاهر برنامه را در صفحهٔ اصلی گوشی عوض می‌کند. بعضی لانچرها چند ثانیه برای به‌روزشدن لازم دارند.</string>
+    <string name="disguise_notes">یادداشت‌ها</string>
+    <string name="disguise_calc">ماشین‌حساب</string>
+    <string name="settings_about">دربارهٔ این نسخه</string>
+    <string name="about_body">این یک نسخهٔ آزمایشی اولیه است. هنوز توسط کسی مستقل بررسی نشده و وقتی امنیتت در خطر است نباید جای ابزارهایی مثل Briar یا Signal را بگیرد. هنوز چیزی ذخیره یا ارسال نمی‌شود.</string>
+</resources>
