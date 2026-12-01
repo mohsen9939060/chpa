@@ -6,6 +6,7 @@
 - Settings shows "Your ID" (short fingerprint).
 - Key separation (`SubKeys`), Base32 and fingerprint helpers; 21 pure unit tests pass locally, Tink tests run in CI.
 - Added KSP, Room, SQLCipher and Tink to the build.
+- Fix after the first CI run: compileSdk 36 -> 37 (SQLCipher 4.18.0 requirement), warning suppressed for AGP 8.13.2.
 
 ## Step 02a - PIN lock and screen protection
 - PIN setup (6 to 12 digits) and unlock screen in Persian, Kurdish Sorani and English.

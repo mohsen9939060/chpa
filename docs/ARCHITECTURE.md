@@ -18,7 +18,7 @@ fewer plugins and annotation processors mean fewer opaque build failures.
 | D8 | Board: signed events (`id, author, type, payload, timestamp, signature`), gossip sync by exchanging ID sets and fetching missing events | Works offline, no server | Event format fixed in Step 7 |
 | D9 | Release signing: decision deferred to Step 8 | Key in GitHub Secrets = trust in GitHub; local signing = more manual work | Compare both in Step 8 |
 | D10 | Distribution: private repo on the developer's own account until the app is final; then either public release (APK in the repo's releases) or delete. APK is never auto-checked over clearnet | Developer decision on workflow and risk; an update check outside Tor can expose users | Update flow designed in Step 8 |
-| D11 | minSdk 26, no Google Play Services, no analytics SDK | F-Droid compatible | Done: minSdk 26, compileSdk 36, targetSdk 35 |
+| D11 | minSdk 26, no Google Play Services, no analytics SDK | F-Droid compatible | Done: minSdk 26, targetSdk 35, compileSdk 37 (required by SQLCipher 4.18.0; above the 36 that AGP 8.13.2 recommends, so the warning is suppressed) |
 | D12 | One shared design system for docs and app (`docs/DESIGN_SYSTEM.md`), font Vazirmatn | Consistent UI/UX in Persian, Kurdish Sorani and English | Bundled in the app as static regular and bold instances; confirm the license text before any public release |
 
 ## Open decisions for the developer
@@ -87,4 +87,6 @@ dataKey       random 32 bytes, stored encrypted with kek (AES-256-GCM); protects
   Room 3 is deliberately not used. Runtime compatibility of the androidx.sqlite version that Gradle resolves is only
   confirmed by running the app, so test on a phone.
 - `exportSchema` is off for version 1; schema export and migrations start with Step 4 (first real schema change).
+- **compileSdk 37 on AGP 8.13.2** (found by the first CI build of 2b): SQLCipher 4.18.0 declares a minimum compileSdk of 37.
+  Alternatives rejected: an older SQLCipher (unverified runtime match with Room 2.8) and AGP 9 (conflicts with KSP).
 

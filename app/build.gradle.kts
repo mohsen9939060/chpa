@@ -8,7 +8,9 @@ plugins {
 android {
     // Neutral identifier: it must not reveal the purpose of the app.
     namespace = "org.pocketpad.app"
-    compileSdk = 36
+    // SQLCipher 4.18.0 needs compileSdk 37. AGP 8.13.2 recommends at most 36, so the warning is
+    // silenced in gradle.properties. Only compileSdk changes: minSdk and targetSdk stay the same.
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "org.pocketpad.app"
