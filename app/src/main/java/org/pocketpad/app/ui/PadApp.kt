@@ -26,6 +26,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import org.pocketpad.app.R
+import org.pocketpad.app.identity.IdentityUi
+import org.pocketpad.app.identity.IdentityViewModel
 import org.pocketpad.app.security.LockStatus
 import org.pocketpad.app.security.LockViewModel
 import org.pocketpad.app.settings.SettingsViewModel
@@ -44,14 +46,20 @@ private enum class HomeTab(val route: String, @StringRes val label: Int, @Drawab
 
 /** Root composable: theme, system bars, the PIN lock gate and the three-tab navigation. */
 @Composable
-fun PadApp(viewModel: SettingsViewModel, lockViewModel: LockViewModel, onLanguageChanged: () -> Unit) {
+fun PadApp(
+    viewModel: SettingsViewModel,
+    lockViewModel: LockViewModel,
+    identityViewModel: IdentityViewModel,
+    onLanguageChanged: () -> Unit,
+) {
     val ui by viewModel.state.collectAsState()
     val lockUi by lockViewModel.state.collectAsState()
+    val identityUi by identityViewModel.state.collectAsState()
     val dark = isDarkTheme(ui.theme)
     SystemBarsEffect(dark)
     PadTheme(dark = dark, language = ui.language) {
         if (lockUi.status == LockStatus.UNLOCKED) {
-            PadScaffold(viewModel, lockViewModel, ui, onLanguageChanged)
+            PadScaffold(viewModel, lockViewModel, ui, identityUi, onLanguageChanged)
         } else {
             LockScreen(
                 ui = lockUi,
@@ -85,6 +93,7 @@ private fun PadScaffold(
     viewModel: SettingsViewModel,
     lockViewModel: LockViewModel,
     ui: UiSettings,
+    identity: IdentityUi,
     onLanguageChanged: () -> Unit,
 ) {
     val nav = rememberNavController()
@@ -122,6 +131,7 @@ private fun PadScaffold(
             composable(HomeTab.SETTINGS.route) {
                 SettingsScreen(
                     ui = ui,
+                    identity = identity,
                     onLanguage = { language ->
                         if (language != ui.language) {
                             viewModel.setLanguage(language)

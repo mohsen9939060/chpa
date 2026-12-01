@@ -43,12 +43,12 @@ gh repo view --json visibility
 
 ```bash
 rm -rf /tmp/chpa-new && mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-02a.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-02b.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ ~/chpa/
 cd ~/chpa
 git add -A
 git status --short
-git commit -m "Step 02a: PIN lock"
+git commit -m "Step 02b: ID and encrypted database"
 git push
 gh run watch
 ```
@@ -65,6 +65,15 @@ adb install -r app-debug.apk
 ```
 
 بعد از تست، USB debugging را در گوشی خاموش کن.
+
+## بررسی رمزبودن دیتابیس (فقط نسخهٔ debug)
+
+```bash
+adb shell run-as org.pocketpad.app ls databases
+adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd
+```
+
+نباید متن `SQLite format 3` را ببینی؛ باید بایت‌های تصادفی باشد.
 
 ## اگر در خطر بودی (حذف)
 

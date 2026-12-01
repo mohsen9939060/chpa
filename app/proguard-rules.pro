@@ -1,2 +1,5 @@
 # Project-specific R8/ProGuard rules.
-# Nothing is needed yet; rules for crypto, Tor and database libraries are added with those steps.
+
+# SQLCipher for Android loads its classes from native code; keep them (rule from its README).
+-keep,includedescriptorclasses class net.zetetic.database.** { *; }
+-keep,includedescriptorclasses interface net.zetetic.database.** { *; }

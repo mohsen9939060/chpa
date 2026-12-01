@@ -42,4 +42,8 @@
     <string name="autolock_5">دوای ٥ خولەک</string>
     <string name="settings_lock_now">ئێستا قفڵ بکە</string>
     <string name="about_body">ئەمە وەشانێکی تاقیکاری سەرەتاییە. هێشتا کەسێکی سەربەخۆ نەیپشکنیوە و کاتێک ئاسایشت لە مەترسیدایە نابێت جێگەی ئامرازێکی وەک Briar یان Signal بگرێتەوە. تەنها زانیاریی قفڵی PIN لەسەر ئەم مۆبایلە هەڵدەگیرێت و هیچ شتێک بۆ هیچ شوێنێک نانێردرێت.</string>
+    <string name="settings_identity">کۆدی ناسنامەکەت</string>
+    <string name="settings_identity_hint">کاتی یەکەم ڕێکخستن لەسەر ئەم مۆبایلە دروست کراوە. ژمارەی مۆبایل نییە و کەس ناتوانێت بیدۆزێتەوە. کاتێک کەسێک زیاد دەکەیت بە ڕووبەڕوو بەراوردی دەکەیت.</string>
+    <string name="identity_loading">ئامادەکردن…</string>
+    <string name="identity_error">کۆدی ناسنامە ئامادە نەکرا.</string>
 </resources>

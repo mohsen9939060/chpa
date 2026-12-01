@@ -10,8 +10,8 @@ fewer plugins and annotation processors mean fewer opaque build failures.
 |---|---|---|---|
 | D1 | Kotlin 2.2.10, Jetpack Compose (BOM 2025.08.00), MVVM, Coroutines/Flow, AGP 8.13.2, Gradle 8.13 | Standard, small surface. AGP 9 was released but bundles Kotlin and conflicts with KSP-based libraries planned for Step 2, so we stay on the stable 8.13 line | Done in Step 1. AGP, Kotlin and BOM verified on official pages; other androidx versions are checked by the first CI build |
 | D2 | DI with **Koin** (not Hilt) | No code generation, fewer build failures without a local IDE | Deferred to Step 2: nothing to inject yet, and fewer dependencies means fewer build failures |
-| D3 | Local DB: Room + SQLCipher; its key is the vault `dataKey` (see D13) | Encrypted at rest | Exact SQLCipher artifact and Room integration in Step 2 |
-| D4 | Identity: Ed25519 keypair generated on device | No accounts | Library choice in Step 2 |
+| D3 | Local DB: Room + SQLCipher; its key is the vault `dataKey` (see D13) | Encrypted at rest | Done in 2b: `net.zetetic:sqlcipher-android` with Room 2.x `SupportOpenHelperFactory` (documented integration), KSP |
+| D4 | Identity: Ed25519 keypair generated on device, via Google Tink (`tink-android`, raw 32-byte keys, subtle API) | No accounts; Tink is reviewed and avoids native code | Done in 2b; checked against RFC 8032 test vector 1 in CI |
 | D5 | Transport: Tor v3 Onion Service per user, bridges via IPtProxy | No server to seize | Maven coordinates and licenses in Step 3 |
 | D6 | 1:1 crypto: an established Double Ratchet implementation (candidate: libsignal) or Noise from a reviewed library | Do not invent crypto | **Open**: libsignal is AGPL; confirm license fit, availability and size in Step 4 |
 | D7 | Cells (<= ~20 members): pairwise fan-out over the 1:1 ratchets, not a shared group key | Simpler, per-message forward secrecy, fewer new primitives. Cost: up to 20 sends | Revisit if delivery is too slow |
@@ -72,4 +72,19 @@ dataKey       random 32 bytes, stored encrypted with kek (AES-256-GCM); protects
   13 unit tests, including official test vectors (RFC 5869 HKDF, RFC 7914 PBKDF2).
 - The attempt limiter is software-only (wall clock). A rooted attacker can bypass it.
 - Vault file: `noBackupFilesDir/vault.bin` (never backed up). Magic `CHPV`, version 1.
+
+## Step 2b notes (D15)
+
+- **Keys for different jobs are separate**: `SubKeys` derives the SQLCipher key and the identity-sealing key from the vault
+  `dataKey` with HKDF and different `info` labels.
+- **SQLCipher raw key**: the database key is passed as `x'<64 hex>'`, which SQLCipher uses directly (no password stretching,
+  because the input is already a random 256-bit key).
+- **Identity storage**: one row in the encrypted database: public key and the seed sealed with AES-GCM; the public key is
+  part of the authenticated data. The seed is in memory only during a call.
+- **Fingerprint**: first 10 bytes of SHA-256(public key) in Base32, shown as `XXXX-XXXX-XXXX-XXXX`.
+- **Database lifecycle**: opened after unlock, closed on lock. `AppData.deleteFiles()` is ready for panic wipe (2c).
+- **Versions** (verified on official pages): Room 2.8.5, KSP 2.2.10-2.0.2, SQLCipher for Android 4.18.0, Tink 1.21.0.
+  Room 3 is deliberately not used. Runtime compatibility of the androidx.sqlite version that Gradle resolves is only
+  confirmed by running the app, so test on a phone.
+- `exportSchema` is off for version 1; schema export and migrations start with Step 4 (first real schema change).
 

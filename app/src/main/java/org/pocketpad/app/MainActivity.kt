@@ -9,6 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.pocketpad.app.i18n.LocaleHelper
+import org.pocketpad.app.identity.IdentityViewModel
 import org.pocketpad.app.security.AppLock
 import org.pocketpad.app.security.LockViewModel
 import org.pocketpad.app.settings.AppSettings
@@ -31,9 +32,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             val settingsViewModel: SettingsViewModel = viewModel()
             val lockViewModel: LockViewModel = viewModel()
+            val identityViewModel: IdentityViewModel = viewModel()
             PadApp(
                 viewModel = settingsViewModel,
                 lockViewModel = lockViewModel,
+                identityViewModel = identityViewModel,
                 onLanguageChanged = {
                     // Recreating the activity must not trigger the auto-lock.
                     AppLock.get(this).expectRecreate()

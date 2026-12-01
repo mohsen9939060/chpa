@@ -267,12 +267,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>~/chpa</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>~/chpa</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-02a.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-02b.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ ~/chpa/
 cd ~/chpa
 git add -A
 git status --short       # review what changed
-git commit -m "Step 02a: PIN lock"
+git commit -m "Step 02b: ID and encrypted database"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -414,6 +414,51 @@ adb install -r app-debug.apk</code></pre></div>
 </div>
 </section>
 
+<!-- ================= ID and database (Step 2b) ================= -->
+<section id="identity" data-title-en="Step 2b: ID and database" data-title-fa="مرحلهٔ ۲b: شناسه و دیتابیس" data-title-ckb="قۆناغی ٢b: کۆدی ناسنامە و داتابەیس"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="identity ed25519 sqlcipher room database tink fingerprint encrypted">
+<h2 data-l="en">Step 2b: ID and database</h2><h2 data-l="fa">مرحلهٔ ۲b: شناسه و دیتابیس</h2><h2 data-l="ckb">قۆناغی ٢b: کۆدی ناسنامە و داتابەیس</h2>
+<p class="lead" data-l="en">After unlocking, the app opens an encrypted database and creates your identity on the phone. There is still no chat; this prepares the ground for contacts.</p>
+<p class="lead" data-l="fa">بعد از باز کردن قفل، برنامه یک دیتابیس رمزشده باز می‌کند و هویت تو را روی گوشی می‌سازد. هنوز گفتگویی نیست؛ این مرحله زمین کار مخاطبین را آماده می‌کند.</p>
+<p class="lead" data-l="ckb">دوای کردنەوەی قفڵ، ئەپەکە داتابەیسێکی نهێنیکراو دەکاتەوە و ناسنامەکەت لەسەر مۆبایلەکە دروست دەکات. هێشتا چات نییە؛ ئەمە زەمینە بۆ پەیوەندیکەران ئامادە دەکات.</p>
+<ul data-l="en">
+  <li>Your identity is an Ed25519 key pair made on this phone (Google Tink). There is no phone number, email or account. The private part is sealed with a key derived from your PIN vault and stored inside the database.</li>
+  <li>The database (Room on SQLCipher) is encrypted with its own key, derived from the same vault. It is open only while the app is unlocked and is closed when it locks.</li>
+  <li>Settings shows your ID: a short code taken from your public key. Two people compare it in person when they add each other.</li>
+  <li>The identity cannot be backed up or recovered. Losing the phone or clearing the app data loses it for good, by design.</li>
+</ul>
+<ul data-l="fa">
+  <li>هویت تو یک جفت‌کلید Ed25519 است که روی همین گوشی ساخته می‌شود (Google Tink). شماره تلفن، ایمیل یا حسابی در کار نیست. بخش خصوصی با کلیدی که از گاوصندوق رمزت می‌آید مهروموم می‌شود و داخل دیتابیس می‌ماند.</li>
+  <li>دیتابیس (Room روی SQLCipher) با کلید مخصوص خودش که از همان گاوصندوق مشتق می‌شود رمز شده است. فقط تا وقتی برنامه باز است باز می‌ماند و با قفل شدن بسته می‌شود.</li>
+  <li>تنظیمات شناسهٔ تو را نشان می‌دهد: یک کد کوتاه که از کلید عمومی‌ات گرفته شده. دو نفر هنگام افزودن یکدیگر آن را حضوری مقایسه می‌کنند.</li>
+  <li>شناسه را نمی‌شود پشتیبان گرفت یا بازیابی کرد. گم شدن گوشی یا پاک شدن داده‌های برنامه آن را برای همیشه از بین می‌برد، عمداً.</li>
+</ul>
+<ul data-l="ckb">
+  <li>ناسنامەکەت جووتێک کلیلی Ed25519ـە کە لەسەر ئەم مۆبایلە دروست دەکرێت (Google Tink). ژمارەی مۆبایل، ئیمەیڵ یان ئەکاونت لە کاردا نییە. بەشی تایبەت بە کلیلێک دادەخرێت کە لە گاوسندووقی PINەکەتەوە دێت و لەناو داتابەیسەکەدا دەمێنێتەوە.</li>
+  <li>داتابەیس (Room لەسەر SQLCipher) بە کلیلی تایبەتی خۆی نهێنیکراوە کە لە هەمان گاوسندووقەوە وەرگیراوە. تەنها تا ئەپەکە کراوەیە کراوە دەمێنێتەوە و کاتێک قفڵ دەبێت دادەخرێت.</li>
+  <li>ڕێکخستنەکان کۆدی ناسنامەکەت نیشان دەدات: کۆدێکی کورت کە لە کلیلی گشتییەکەتەوە وەرگیراوە. دوو کەس کاتی زیادکردنی یەکتر بە ڕووبەڕوو بەراوردی دەکەن.</li>
+  <li>ناسنامەکە ناکرێت باکئەپ بکرێت یان بگەڕێنرێتەوە. ونبوونی مۆبایل یان سڕینەوەی داتای ئەپ بۆ هەمیشە لەناوی دەبات، بە ئەنقەست.</li>
+</ul>
+<p data-l="en">To check that the database is really encrypted (debug build only), print its first bytes. A normal database starts with the text "SQLite format 3"; an encrypted one looks like random bytes.</p>
+<p data-l="fa">برای اطمینان از رمز بودن دیتابیس (فقط نسخهٔ debug)، چند بایت اولش را چاپ کن. دیتابیس معمولی با متن «SQLite format 3» شروع می‌شود؛ دیتابیس رمزشده شبیه بایت‌های تصادفی است.</p>
+<p data-l="ckb">بۆ دڵنیابوون لەوەی داتابەیس بەڕاستی نهێنیکراوە (تەنها وەشانی debug)، چەند بایتی یەکەمی چاپ بکە. داتابەیسی ئاسایی بە دەقی «SQLite format 3» دەست پێدەکات؛ نهێنیکراو وەک بایتی هەڕەمەکی دەبینرێت.</p>
+<div class="codewrap"><pre data-lang="bash"><code>adb shell run-as org.pocketpad.app ls databases
+adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</code></pre></div>
+<div class="callout note"><span class="ic">i</span><div>
+  <p data-l="en">This is the first build with Room, SQLCipher, Tink and KSP, and the APK gets larger because SQLCipher ships native code. If the build is red, send the last 50 lines of the log.</p>
+  <p data-l="fa">این اولین ساخت با Room، SQLCipher، Tink و KSP است و حجم APK بیشتر می‌شود چون SQLCipher کد native دارد. اگر ساخت قرمز شد، ۵۰ خط آخر لاگ را بفرست.</p>
+  <p data-l="ckb">ئەمە یەکەم دروستکردنە لەگەڵ Room، SQLCipher، Tink و KSP، و قەبارەی APK زیاد دەکات چونکە SQLCipher کۆدی native هەیە. ئەگەر دروستکردن سوور بوو، ٥٠ دێڕی کۆتایی لۆگ بنێرە.</p>
+</div></div>
+<div class="cl" data-cl="step2b">
+  <div class="cl-head"><b data-l="en">Step 2b checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۲b</b><b data-l="ckb">پشکنینەکانی قۆناغی ٢b</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="b1"><span><span data-l="en">The build is green. The unit-test step should be green too, including the Ed25519 test vector (if it is red, send me its log).</span><span data-l="fa">ساخت سبز است. مرحلهٔ unit test هم باید سبز باشد، از جمله بردار تست Ed25519 (اگر قرمز بود لاگش را بفرست).</span><span data-l="ckb">دروستکردن سەوزە. هەنگاوی unit test یش دەبێت سەوز بێت، لەوانە بەردی تێستی Ed25519 (ئەگەر سوور بوو لۆگەکەی بنێرە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="b2"><span><span data-l="en">After unlocking, Settings shows "Your ID" as four groups of four characters, like ABCD-EFGH-IJKL-MNOP.</span><span data-l="fa">بعد از باز کردن قفل، تنظیمات «شناسهٔ تو» را به‌صورت چهار گروه چهارحرفی نشان می‌دهد، مثل ABCD-EFGH-IJKL-MNOP.</span><span data-l="ckb">دوای کردنەوەی قفڵ، ڕێکخستنەکان «کۆدی ناسنامەکەت» وەک چوار گرووپی چوار پیتی نیشان دەدات، وەک ABCD-EFGH-IJKL-MNOP.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="b3"><span><span data-l="en">The ID stays the same after Lock now and unlocking, and after closing the app completely and opening it again.</span><span data-l="fa">شناسه بعد از «همین حالا قفل کن» و باز کردن دوباره، و بعد از بستن کامل برنامه و باز کردن دوباره، همان می‌ماند.</span><span data-l="ckb">کۆدەکە دوای «ئێستا قفڵ بکە» و کردنەوەی دووبارە، و دوای داخستنی تەواوی ئەپەکە و کردنەوەی دووبارە، هەر ئەوە دەمێنێتەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="b4"><span><span data-l="en">The database file is not readable: the commands below print random bytes, not the text "SQLite format 3".</span><span data-l="fa">فایل دیتابیس خوانا نیست: دستورهای زیر بایت‌های تصادفی نشان می‌دهند، نه متن «SQLite format 3».</span><span data-l="ckb">فایلی داتابەیس ناخوێنرێتەوە: فەرمانەکانی خوارەوە بایتی هەڕەمەکی نیشان دەدەن، نەک دەقی «SQLite format 3».</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="b5"><span><span data-l="en">After clearing the app data (or reinstalling) and creating a new PIN, a different ID appears. This is expected: there is no recovery.</span><span data-l="fa">بعد از پاک کردن داده‌های برنامه (یا نصب دوباره) و ساخت رمز تازه، شناسهٔ دیگری ظاهر می‌شود. این طبیعی است: بازیابی وجود ندارد.</span><span data-l="ckb">دوای سڕینەوەی داتای ئەپ (یان دامەزراندنەوە) و دروستکردنی PINی نوێ، کۆدێکی جیاواز دەردەکەوێت. ئەمە ئاساییە: گەڕاندنەوە نییە.</span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -446,6 +491,7 @@ adb install -r app-debug.apk</code></pre></div>
     <li>The free Actions quota figure is unverified; check it yourself.</li>
     <li>The PIN lock is software plus hardware key, but the attempt limiter is software-only (a rooted phone can bypass it) and PBKDF2 is not memory-hard. There is no encrypted database, identity or Duress PIN yet. The disguise only changes the launcher: the package name <code>org.pocketpad.app</code> is still visible in system settings.</li>
     <li>The debug APK is signed with a throwaway debug key and the first CI build is untested, so expect to fix a version problem.</li>
+    <li>While the app is unlocked the keys are in memory, so a rooted or compromised phone can read them. The existence and size of the encrypted database file are still visible. The identity has no backup.</li>
   </ul>
   <ul data-l="fa">
     <li>حساب واقعی تو به پروژه وصل است. GitHub و Actions متعلق به مایکروسافت‌اند؛ کد و لاگ ساخت را می‌بینند و می‌توانند به درخواست‌های قانونی پاسخ دهند.</li>
@@ -455,6 +501,7 @@ adb install -r app-debug.apk</code></pre></div>
     <li>عدد سهمیهٔ رایگان Actions تأیید نشده؛ خودت بررسی کن.</li>
     <li>قفل رمز ترکیب نرم‌افزار و کلید سخت‌افزاری است، ولی محدودکنندهٔ تلاش فقط نرم‌افزاری است (گوشی روت‌شده می‌تواند دورش بزند) و PBKDF2 حافظه‌سخت (memory-hard) نیست. هنوز دیتابیس رمزشده، هویت و Duress PIN نداریم. ظاهر مبدل فقط لانچر را عوض می‌کند: نام بسته <code>org.pocketpad.app</code> هنوز در تنظیمات سیستم دیده می‌شود.</li>
     <li>APK دیباگ با یک کلید موقت debug امضا شده و اولین ساخت CI هنوز آزمایش نشده؛ پس انتظار داشته باش یک مشکل نسخه را اصلاح کنیم.</li>
+    <li>تا وقتی برنامه باز است کلیدها در حافظه‌اند، پس گوشی روت‌شده یا آلوده می‌تواند آن‌ها را بخواند. وجود و اندازهٔ فایل دیتابیس رمزشده هنوز دیده می‌شود. شناسه پشتیبان ندارد.</li>
   </ul>
   <ul data-l="ckb">
     <li>ئەکاونتی ڕاستەقینەی تۆ بە پرۆژەکەوە بەستراوە. GitHub و Actions هی مایکرۆسۆفتن؛ کۆد و لۆگی دروستکردن دەبینن و دەتوانن وەڵامی داواکاری یاسایی بدەنەوە.</li>
@@ -464,6 +511,7 @@ adb install -r app-debug.apk</code></pre></div>
     <li>ژمارەی کۆتای بێبەرامبەری Actions پشتڕاست نەکراوەتەوە؛ خۆت بیپشکنە.</li>
     <li>قفڵی PIN تێکەڵەی نەرمەکاڵا و کلیلی هەرددەکاڵایە، بەڵام سنووردارکەری هەوڵ تەنها نەرمەکاڵایە (مۆبایلی root کراو دەتوانێت بیپەڕێنێت) و PBKDF2 memory-hard نییە. هێشتا داتابەیسی نهێنیکراو، ناسنامە و Duress PIN نییە. ڕووکاری گۆڕاو تەنها لاونچەر دەگۆڕێت: ناوی پاکێج <code>org.pocketpad.app</code> هێشتا لە ڕێکخستنەکانی سیستەمدا دەبینرێت.</li>
     <li>APKی debug بە کلیلێکی کاتی debug واژۆ کراوە و یەکەم دروستکردنی CI هێشتا تاقی نەکراوەتەوە؛ بۆیە چاوەڕێ بکە کێشەیەکی وەشان ڕاست بکەینەوە.</li>
+    <li>تا ئەپەکە کراوەیە کلیلەکان لە بیرگەدان، بۆیە مۆبایلی root کراو یان تێکچوو دەتوانێت بیانخوێنێتەوە. بوون و قەبارەی فایلی داتابەیسی نهێنیکراو هێشتا دەبینرێت. ناسنامەکە باکئەپی نییە.</li>
   </ul>
 </div></div>
 <footer class="end">

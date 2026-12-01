@@ -1,5 +1,12 @@
 # Changelog
 
+## Step 02b - Identity and encrypted database
+- Identity: Ed25519 key pair created on first unlock (Google Tink); private seed sealed in the database.
+- Encrypted local database: Room on SQLCipher, key derived from the vault data key, opened only while unlocked.
+- Settings shows "Your ID" (short fingerprint).
+- Key separation (`SubKeys`), Base32 and fingerprint helpers; 21 pure unit tests pass locally, Tink tests run in CI.
+- Added KSP, Room, SQLCipher and Tink to the build.
+
 ## Step 02a - PIN lock and screen protection
 - PIN setup (6 to 12 digits) and unlock screen in Persian, Kurdish Sorani and English.
 - Key hierarchy: Android Keystore key + PBKDF2 + HKDF protecting a random data key.

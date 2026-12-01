@@ -170,6 +170,8 @@ class LockViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         clearEntry()
+        // The screen was closed for good (not a rotation): drop the key from memory.
+        lock.lock()
     }
 
     companion object {

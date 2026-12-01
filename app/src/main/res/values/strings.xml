@@ -42,4 +42,8 @@
     <string name="autolock_5">After 5 minutes</string>
     <string name="settings_lock_now">Lock now</string>
     <string name="about_body">This is an early test version. It has not been independently reviewed and must not replace tools such as Briar or Signal when your safety is at risk. Only your PIN lock data is stored on this phone, and nothing is sent anywhere.</string>
+    <string name="settings_identity">Your ID</string>
+    <string name="settings_identity_hint">Created on this phone when you first set it up. It is not a phone number and nobody can look it up. You will compare it in person when adding a contact.</string>
+    <string name="identity_loading">Preparing…</string>
+    <string name="identity_error">The ID could not be prepared.</string>
 </resources>

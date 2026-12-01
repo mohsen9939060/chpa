@@ -23,13 +23,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.pocketpad.app.R
 import org.pocketpad.app.i18n.AppLanguage
+import org.pocketpad.app.identity.IdentityState
+import org.pocketpad.app.identity.IdentityUi
 import org.pocketpad.app.settings.AutoLock
 import org.pocketpad.app.settings.ThemeMode
 import org.pocketpad.app.settings.UiSettings
@@ -39,6 +45,7 @@ import org.pocketpad.app.stealth.AppDisguise
 @Composable
 fun SettingsScreen(
     ui: UiSettings,
+    identity: IdentityUi,
     onLanguage: (AppLanguage) -> Unit,
     onTheme: (ThemeMode) -> Unit,
     onDisguise: (AppDisguise.Option) -> Unit,
@@ -54,6 +61,24 @@ fun SettingsScreen(
         SettingsCard(R.string.settings_language) {
             AppLanguage.entries.forEach { lang ->
                 OptionRow(lang.nativeName, ui.language == lang) { onLanguage(lang) }
+            }
+        }
+
+        SettingsCard(R.string.settings_identity, hint = R.string.settings_identity_hint) {
+            when (identity.state) {
+                IdentityState.READY -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Text(
+                        text = identity.fingerprint,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontFamily = FontFamily.Monospace,
+                    )
+                }
+                IdentityState.LOADING -> Text(stringResource(R.string.identity_loading), style = MaterialTheme.typography.bodyMedium)
+                IdentityState.ERROR -> Text(
+                    stringResource(R.string.identity_error),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
             }
         }
 

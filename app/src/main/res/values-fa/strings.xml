@@ -42,4 +42,8 @@
     <string name="autolock_5">بعد از ۵ دقیقه</string>
     <string name="settings_lock_now">همین حالا قفل کن</string>
     <string name="about_body">این یک نسخهٔ آزمایشی اولیه است. هنوز توسط کسی مستقل بررسی نشده و وقتی امنیتت در خطر است نباید جای ابزارهایی مثل Briar یا Signal را بگیرد. فقط اطلاعات قفل رمز روی این گوشی ذخیره می‌شود و چیزی به جایی ارسال نمی‌شود.</string>
+    <string name="settings_identity">شناسهٔ تو</string>
+    <string name="settings_identity_hint">هنگام اولین راه‌اندازی روی همین گوشی ساخته شده است. شمارهٔ تلفن نیست و کسی نمی‌تواند پیدایش کند. هنگام افزودن مخاطب، آن را حضوری مقایسه می‌کنی.</string>
+    <string name="identity_loading">در حال آماده‌سازی…</string>
+    <string name="identity_error">شناسه آماده نشد.</string>
 </resources>

@@ -307,12 +307,12 @@ gh repo view --json visibility
 </code></pre>
 <h2>چرخهٔ به‌روزرسانی (هر مرحله)</h2>
 <pre><code class="language-bash">rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-02a.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-02b.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ ~/chpa/
 cd ~/chpa
 git add -A
 git status --short
-git commit -m &quot;Step 02a: PIN lock&quot;
+git commit -m &quot;Step 02b: ID and encrypted database&quot;
 git push
 gh run watch
 </code></pre>
@@ -324,6 +324,11 @@ adb devices
 adb install -r app-debug.apk
 </code></pre>
 <p>بعد از تست، USB debugging را در گوشی خاموش کن.</p>
+<h2>بررسی رمزبودن دیتابیس (فقط نسخهٔ debug)</h2>
+<pre><code class="language-bash">adb shell run-as org.pocketpad.app ls databases
+adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd
+</code></pre>
+<p>نباید متن <code>SQLite format 3</code> را ببینی؛ باید بایت‌های تصادفی باشد.</p>
 <h2>اگر در خطر بودی (حذف)</h2>
 <pre><code class="language-bash">gh auth refresh -h github.com -s delete_repo
 gh repo delete USERNAME/chpa --yes

@@ -35,10 +35,11 @@ A state that controls domestic ISPs and servers. Assumed capabilities:
 | Central server seized or blocked | No server; P2P over Tor Onion Services | 3 | Tor itself can be blocked |
 | Tor blocked by DPI | Bridges: obfs4, Snowflake, WebTunnel | 3 | Bridges can be enumerated and blocked |
 | Message content read in transit | E2EE, forward secrecy | 4-5 | Implementation bugs (no audit) |
-| Phone seized, locked | PIN lock; data key needs the PIN and the phone's hardware key (Android Keystore / StrongBox); attempt limiter; auto-lock. Encrypted database follows in 2b | 2a done, 2b | Weak PIN, rooted phone can bypass the software limiter, PBKDF2 is not memory-hard |
+| Phone seized, locked | PIN lock; data key needs the PIN and the phone's hardware key (Android Keystore / StrongBox); attempt limiter; auto-lock; database encrypted with SQLCipher (key derived from the vault) | 2a, 2b done | Weak PIN, rooted phone can bypass the software limiter, keys are in memory while unlocked, PBKDF2 is not memory-hard |
 | Phone seized, coerced unlock | Duress PIN, panic wipe | 2 | Adversary may suspect a decoy |
 | Screenshots or recent-apps leak | FLAG_SECURE on the only activity | 2a done | Camera pointed at the screen |
 | App identified on the phone | Neutral name and icon (activity-alias), no permissions, backups off | 1 (done) | Package name `org.pocketpad.app` and the APK are still findable in system settings |
+| Stolen or forged identity | Ed25519 key pair made on the phone, private seed sealed in the encrypted database, short ID compared in person | 2b done, 4 | No backup by design; trust depends on the in-person comparison |
 | Infiltrators | Invite-only web of trust, minimal metadata | 4, 6, 7 | A trusted member can still leak |
 | Tampered APK | Signed releases, published checksum | 8 | Users must verify; no store review |
 | Developer identified | Private repo, noreply email, no personal data in files, nothing published until final, delete-and-wipe plan (Manual, "Delete or go public") | 0 | Real account is linked to the project; GitHub/Microsoft keep data and deletion does not guarantee erasure |

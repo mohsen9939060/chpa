@@ -1,0 +1,24 @@
+package org.pocketpad.app.security.crypto
+
+/**
+ * Derives separate keys for separate purposes from the vault data key (HKDF, distinct `info`),
+ * so the same key bytes are never used for two different jobs.
+ */
+object SubKeys {
+    private val SQLCIPHER_INFO = "chpa/sqlcipher/v1".toByteArray()
+    private val IDENTITY_INFO = "chpa/identity/v1".toByteArray()
+
+    /**
+     * Raw SQLCipher key as the text `x'<64 hex digits>'`, which SQLCipher treats as a ready-made
+     * 256-bit key (no slow password stretching: the input is already a random key).
+     */
+    fun sqlcipherPassphrase(dataKey: ByteArray): ByteArray {
+        val key = Hkdf.derive(dataKey, ByteArray(0), SQLCIPHER_INFO, 32)
+        val hex = key.joinToString("") { "%02x".format(it) }
+        key.fill(0)
+        return "x'$hex'".toByteArray(Charsets.US_ASCII)
+    }
+
+    /** 32-byte key that seals the identity seed. The caller must wipe it after use. */
+    fun identityKey(dataKey: ByteArray): ByteArray = Hkdf.derive(dataKey, ByteArray(0), IDENTITY_INFO, 32)
+}
