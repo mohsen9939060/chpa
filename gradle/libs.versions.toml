@@ -9,6 +9,7 @@ activityCompose = "1.10.1"
 coreKtx = "1.16.0"
 lifecycle = "2.9.0"
 navigationCompose = "2.9.0"
+junit = "4.13.2"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -18,6 +19,7 @@ androidx-navigation-compose = { module = "androidx.navigation:navigation-compose
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }
 androidx-compose-foundation = { module = "androidx.compose.foundation:foundation" }
+junit = { module = "junit:junit", version.ref = "junit" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
 
 [plugins]

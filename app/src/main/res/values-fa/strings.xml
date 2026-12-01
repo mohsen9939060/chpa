@@ -21,5 +21,25 @@
     <string name="disguise_notes">یادداشت‌ها</string>
     <string name="disguise_calc">ماشین‌حساب</string>
     <string name="settings_about">دربارهٔ این نسخه</string>
-    <string name="about_body">این یک نسخهٔ آزمایشی اولیه است. هنوز توسط کسی مستقل بررسی نشده و وقتی امنیتت در خطر است نباید جای ابزارهایی مثل Briar یا Signal را بگیرد. هنوز چیزی ذخیره یا ارسال نمی‌شود.</string>
+    <string name="lock_setup_title">یک رمز (PIN) بساز</string>
+    <string name="lock_setup_hint">۶ تا ۱۲ رقم بگذار. اگر فراموشش کنی، اطلاعاتت قابل بازیابی نیست.</string>
+    <string name="lock_confirm_title">رمز را دوباره وارد کن</string>
+    <string name="lock_unlock_title">رمزت را وارد کن</string>
+    <string name="lock_ok">تأیید</string>
+    <string name="lock_delete">پاک</string>
+    <string name="lock_checking">در حال بررسی…</string>
+    <string name="err_short">حداقل ۶ رقم وارد کن.</string>
+    <string name="err_mismatch">دو رمز یکی نیستند. دوباره شروع کن.</string>
+    <string name="err_wrong">رمز اشتباه است.</string>
+    <string name="err_blocked">تلاش‌های زیاد. %1$d دقیقهٔ دیگر دوباره امتحان کن.</string>
+    <string name="err_key_lost">حافظهٔ امن این گوشی بازنشانی شده، پس اطلاعات باز نمی‌شود.</string>
+    <string name="err_storage">رمز ذخیره نشد. دوباره امتحان کن.</string>
+    <string name="settings_security">امنیت</string>
+    <string name="settings_security_hint">از صفحه نمی‌توان اسکرین‌شات گرفت و در فهرست برنامه‌های اخیر پنهان است.</string>
+    <string name="settings_autolock">قفل شدن هنگام خروج از برنامه</string>
+    <string name="autolock_now">فوراً</string>
+    <string name="autolock_1">بعد از ۱ دقیقه</string>
+    <string name="autolock_5">بعد از ۵ دقیقه</string>
+    <string name="settings_lock_now">همین حالا قفل کن</string>
+    <string name="about_body">این یک نسخهٔ آزمایشی اولیه است. هنوز توسط کسی مستقل بررسی نشده و وقتی امنیتت در خطر است نباید جای ابزارهایی مثل Briar یا Signal را بگیرد. فقط اطلاعات قفل رمز روی این گوشی ذخیره می‌شود و چیزی به جایی ارسال نمی‌شود.</string>
 </resources>

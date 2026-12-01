@@ -1,5 +1,13 @@
 # Changelog
 
+## Step 02a - PIN lock and screen protection
+- PIN setup (6 to 12 digits) and unlock screen in Persian, Kurdish Sorani and English.
+- Key hierarchy: Android Keystore key + PBKDF2 + HKDF protecting a random data key.
+- Attempt limiter (waiting time grows from 5 failed attempts), auto-lock when leaving the app (setting).
+- FLAG_SECURE: no screenshots or screen recording, hidden in recent apps.
+- Pure Kotlin crypto core with 13 unit tests (RFC 5869 and RFC 7914 vectors); CI runs them after the build.
+- Persian end-user guide `docs/USER_GUIDE_FA.md` (+ HTML).
+
 ## Step 01b - Private repo workflow (docs only, no code changes)
 - Switched to the developer's own GitHub account with a private repo; no anonymous account, no Tor for development.
 - Manual and SETUP rewritten: `git` + `gh`, noreply email, first push in four commands.

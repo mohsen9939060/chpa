@@ -26,8 +26,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import org.pocketpad.app.R
+import org.pocketpad.app.security.LockStatus
+import org.pocketpad.app.security.LockViewModel
 import org.pocketpad.app.settings.SettingsViewModel
 import org.pocketpad.app.settings.UiSettings
+import org.pocketpad.app.ui.screens.LockScreen
 import org.pocketpad.app.ui.screens.PlaceholderScreen
 import org.pocketpad.app.ui.screens.SettingsScreen
 import org.pocketpad.app.ui.theme.PadTheme
@@ -39,14 +42,25 @@ private enum class HomeTab(val route: String, @StringRes val label: Int, @Drawab
     SETTINGS("settings", R.string.tab_settings, R.drawable.ic_nav_settings),
 }
 
-/** Root composable: theme, system bars and the three-tab navigation. */
+/** Root composable: theme, system bars, the PIN lock gate and the three-tab navigation. */
 @Composable
-fun PadApp(viewModel: SettingsViewModel, onLanguageChanged: () -> Unit) {
+fun PadApp(viewModel: SettingsViewModel, lockViewModel: LockViewModel, onLanguageChanged: () -> Unit) {
     val ui by viewModel.state.collectAsState()
+    val lockUi by lockViewModel.state.collectAsState()
     val dark = isDarkTheme(ui.theme)
     SystemBarsEffect(dark)
     PadTheme(dark = dark, language = ui.language) {
-        PadScaffold(viewModel, ui, onLanguageChanged)
+        if (lockUi.status == LockStatus.UNLOCKED) {
+            PadScaffold(viewModel, lockViewModel, ui, onLanguageChanged)
+        } else {
+            LockScreen(
+                ui = lockUi,
+                language = ui.language,
+                onDigit = lockViewModel::onDigit,
+                onBackspace = lockViewModel::onBackspace,
+                onSubmit = lockViewModel::onSubmit,
+            )
+        }
     }
 }
 
@@ -67,7 +81,12 @@ private fun SystemBarsEffect(dark: Boolean) {
 }
 
 @Composable
-private fun PadScaffold(viewModel: SettingsViewModel, ui: UiSettings, onLanguageChanged: () -> Unit) {
+private fun PadScaffold(
+    viewModel: SettingsViewModel,
+    lockViewModel: LockViewModel,
+    ui: UiSettings,
+    onLanguageChanged: () -> Unit,
+) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
@@ -111,6 +130,8 @@ private fun PadScaffold(viewModel: SettingsViewModel, ui: UiSettings, onLanguage
                     },
                     onTheme = viewModel::setTheme,
                     onDisguise = viewModel::setDisguise,
+                    onAutoLock = viewModel::setAutoLock,
+                    onLockNow = lockViewModel::lockNow,
                 )
             }
         }

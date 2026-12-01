@@ -18,6 +18,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -29,17 +30,20 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.pocketpad.app.R
 import org.pocketpad.app.i18n.AppLanguage
+import org.pocketpad.app.settings.AutoLock
 import org.pocketpad.app.settings.ThemeMode
 import org.pocketpad.app.settings.UiSettings
 import org.pocketpad.app.stealth.AppDisguise
 
-/** Language, appearance, app disguise and an honest note about this version. */
+/** Language, security, appearance, app disguise and an honest note about this version. */
 @Composable
 fun SettingsScreen(
     ui: UiSettings,
     onLanguage: (AppLanguage) -> Unit,
     onTheme: (ThemeMode) -> Unit,
     onDisguise: (AppDisguise.Option) -> Unit,
+    onAutoLock: (AutoLock) -> Unit,
+    onLockNow: () -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -51,6 +55,15 @@ fun SettingsScreen(
             AppLanguage.entries.forEach { lang ->
                 OptionRow(lang.nativeName, ui.language == lang) { onLanguage(lang) }
             }
+        }
+
+        SettingsCard(R.string.settings_security, hint = R.string.settings_security_hint) {
+            Text(text = stringResource(R.string.settings_autolock), style = MaterialTheme.typography.titleMedium)
+            OptionRow(stringResource(R.string.autolock_now), ui.autoLock == AutoLock.IMMEDIATE) { onAutoLock(AutoLock.IMMEDIATE) }
+            OptionRow(stringResource(R.string.autolock_1), ui.autoLock == AutoLock.ONE_MINUTE) { onAutoLock(AutoLock.ONE_MINUTE) }
+            OptionRow(stringResource(R.string.autolock_5), ui.autoLock == AutoLock.FIVE_MINUTES) { onAutoLock(AutoLock.FIVE_MINUTES) }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = onLockNow) { Text(stringResource(R.string.settings_lock_now)) }
         }
 
         SettingsCard(R.string.settings_theme) {

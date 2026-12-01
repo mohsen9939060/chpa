@@ -21,5 +21,25 @@
     <string name="disguise_notes">Notes</string>
     <string name="disguise_calc">Calculator</string>
     <string name="settings_about">About this version</string>
-    <string name="about_body">This is an early test version. It has not been independently reviewed and must not replace tools such as Briar or Signal when your safety is at risk. Nothing is stored or sent yet.</string>
+    <string name="lock_setup_title">Create a PIN</string>
+    <string name="lock_setup_hint">Use 6 to 12 digits. If you forget it, your data cannot be recovered.</string>
+    <string name="lock_confirm_title">Repeat the PIN</string>
+    <string name="lock_unlock_title">Enter your PIN</string>
+    <string name="lock_ok">OK</string>
+    <string name="lock_delete">Delete</string>
+    <string name="lock_checking">Checking…</string>
+    <string name="err_short">Use at least 6 digits.</string>
+    <string name="err_mismatch">The PINs do not match. Start again.</string>
+    <string name="err_wrong">Wrong PIN.</string>
+    <string name="err_blocked">Too many attempts. Try again in %1$d min.</string>
+    <string name="err_key_lost">This phone’s secure storage was reset, so the data cannot be opened.</string>
+    <string name="err_storage">The PIN could not be saved. Try again.</string>
+    <string name="settings_security">Security</string>
+    <string name="settings_security_hint">The screen cannot be captured and is hidden in the recent apps list.</string>
+    <string name="settings_autolock">Lock when I leave the app</string>
+    <string name="autolock_now">Immediately</string>
+    <string name="autolock_1">After 1 minute</string>
+    <string name="autolock_5">After 5 minutes</string>
+    <string name="settings_lock_now">Lock now</string>
+    <string name="about_body">This is an early test version. It has not been independently reviewed and must not replace tools such as Briar or Signal when your safety is at risk. Only your PIN lock data is stored on this phone, and nothing is sent anywhere.</string>
 </resources>

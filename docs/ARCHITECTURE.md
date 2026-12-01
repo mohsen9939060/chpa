@@ -10,7 +10,7 @@ fewer plugins and annotation processors mean fewer opaque build failures.
 |---|---|---|---|
 | D1 | Kotlin 2.2.10, Jetpack Compose (BOM 2025.08.00), MVVM, Coroutines/Flow, AGP 8.13.2, Gradle 8.13 | Standard, small surface. AGP 9 was released but bundles Kotlin and conflicts with KSP-based libraries planned for Step 2, so we stay on the stable 8.13 line | Done in Step 1. AGP, Kotlin and BOM verified on official pages; other androidx versions are checked by the first CI build |
 | D2 | DI with **Koin** (not Hilt) | No code generation, fewer build failures without a local IDE | Deferred to Step 2: nothing to inject yet, and fewer dependencies means fewer build failures |
-| D3 | Local DB: Room + SQLCipher, key wrapped by Android Keystore | Encrypted at rest | Exact SQLCipher artifact and Room integration in Step 2 |
+| D3 | Local DB: Room + SQLCipher; its key is the vault `dataKey` (see D13) | Encrypted at rest | Exact SQLCipher artifact and Room integration in Step 2 |
 | D4 | Identity: Ed25519 keypair generated on device | No accounts | Library choice in Step 2 |
 | D5 | Transport: Tor v3 Onion Service per user, bridges via IPtProxy | No server to seize | Maven coordinates and licenses in Step 3 |
 | D6 | 1:1 crypto: an established Double Ratchet implementation (candidate: libsignal) or Noise from a reviewed library | Do not invent crypto | **Open**: libsignal is AGPL; confirm license fit, availability and size in Step 4 |
@@ -53,3 +53,23 @@ Crypto and transport sit behind interfaces so they can be tested and replaced.
 - **Disguise** uses two `activity-alias` entries; the system stores which one is enabled.
 - **No permissions** are declared. The INTERNET permission is added only in Step 3.
 - **GitHub workflow**: plain `git` plus the GitHub CLI (`gh`) over HTTPS, own account, noreply commit email. No SSH keys, no Tor for development.
+
+## Step 2a: PIN vault (D13, D14)
+
+```
+masterSecret  random 32 bytes, wrapped by the Android Keystore key (AES-256-GCM, StrongBox if present)
+pinKey        PBKDF2-HMAC-SHA-256(PIN, salt, 600000 iterations)
+kek           HKDF-SHA-256(ikm = pinKey, salt = masterSecret, info = "chpa/kek/v1")
+dataKey       random 32 bytes, stored encrypted with kek (AES-256-GCM); protects all private data
+```
+
+- **D13**: opening `dataKey` needs both the PIN and this phone's hardware key. A wrong PIN is detected by the
+  GCM tag, so no PIN hash is stored. Changing the PIN only re-encrypts `dataKey` (no database re-encryption).
+  Only standard primitives from the Java provider are used (AES-GCM, HMAC, PBKDF2) plus HKDF per RFC 5869.
+- **D14**: PBKDF2 is not memory-hard. The hardware key and the attempt limiter are the real protection.
+  Upgrade path: Argon2id (libsodium) in a later step; the iteration count is stored per vault.
+- The pure Kotlin core (`security/crypto`, `security/vault`) has no Android dependency and is covered by
+  13 unit tests, including official test vectors (RFC 5869 HKDF, RFC 7914 PBKDF2).
+- The attempt limiter is software-only (wall clock). A rooted attacker can bypass it.
+- Vault file: `noBackupFilesDir/vault.bin` (never backed up). Magic `CHPV`, version 1.
+

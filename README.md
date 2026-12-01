@@ -1,8 +1,8 @@
 # chpa
 
 A text-only, peer-to-peer messenger for Android, designed for people who need to
-coordinate peacefully under censorship and surveillance. **Status: Step 1 (Android skeleton). The app
-shows empty screens only; it cannot send or store messages yet.**
+coordinate peacefully under censorship and surveillance. **Status: Step 2a (PIN lock). The app
+locks with a PIN and shows empty screens; it cannot send or store messages yet.**
 
 ## Read this first
 

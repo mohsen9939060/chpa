@@ -267,12 +267,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>~/chpa</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>~/chpa</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-02.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-02a.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ ~/chpa/
 cd ~/chpa
 git add -A
 git status --short       # review what changed
-git commit -m "Step 02: short description"
+git commit -m "Step 02a: PIN lock"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -363,6 +363,57 @@ adb install -r app-debug.apk</code></pre></div>
 </div>
 </section>
 
+<!-- ================= PIN lock (Step 2a) ================= -->
+<section id="pin" data-title-en="Step 2a: PIN lock" data-title-fa="مرحلهٔ ۲a: قفل رمز" data-title-ckb="قۆناغی ٢a: قفڵی PIN"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="pin lock keystore screenshot flag secure autolock">
+<h2 data-l="en">Step 2a: PIN lock</h2><h2 data-l="fa">مرحلهٔ ۲a: قفل رمز</h2><h2 data-l="ckb">قۆناغی ٢a: قفڵی PIN</h2>
+<p class="lead" data-l="en">The app now asks for a PIN, locks itself when you leave, and blocks screenshots. Only the PIN lock data is stored; nothing else yet.</p>
+<p class="lead" data-l="fa">برنامه حالا رمز می‌خواهد، با خروج از آن خودش قفل می‌شود و جلوی اسکرین‌شات را می‌گیرد. فقط اطلاعات قفل رمز ذخیره می‌شود؛ هنوز چیز دیگری نه.</p>
+<p class="lead" data-l="ckb">ئەپەکە ئێستا PIN دەخوازێت، کاتێک جێیدەهێڵیت خۆی قفڵ دەبێت و ڕێگری لە screenshot دەکات. تەنها زانیاریی قفڵی PIN هەڵدەگیرێت؛ هێشتا هیچی تر نا.</p>
+<ul data-l="en">
+  <li>On first launch you create a PIN of 6 to 12 digits. If you forget it, the data cannot be recovered. There is no reset on purpose.</li>
+  <li>The PIN alone is not enough: the data key needs the PIN and this phone's hardware-protected key (Android Keystore, StrongBox when the phone has it).</li>
+  <li>Five wrong attempts start a waiting time that grows: 30 seconds, 1, 5, 15 minutes, then 1 hour.</li>
+  <li>The app locks when you leave it. In Settings you can allow 1 or 5 minutes instead.</li>
+  <li>The screen cannot be captured or recorded, and the recent apps card is blank.</li>
+</ul>
+<ul data-l="fa">
+  <li>در اولین اجرا یک رمز ۶ تا ۱۲ رقمی می‌سازی. اگر فراموشش کنی، اطلاعات قابل بازیابی نیست. بازنشانی عمداً وجود ندارد.</li>
+  <li>رمز به‌تنهایی کافی نیست: کلید داده هم رمز را لازم دارد و هم کلید سخت‌افزاری همین گوشی را (Android Keystore، و StrongBox اگر گوشی داشته باشد).</li>
+  <li>پنج بار رمز اشتباه، زمان انتظاری را شروع می‌کند که زیاد می‌شود: ۳۰ ثانیه، ۱، ۵، ۱۵ دقیقه، بعد ۱ ساعت.</li>
+  <li>برنامه با خروج از آن قفل می‌شود. در تنظیمات می‌توانی ۱ یا ۵ دقیقه مهلت بدهی.</li>
+  <li>از صفحه نمی‌شود اسکرین‌شات یا فیلم گرفت و کارت برنامه در فهرست اخیر خالی است.</li>
+</ul>
+<ul data-l="ckb">
+  <li>لە یەکەم جار PINێکی ٦ بۆ ١٢ ژمارەیی دروست دەکەیت. ئەگەر لەبیرت بچێت، زانیارییەکان ناگەڕێنرێنەوە. ڕیسێت بە ئەنقەست نییە.</li>
+  <li>PIN بە تەنها بەس نییە: کلیلی زانیاری پێویستی بە PIN و کلیلی هەرددەکانی (hardware) ئەم مۆبایلە هەیە (Android Keystore، و StrongBox ئەگەر مۆبایلەکە هەیبێت).</li>
+  <li>پێنج جار PINی هەڵە کاتی چاوەڕوانییەک دەستپێدەکات کە زیاد دەکات: ٣٠ چرکە، ١، ٥، ١٥ خولەک، پاشان ١ کاتژمێر.</li>
+  <li>ئەپەکە کاتێک جێیدەهێڵیت قفڵ دەبێت. لە ڕێکخستنەکان دەتوانیت ١ یان ٥ خولەک مۆڵەت بدەیت.</li>
+  <li>ناکرێت screenshot یان ڤیدیۆ لە شاشەکە بگیرێت و کارتی ئەپەکە لە لیستی دواییەکان بەتاڵە.</li>
+</ul>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en">Because screenshots are blocked, you cannot capture this app for bug reports. Describe what you see, or photograph the screen with another device.</p>
+  <p data-l="fa">چون اسکرین‌شات بسته است، نمی‌توانی برای گزارش خطا از این برنامه عکس صفحه بگیری. آنچه می‌بینی را توضیح بده یا با دستگاه دیگری از صفحه عکس بگیر.</p>
+  <p data-l="ckb">چونکە screenshot بەربەست کراوە، ناتوانیت بۆ ڕاپۆرتی هەڵە شاشەی ئەم ئەپە بگریت. ئەوەی دەیبینیت باسی بکە یان بە ئامێرێکی تر وێنەی شاشەکە بگرە.</p>
+</div></div>
+<div class="callout note"><span class="ic">i</span><div>
+  <p data-l="en">The cryptography core has 13 automatic tests, including official test vectors (RFC 5869 and RFC 7914). They run in GitHub Actions after the build. A red test step does not remove the APK, but tell me about it.</p>
+  <p data-l="fa">هستهٔ رمزنگاری ۱۳ تست خودکار دارد، از جمله بردارهای رسمی (RFC 5869 و RFC 7914). بعد از ساخت در GitHub Actions اجرا می‌شوند. قرمز شدن مرحلهٔ test، APK را حذف نمی‌کند ولی به من بگو.</p>
+  <p data-l="ckb">ناوکی نهێنیکردن ١٣ تێستی خۆکاری هەیە، لەوانە بەردەکانی فەرمی (RFC 5869 و RFC 7914). دوای دروستکردن لە GitHub Actions کار دەکەن. سوورببوونی هەنگاوی test، APK ناسڕێتەوە بەڵام پێم بڵێ.</p>
+</div></div>
+<div class="cl" data-cl="step2a">
+  <div class="cl-head"><b data-l="en">Step 2a checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۲a</b><b data-l="ckb">پشکنینەکانی قۆناغی ٢a</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="a1"><span><span data-l="en">The build is green and the unit-test step is green too (if the test step is red, send me its log).</span><span data-l="fa">ساخت سبز است و مرحلهٔ unit test هم سبز است (اگر test قرمز بود لاگش را برایم بفرست).</span><span data-l="ckb">دروستکردن سەوزە و هەنگاوی unit test یش سەوزە (ئەگەر test سوور بوو لۆگەکەی بۆم بنێرە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="a2"><span><span data-l="en">First launch asks you to create a PIN. A PIN shorter than 6 digits and two different PINs each show an error.</span><span data-l="fa">اولین اجرا از تو می‌خواهد رمز بسازی. رمز کوتاه‌تر از ۶ رقم و دو رمز متفاوت هر کدام خطا نشان می‌دهند.</span><span data-l="ckb">یەکەم جار داوات لێ دەکات PIN دروست بکەیت. PINی کورتتر لە ٦ ژمارە و دوو PINی جیاواز هەریەکەیان هەڵە نیشان دەدەن.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="a3"><span><span data-l="en">After setup you reach the tabs. Settings, Lock now shows the PIN screen, and the right PIN opens it again.</span><span data-l="fa">بعد از ساخت رمز به تب‌ها می‌رسی. تنظیمات، «همین حالا قفل کن» صفحهٔ رمز را نشان می‌دهد و رمز درست دوباره باز می‌کند.</span><span data-l="ckb">دوای دروستکردنی PIN دەگەیتە تابەکان. ڕێکخستنەکان، «ئێستا قفڵ بکە» شاشەی PIN نیشان دەدات و PINی دروست دووبارە دەیکاتەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="a4"><span><span data-l="en">A wrong PIN shows an error, and after five wrong attempts a waiting time starts.</span><span data-l="fa">رمز اشتباه خطا نشان می‌دهد و بعد از ۵ بار اشتباه، زمان انتظار شروع می‌شود.</span><span data-l="ckb">PINی هەڵە هەڵە نیشان دەدات و دوای ٥ جار هەڵە کاتی چاوەڕوانی دەست پێدەکات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="a5"><span><span data-l="en">With "Immediately", pressing Home and coming back asks for the PIN again.</span><span data-l="fa">با گزینهٔ «فوراً»، زدن Home و برگشتن دوباره رمز می‌خواهد.</span><span data-l="ckb">بە هەڵبژاردەی «ڕاستەوخۆ»، لێدانی Home و گەڕانەوە دووبارە PIN دەخوازێت.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="a6"><span><span data-l="en">Changing the language does not lock the app.</span><span data-l="fa">عوض کردن زبان برنامه را قفل نمی‌کند.</span><span data-l="ckb">گۆڕینی زمان ئەپەکە قفڵ ناکات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="a7"><span><span data-l="en">A screenshot attempt fails or shows black, and the recent apps card is hidden.</span><span data-l="fa">گرفتن اسکرین‌شات ناموفق است یا سیاه می‌شود و کارت برنامه در فهرست اخیر پنهان است.</span><span data-l="ckb">screenshot گرتن سەرناکەوێت یان ڕەش دەبێت و کارتی ئەپەکە لە لیستی دواییەکان شاراوەیە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="a8"><span><span data-l="en">Unlocking takes less than about 3 seconds. If it is slower, tell me the phone model.</span><span data-l="fa">باز شدن قفل کمتر از حدود ۳ ثانیه طول می‌کشد. اگر کندتر بود مدل گوشی را بگو.</span><span data-l="ckb">کردنەوەی قفڵ کەمتر لە نزیکەی ٣ چرکە دەخایەنێت. ئەگەر هێواشتر بوو مۆدێلی مۆبایلەکە بڵێ.</span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -393,7 +444,7 @@ adb install -r app-debug.apk</code></pre></div>
     <li>Deleting the repo does not guarantee that every copy is gone.</li>
     <li>If the signing key is stored in GitHub Secrets, GitHub could sign builds in your name. Decided in Step 8.</li>
     <li>The free Actions quota figure is unverified; check it yourself.</li>
-    <li>Step 1 has no PIN and no screenshot protection yet. The disguise only changes the launcher: the real package name <code>org.pocketpad.app</code> is still visible in system settings.</li>
+    <li>The PIN lock is software plus hardware key, but the attempt limiter is software-only (a rooted phone can bypass it) and PBKDF2 is not memory-hard. There is no encrypted database, identity or Duress PIN yet. The disguise only changes the launcher: the package name <code>org.pocketpad.app</code> is still visible in system settings.</li>
     <li>The debug APK is signed with a throwaway debug key and the first CI build is untested, so expect to fix a version problem.</li>
   </ul>
   <ul data-l="fa">
@@ -402,7 +453,7 @@ adb install -r app-debug.apk</code></pre></div>
     <li>حذف ریپو تضمین نمی‌کند همهٔ کپی‌ها از بین بروند.</li>
     <li>اگر کلید امضا در GitHub Secrets باشد، GitHub می‌تواند به نام تو build امضاشده بسازد. در مرحلهٔ ۸ تصمیم می‌گیریم.</li>
     <li>عدد سهمیهٔ رایگان Actions تأیید نشده؛ خودت بررسی کن.</li>
-    <li>مرحلهٔ ۱ هنوز PIN و جلوگیری از اسکرین‌شات ندارد. ظاهر مبدل فقط لانچر را عوض می‌کند: نام واقعی بسته <code>org.pocketpad.app</code> هنوز در تنظیمات سیستم دیده می‌شود.</li>
+    <li>قفل رمز ترکیب نرم‌افزار و کلید سخت‌افزاری است، ولی محدودکنندهٔ تلاش فقط نرم‌افزاری است (گوشی روت‌شده می‌تواند دورش بزند) و PBKDF2 حافظه‌سخت (memory-hard) نیست. هنوز دیتابیس رمزشده، هویت و Duress PIN نداریم. ظاهر مبدل فقط لانچر را عوض می‌کند: نام بسته <code>org.pocketpad.app</code> هنوز در تنظیمات سیستم دیده می‌شود.</li>
     <li>APK دیباگ با یک کلید موقت debug امضا شده و اولین ساخت CI هنوز آزمایش نشده؛ پس انتظار داشته باش یک مشکل نسخه را اصلاح کنیم.</li>
   </ul>
   <ul data-l="ckb">
@@ -411,7 +462,7 @@ adb install -r app-debug.apk</code></pre></div>
     <li>سڕینەوەی ڕیپۆ دڵنیایی نادات کە هەموو کۆپییەکان نەماون.</li>
     <li>ئەگەر کلیلی واژۆ لە GitHub Secrets بێت، GitHub دەتوانێت بە ناوی تۆ build ـی واژۆکراو دروست بکات. لە قۆناغی ٨ بڕیار دەدەین.</li>
     <li>ژمارەی کۆتای بێبەرامبەری Actions پشتڕاست نەکراوەتەوە؛ خۆت بیپشکنە.</li>
-    <li>قۆناغی ١ هێشتا PIN و پاراستنی screenshotی نییە. ڕووکاری گۆڕاو تەنها لاونچەر دەگۆڕێت: ناوی ڕاستەقینەی پاکێج <code>org.pocketpad.app</code> هێشتا لە ڕێکخستنەکانی سیستەمدا دەبینرێت.</li>
+    <li>قفڵی PIN تێکەڵەی نەرمەکاڵا و کلیلی هەرددەکاڵایە، بەڵام سنووردارکەری هەوڵ تەنها نەرمەکاڵایە (مۆبایلی root کراو دەتوانێت بیپەڕێنێت) و PBKDF2 memory-hard نییە. هێشتا داتابەیسی نهێنیکراو، ناسنامە و Duress PIN نییە. ڕووکاری گۆڕاو تەنها لاونچەر دەگۆڕێت: ناوی پاکێج <code>org.pocketpad.app</code> هێشتا لە ڕێکخستنەکانی سیستەمدا دەبینرێت.</li>
     <li>APKی debug بە کلیلێکی کاتی debug واژۆ کراوە و یەکەم دروستکردنی CI هێشتا تاقی نەکراوەتەوە؛ بۆیە چاوەڕێ بکە کێشەیەکی وەشان ڕاست بکەینەوە.</li>
   </ul>
 </div></div>

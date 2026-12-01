@@ -71,3 +71,10 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 7
           if-no-files-found: error
+
+      # The cryptography core has unit tests (RFC test vectors). A failure here is reported
+      # but does not remove the APK that was already uploaded.
+      - name: Run unit tests
+        if: steps.detect.outputs.present == 'true'
+        continue-on-error: true
+        run: gradle --no-daemon --stacktrace :app:testDebugUnitTest

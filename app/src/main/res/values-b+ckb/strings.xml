@@ -21,5 +21,25 @@
     <string name="disguise_notes">تێبینیەکان</string>
     <string name="disguise_calc">ژمێرەر</string>
     <string name="settings_about">دەربارەی ئەم وەشانە</string>
-    <string name="about_body">ئەمە وەشانێکی تاقیکاری سەرەتاییە. هێشتا کەسێکی سەربەخۆ نەیپشکنیوە و کاتێک ئاسایشت لە مەترسیدایە نابێت جێگەی ئامرازێکی وەک Briar یان Signal بگرێتەوە. هێشتا هیچ شتێک هەڵناگیرێت یان نانێردرێت.</string>
+    <string name="lock_setup_title">PINێک دروست بکە</string>
+    <string name="lock_setup_hint">٦ بۆ ١٢ ژمارە بەکاربهێنە. ئەگەر لەبیرت بچێت، زانیارییەکانت ناگەڕێنرێنەوە.</string>
+    <string name="lock_confirm_title">PINەکە دووبارە بنووسەوە</string>
+    <string name="lock_unlock_title">PINەکەت بنووسە</string>
+    <string name="lock_ok">پەسەند</string>
+    <string name="lock_delete">سڕینەوە</string>
+    <string name="lock_checking">پشکنین…</string>
+    <string name="err_short">لانیکەم ٦ ژمارە بنووسە.</string>
+    <string name="err_mismatch">دوو PINەکە وەک یەک نین. دووبارە دەست پێبکەرەوە.</string>
+    <string name="err_wrong">PIN هەڵەیە.</string>
+    <string name="err_blocked">هەوڵی زۆر. دوای %1$d خولەک دووبارە هەوڵبدەرەوە.</string>
+    <string name="err_key_lost">پاشەکەوتی پارێزراوی ئەم مۆبایلە ڕیسێت کراوە، بۆیە زانیارییەکان ناکرێنەوە.</string>
+    <string name="err_storage">PINەکە هەڵنەگیرا. دووبارە هەوڵبدەرەوە.</string>
+    <string name="settings_security">ئاسایش</string>
+    <string name="settings_security_hint">ناکرێت screenshot لە شاشەکە بگیرێت و لە لیستی ئەپە دواییەکان شاراوەیە.</string>
+    <string name="settings_autolock">قفڵبوون کاتێک ئەپەکە جێدەهێڵم</string>
+    <string name="autolock_now">ڕاستەوخۆ</string>
+    <string name="autolock_1">دوای ١ خولەک</string>
+    <string name="autolock_5">دوای ٥ خولەک</string>
+    <string name="settings_lock_now">ئێستا قفڵ بکە</string>
+    <string name="about_body">ئەمە وەشانێکی تاقیکاری سەرەتاییە. هێشتا کەسێکی سەربەخۆ نەیپشکنیوە و کاتێک ئاسایشت لە مەترسیدایە نابێت جێگەی ئامرازێکی وەک Briar یان Signal بگرێتەوە. تەنها زانیاریی قفڵی PIN لەسەر ئەم مۆبایلە هەڵدەگیرێت و هیچ شتێک بۆ هیچ شوێنێک نانێردرێت.</string>
 </resources>

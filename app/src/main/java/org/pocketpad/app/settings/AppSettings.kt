@@ -7,8 +7,15 @@ import org.pocketpad.app.i18n.AppLanguage
 /** Light, dark, or follow the system. */
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
+/** How long the app may stay in the background before it locks again. */
+enum class AutoLock(val millis: Long) {
+    IMMEDIATE(0L),
+    ONE_MINUTE(60_000L),
+    FIVE_MINUTES(300_000L),
+}
+
 /**
- * Non-sensitive interface preferences (language and theme only).
+ * Non-sensitive interface preferences (language, theme and auto-lock delay only).
  *
  * Stored in plain SharedPreferences on purpose: nothing here identifies the person.
  * Anything sensitive must go to the encrypted database introduced in Step 2.
@@ -31,9 +38,17 @@ class AppSettings(context: Context) {
             prefs.edit().putString(KEY_THEME, value.name).apply()
         }
 
+    var autoLock: AutoLock
+        get() = runCatching { AutoLock.valueOf(prefs.getString(KEY_AUTO_LOCK, null) ?: "") }
+            .getOrDefault(AutoLock.IMMEDIATE)
+        set(value) {
+            prefs.edit().putString(KEY_AUTO_LOCK, value.name).apply()
+        }
+
     private companion object {
         const val FILE = "ui_prefs"
         const val KEY_LANGUAGE = "language"
         const val KEY_THEME = "theme"
+        const val KEY_AUTO_LOCK = "auto_lock"
     }
 }

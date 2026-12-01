@@ -6,6 +6,7 @@ Outputs (all fully offline: inline CSS, inline JS, embedded font, no network acc
                           source: docs/src/manual.body.html
   docs/html/README.html   single-language page built from README.md
   docs/html/SETUP.html    single-language page built from docs/SETUP.md
+  docs/html/USER_GUIDE_FA.html  Persian end-user guide built from docs/USER_GUIDE_FA.md
 
 Shared assets live in tools/assets/ (design.css, manual.js, Vazirmatn-subset.woff2).
 
@@ -35,6 +36,7 @@ CSP = ("default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline
 MD_TARGETS = [
     ("README.md", "docs/html/README.html", "ltr", "en"),
     ("docs/SETUP.md", "docs/html/SETUP.html", "rtl", "fa"),
+    ("docs/USER_GUIDE_FA.md", "docs/html/USER_GUIDE_FA.html", "rtl", "fa"),
 ]
 
 THEME_LABELS = {

@@ -20,7 +20,7 @@
     auto:        { fa: 'خودکار', ckb: 'خۆکار', en: 'Auto' },
     light:       { fa: 'روشن', ckb: 'ڕووناک', en: 'Light' },
     dark:        { fa: 'تیره', ckb: 'تاریک', en: 'Dark' },
-    sfoot:       { fa: 'مرحلهٔ ۱ · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ١ · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 1 · docs are updated together with the code' },
+    sfoot:       { fa: 'مرحلهٔ ۲a · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٢a · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 2a · docs are updated together with the code' },
     copy:        { fa: 'کپی', ckb: 'کۆپی', en: 'Copy' },
     copied:      { fa: 'کپی شد ✓', ckb: 'کۆپی کرا ✓', en: 'Copied ✓' },
     failed:      { fa: 'کپی نشد', ckb: 'کۆپی نەکرا', en: 'Copy failed' },

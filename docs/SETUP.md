@@ -43,12 +43,12 @@ gh repo view --json visibility
 
 ```bash
 rm -rf /tmp/chpa-new && mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-02.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-02a.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ ~/chpa/
 cd ~/chpa
 git add -A
 git status --short
-git commit -m "Step 02: short description"
+git commit -m "Step 02a: PIN lock"
 git push
 gh run watch
 ```

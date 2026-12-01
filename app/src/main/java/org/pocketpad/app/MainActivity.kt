@@ -2,11 +2,15 @@ package org.pocketpad.app
 
 import android.content.Context
 import android.os.Bundle
+import android.os.SystemClock
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.pocketpad.app.i18n.LocaleHelper
+import org.pocketpad.app.security.AppLock
+import org.pocketpad.app.security.LockViewModel
 import org.pocketpad.app.settings.AppSettings
 import org.pocketpad.app.settings.SettingsViewModel
 import org.pocketpad.app.ui.PadApp
@@ -20,11 +24,35 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Blocks screenshots and screen recording, and hides the content in the recent apps list.
+        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
             val settingsViewModel: SettingsViewModel = viewModel()
-            PadApp(viewModel = settingsViewModel, onLanguageChanged = { recreate() })
+            val lockViewModel: LockViewModel = viewModel()
+            PadApp(
+                viewModel = settingsViewModel,
+                lockViewModel = lockViewModel,
+                onLanguageChanged = {
+                    // Recreating the activity must not trigger the auto-lock.
+                    AppLock.get(this).expectRecreate()
+                    recreate()
+                },
+            )
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        AppLock.get(this).onForeground(AppSettings(this).autoLock.millis, SystemClock.elapsedRealtime())
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Rotation and similar configuration changes also stop the activity; they must not lock.
+        if (!isChangingConfigurations) {
+            AppLock.get(this).onBackground(AppSettings(this).autoLock.millis, SystemClock.elapsedRealtime())
         }
     }
 }
