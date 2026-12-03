@@ -46,4 +46,24 @@
     <string name="settings_identity_hint">Created on this phone when you first set it up. It is not a phone number and nobody can look it up. You will compare it in person when adding a contact.</string>
     <string name="identity_loading">Preparing…</string>
     <string name="identity_error">The ID could not be prepared.</string>
+    <string name="cancel">Cancel</string>
+    <string name="lock_erase">Erase all data</string>
+    <string name="settings_emergency">Emergency</string>
+    <string name="settings_duress_title">Emergency PIN</string>
+    <string name="settings_duress_hint">If someone forces you to open the app, enter this PIN instead of your real one. The app silently erases your real data for good and opens as an empty app.</string>
+    <string name="duress_status_set">Set</string>
+    <string name="duress_status_unset">Not set</string>
+    <string name="duress_set_button">Set emergency PIN</string>
+    <string name="duress_change_button">Change emergency PIN</string>
+    <string name="duress_remove_button">Remove</string>
+    <string name="duress_enter_title">Choose an emergency PIN</string>
+    <string name="duress_enter_hint">It must be different from your real PIN. Do not write it down next to the real one.</string>
+    <string name="duress_confirm_title">Repeat the emergency PIN</string>
+    <string name="err_same_as_pin">This is your real PIN. Choose a different one.</string>
+    <string name="settings_panic_title">Erase everything</string>
+    <string name="settings_panic_hint">Deletes all data on this phone at once. This cannot be undone.</string>
+    <string name="panic_button">Erase everything now</string>
+    <string name="panic_confirm_title">Erase everything?</string>
+    <string name="panic_confirm_body">All data, your ID and the PIN will be deleted for good. There is no way to get them back.</string>
+    <string name="panic_confirm_yes">Erase</string>
 </resources>

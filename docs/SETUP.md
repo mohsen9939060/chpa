@@ -15,6 +15,20 @@ git --version
 gh --version
 ```
 
+## مسیر پروژه (یک بار)
+
+پوشهٔ پروژه می‌تواند هرجا باشد. مسیرش را در متغیر `CHPA` ذخیره کن:
+
+```bash
+# مسیر را با پوشه‌ای عوض کن که .git در آن است
+echo 'export CHPA="/path/to/chpa"' >> ~/.bashrc
+source ~/.bashrc
+echo "$CHPA"
+ls "$CHPA/.git"
+```
+
+مسیری که نام واقعی‌ات در آن است را داخل فایل‌های پروژه ننویس؛ فقط در `~/.bashrc` خودت نگه دار.
+
 ## تنظیم هویت Git (یک بار)
 
 در GitHub: Settings، بخش Emails، دو گزینهٔ «Keep my email addresses private» و «Block command line pushes that expose my email» را فعال کن و آدرس noreply را بردار.
@@ -27,33 +41,21 @@ gh auth login
 gh auth status
 ```
 
-## اولین push (یک بار)
-
-```bash
-unzip -q ~/Downloads/chpa-step-01b.zip -d ~
-cd ~/chpa
-git init -b main
-git add -A
-git commit -m "Step 01: Android skeleton"
-gh repo create chpa --private --source=. --remote=origin --push
-gh repo view --json visibility
-```
-
 ## چرخهٔ به‌روزرسانی (هر مرحله)
 
 ```bash
 rm -rf /tmp/chpa-new && mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-02b.zip -d /tmp/chpa-new
-rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ ~/chpa/
-cd ~/chpa
+unzip -q ~/Downloads/chpa-step-02c.zip -d /tmp/chpa-new
+rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
+cd "$CHPA"
 git add -A
 git status --short
-git commit -m "Step 02b: ID and encrypted database"
+git commit -m "Step 02c: emergency PIN and panic wipe"
 git push
 gh run watch
 ```
 
-`--exclude='.git'` پوشهٔ `.git` را نگه می‌دارد. `--delete` فایل‌هایی را که در نسخهٔ جدید نیستند پاک می‌کند؛ پس هیچ فایل مهمی (مثل keystore) داخل `~/chpa` نگه نداری.
+`--exclude='.git'` پوشهٔ `.git` را نگه می‌دارد. `--delete` فایل‌هایی را که در نسخهٔ جدید نیستند پاک می‌کند؛ پس هیچ فایل مهمی (مثل keystore) داخل پوشهٔ پروژه نگه نداری.
 
 ## دریافت و نصب APK
 
@@ -64,23 +66,30 @@ adb devices
 adb install -r app-debug.apk
 ```
 
-بعد از تست، USB debugging را در گوشی خاموش کن.
+با `-r` نصب روی نسخهٔ قبلی انجام می‌شود و اطلاعات برنامه (رمز، شناسه) می‌ماند. بعد از تست، USB debugging را در گوشی خاموش کن.
 
-## بررسی رمزبودن دیتابیس (فقط نسخهٔ debug)
+## بررسی‌ها با adb (فقط نسخهٔ debug)
+
+دیتابیس رمزشده است (نباید متن `SQLite format 3` را ببینی):
 
 ```bash
 adb shell run-as org.pocketpad.app ls databases
 adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd
 ```
 
-نباید متن `SQLite format 3` را ببینی؛ باید بایت‌های تصادفی باشد.
+بعد از «پاک کردن همه چیز» نباید دیتابیس یا فایل قفل مانده باشد:
+
+```bash
+adb shell run-as org.pocketpad.app ls -la databases no_backup
+```
 
 ## اگر در خطر بودی (حذف)
 
 ```bash
+echo "$CHPA"        # اول مطمئن شو مسیر درست است
 gh auth refresh -h github.com -s delete_repo
 gh repo delete USERNAME/chpa --yes
-rm -rf ~/chpa /tmp/chpa-new ~/Downloads/chpa-step-*.zip
+rm -rf "$CHPA" /tmp/chpa-new ~/Downloads/chpa-step-*.zip
 gh auth logout
 ```
 

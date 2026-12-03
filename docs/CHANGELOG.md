@@ -1,5 +1,14 @@
 # Changelog
 
+## Step 02c - Emergency PIN and panic wipe
+- Emergency PIN: destroys keys and data, then opens an empty profile with the same PIN; always-present slot so the
+  vault file does not reveal whether it is used; same timing as a wrong PIN.
+- Panic wipe from Settings and from the PIN screen (no PIN needed), with a confirmation dialog.
+- Wipe destroys the keys first (including the Android Keystore key), then deletes the files.
+- Vault format version 2; version 1 files are upgraded automatically at the next unlock.
+- 27 pure unit tests pass locally (6 new for the emergency PIN and the format upgrade).
+- Docs now use the `$CHPA` variable instead of a fixed project folder; new "Project folder" section.
+
 ## Step 02b - Identity and encrypted database
 - Identity: Ed25519 key pair created on first unlock (Google Tink); private seed sealed in the database.
 - Encrypted local database: Room on SQLCipher, key derived from the vault data key, opened only while unlocked.

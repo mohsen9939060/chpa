@@ -288,6 +288,15 @@ sudo apt install -y git gh zip unzip rsync adb python3-markdown
 git --version
 gh --version
 </code></pre>
+<h2>مسیر پروژه (یک بار)</h2>
+<p>پوشهٔ پروژه می‌تواند هرجا باشد. مسیرش را در متغیر <code>CHPA</code> ذخیره کن:</p>
+<pre><code class="language-bash"># مسیر را با پوشه‌ای عوض کن که .git در آن است
+echo 'export CHPA=&quot;/path/to/chpa&quot;' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+echo &quot;$CHPA&quot;
+ls &quot;$CHPA/.git&quot;
+</code></pre>
+<p>مسیری که نام واقعی‌ات در آن است را داخل فایل‌های پروژه ننویس؛ فقط در <code>~/.bashrc</code> خودت نگه دار.</p>
 <h2>تنظیم هویت Git (یک بار)</h2>
 <p>در GitHub: Settings، بخش Emails، دو گزینهٔ «Keep my email addresses private» و «Block command line pushes that expose my email» را فعال کن و آدرس noreply را بردار.</p>
 <pre><code class="language-bash">git config --global user.name &quot;USERNAME&quot;
@@ -296,43 +305,38 @@ git config --global init.defaultBranch main
 gh auth login
 gh auth status
 </code></pre>
-<h2>اولین push (یک بار)</h2>
-<pre><code class="language-bash">unzip -q ~/Downloads/chpa-step-01b.zip -d ~
-cd ~/chpa
-git init -b main
-git add -A
-git commit -m &quot;Step 01: Android skeleton&quot;
-gh repo create chpa --private --source=. --remote=origin --push
-gh repo view --json visibility
-</code></pre>
 <h2>چرخهٔ به‌روزرسانی (هر مرحله)</h2>
 <pre><code class="language-bash">rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-02b.zip -d /tmp/chpa-new
-rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ ~/chpa/
-cd ~/chpa
+unzip -q ~/Downloads/chpa-step-02c.zip -d /tmp/chpa-new
+rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ &quot;$CHPA&quot;/
+cd &quot;$CHPA&quot;
 git add -A
 git status --short
-git commit -m &quot;Step 02b: ID and encrypted database&quot;
+git commit -m &quot;Step 02c: emergency PIN and panic wipe&quot;
 git push
 gh run watch
 </code></pre>
-<p><code>--exclude='.git'</code> پوشهٔ <code>.git</code> را نگه می‌دارد. <code>--delete</code> فایل‌هایی را که در نسخهٔ جدید نیستند پاک می‌کند؛ پس هیچ فایل مهمی (مثل keystore) داخل <code>~/chpa</code> نگه نداری.</p>
+<p><code>--exclude='.git'</code> پوشهٔ <code>.git</code> را نگه می‌دارد. <code>--delete</code> فایل‌هایی را که در نسخهٔ جدید نیستند پاک می‌کند؛ پس هیچ فایل مهمی (مثل keystore) داخل پوشهٔ پروژه نگه نداری.</p>
 <h2>دریافت و نصب APK</h2>
 <pre><code class="language-bash">gh run list --limit 3
 gh run download RUN_ID --name debug-apk
 adb devices
 adb install -r app-debug.apk
 </code></pre>
-<p>بعد از تست، USB debugging را در گوشی خاموش کن.</p>
-<h2>بررسی رمزبودن دیتابیس (فقط نسخهٔ debug)</h2>
+<p>با <code>-r</code> نصب روی نسخهٔ قبلی انجام می‌شود و اطلاعات برنامه (رمز، شناسه) می‌ماند. بعد از تست، USB debugging را در گوشی خاموش کن.</p>
+<h2>بررسی‌ها با adb (فقط نسخهٔ debug)</h2>
+<p>دیتابیس رمزشده است (نباید متن <code>SQLite format 3</code> را ببینی):</p>
 <pre><code class="language-bash">adb shell run-as org.pocketpad.app ls databases
 adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd
 </code></pre>
-<p>نباید متن <code>SQLite format 3</code> را ببینی؛ باید بایت‌های تصادفی باشد.</p>
+<p>بعد از «پاک کردن همه چیز» نباید دیتابیس یا فایل قفل مانده باشد:</p>
+<pre><code class="language-bash">adb shell run-as org.pocketpad.app ls -la databases no_backup
+</code></pre>
 <h2>اگر در خطر بودی (حذف)</h2>
-<pre><code class="language-bash">gh auth refresh -h github.com -s delete_repo
+<pre><code class="language-bash">echo &quot;$CHPA&quot;        # اول مطمئن شو مسیر درست است
+gh auth refresh -h github.com -s delete_repo
 gh repo delete USERNAME/chpa --yes
-rm -rf ~/chpa /tmp/chpa-new ~/Downloads/chpa-step-*.zip
+rm -rf &quot;$CHPA&quot; /tmp/chpa-new ~/Downloads/chpa-step-*.zip
 gh auth logout
 </code></pre>
 <p>حذف ریپو تضمین پاک‌شدن همهٔ کپی‌ها نیست؛ زود تصمیم بگیر.</p>

@@ -28,10 +28,13 @@ import androidx.navigation.compose.rememberNavController
 import org.pocketpad.app.R
 import org.pocketpad.app.identity.IdentityUi
 import org.pocketpad.app.identity.IdentityViewModel
+import org.pocketpad.app.security.DuressUi
+import org.pocketpad.app.security.DuressViewModel
 import org.pocketpad.app.security.LockStatus
 import org.pocketpad.app.security.LockViewModel
 import org.pocketpad.app.settings.SettingsViewModel
 import org.pocketpad.app.settings.UiSettings
+import org.pocketpad.app.ui.screens.DuressSetupScreen
 import org.pocketpad.app.ui.screens.LockScreen
 import org.pocketpad.app.ui.screens.PlaceholderScreen
 import org.pocketpad.app.ui.screens.SettingsScreen
@@ -50,16 +53,29 @@ fun PadApp(
     viewModel: SettingsViewModel,
     lockViewModel: LockViewModel,
     identityViewModel: IdentityViewModel,
+    duressViewModel: DuressViewModel,
     onLanguageChanged: () -> Unit,
 ) {
     val ui by viewModel.state.collectAsState()
     val lockUi by lockViewModel.state.collectAsState()
     val identityUi by identityViewModel.state.collectAsState()
+    val duressUi by duressViewModel.state.collectAsState()
     val dark = isDarkTheme(ui.theme)
     SystemBarsEffect(dark)
     PadTheme(dark = dark, language = ui.language) {
         if (lockUi.status == LockStatus.UNLOCKED) {
-            PadScaffold(viewModel, lockViewModel, ui, identityUi, onLanguageChanged)
+            if (duressUi.active) {
+                DuressSetupScreen(
+                    ui = duressUi,
+                    language = ui.language,
+                    onDigit = duressViewModel::onDigit,
+                    onBackspace = duressViewModel::onBackspace,
+                    onSubmit = duressViewModel::onSubmit,
+                    onCancel = duressViewModel::cancel,
+                )
+            } else {
+                PadScaffold(viewModel, lockViewModel, duressViewModel, ui, identityUi, duressUi, onLanguageChanged)
+            }
         } else {
             LockScreen(
                 ui = lockUi,
@@ -67,6 +83,7 @@ fun PadApp(
                 onDigit = lockViewModel::onDigit,
                 onBackspace = lockViewModel::onBackspace,
                 onSubmit = lockViewModel::onSubmit,
+                onErase = lockViewModel::panicWipe,
             )
         }
     }
@@ -92,8 +109,10 @@ private fun SystemBarsEffect(dark: Boolean) {
 private fun PadScaffold(
     viewModel: SettingsViewModel,
     lockViewModel: LockViewModel,
+    duressViewModel: DuressViewModel,
     ui: UiSettings,
     identity: IdentityUi,
+    duress: DuressUi,
     onLanguageChanged: () -> Unit,
 ) {
     val nav = rememberNavController()
@@ -132,6 +151,7 @@ private fun PadScaffold(
                 SettingsScreen(
                     ui = ui,
                     identity = identity,
+                    duress = duress,
                     onLanguage = { language ->
                         if (language != ui.language) {
                             viewModel.setLanguage(language)
@@ -142,6 +162,9 @@ private fun PadScaffold(
                     onDisguise = viewModel::setDisguise,
                     onAutoLock = viewModel::setAutoLock,
                     onLockNow = lockViewModel::lockNow,
+                    onDuressStart = duressViewModel::start,
+                    onDuressRemove = duressViewModel::remove,
+                    onPanic = lockViewModel::panicWipe,
                 )
             }
         }

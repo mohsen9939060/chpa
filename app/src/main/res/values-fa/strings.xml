@@ -46,4 +46,24 @@
     <string name="settings_identity_hint">هنگام اولین راه‌اندازی روی همین گوشی ساخته شده است. شمارهٔ تلفن نیست و کسی نمی‌تواند پیدایش کند. هنگام افزودن مخاطب، آن را حضوری مقایسه می‌کنی.</string>
     <string name="identity_loading">در حال آماده‌سازی…</string>
     <string name="identity_error">شناسه آماده نشد.</string>
+    <string name="cancel">انصراف</string>
+    <string name="lock_erase">پاک کردن همهٔ اطلاعات</string>
+    <string name="settings_emergency">اضطراری</string>
+    <string name="settings_duress_title">رمز اضطراری</string>
+    <string name="settings_duress_hint">اگر کسی تو را مجبور به باز کردن برنامه کرد، به‌جای رمز اصلی این رمز را وارد کن. برنامه بی‌صدا اطلاعات واقعی‌ات را برای همیشه پاک می‌کند و مثل یک برنامهٔ خالی باز می‌شود.</string>
+    <string name="duress_status_set">تنظیم شده</string>
+    <string name="duress_status_unset">تنظیم نشده</string>
+    <string name="duress_set_button">تنظیم رمز اضطراری</string>
+    <string name="duress_change_button">تغییر رمز اضطراری</string>
+    <string name="duress_remove_button">حذف</string>
+    <string name="duress_enter_title">یک رمز اضطراری انتخاب کن</string>
+    <string name="duress_enter_hint">باید با رمز اصلی‌ات فرق کند. آن را کنار رمز اصلی ننویس.</string>
+    <string name="duress_confirm_title">رمز اضطراری را دوباره وارد کن</string>
+    <string name="err_same_as_pin">این همان رمز اصلی توست. رمز دیگری انتخاب کن.</string>
+    <string name="settings_panic_title">پاک کردن همه چیز</string>
+    <string name="settings_panic_hint">همهٔ اطلاعات این گوشی را یک‌جا پاک می‌کند. قابل بازگشت نیست.</string>
+    <string name="panic_button">همین حالا همه چیز را پاک کن</string>
+    <string name="panic_confirm_title">همه چیز پاک شود؟</string>
+    <string name="panic_confirm_body">همهٔ اطلاعات، شناسه و رمز برای همیشه پاک می‌شوند. هیچ راهی برای برگرداندنشان نیست.</string>
+    <string name="panic_confirm_yes">پاک کن</string>
 </resources>

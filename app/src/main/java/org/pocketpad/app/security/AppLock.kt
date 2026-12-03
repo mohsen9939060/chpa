@@ -4,6 +4,7 @@ import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import org.pocketpad.app.data.AppData
 import org.pocketpad.app.security.vault.KeystoreSecretWrapper
 import org.pocketpad.app.security.vault.LockoutPolicy
 import org.pocketpad.app.security.vault.VaultCore
@@ -11,8 +12,9 @@ import org.pocketpad.app.security.vault.VaultKeyLostException
 import org.pocketpad.app.security.vault.VaultStore
 
 /**
- * Owns the PIN lock for the whole process: creating the PIN, unlocking, locking and the
- * attempt limiter. The data key lives only in memory while unlocked and is wiped on lock.
+ * Owns the PIN lock for the whole process: creating the PIN, unlocking, locking, the attempt
+ * limiter, the emergency PIN and the panic wipe. The data key lives only in memory while
+ * unlocked and is wiped on lock.
  */
 class AppLock private constructor(context: Context) {
 
@@ -23,7 +25,14 @@ class AppLock private constructor(context: Context) {
         data object KeyLost : UnlockResult
     }
 
-    private val store = VaultStore(context.applicationContext)
+    sealed interface DuressSetResult {
+        data object Success : DuressSetResult
+        data object SameAsPin : DuressSetResult
+        data object Failure : DuressSetResult
+    }
+
+    private val appContext = context.applicationContext
+    private val store = VaultStore(appContext)
     private val wrapper = KeystoreSecretWrapper()
     private val stateLock = Any()
 
@@ -46,7 +55,12 @@ class AppLock private constructor(context: Context) {
         replaceDataKey(created.dataKey)
     }
 
-    /** Tries [pin]. Slow (key derivation): call off the main thread. */
+    /**
+     * Tries [pin]. Slow (key derivation): call off the main thread.
+     *
+     * If [pin] is the emergency PIN, all real data and keys are destroyed and a fresh, empty profile
+     * is opened with that PIN. The result is then [UnlockResult.Success], exactly like a normal unlock.
+     */
     fun unlock(pin: CharArray, nowMs: Long = System.currentTimeMillis()): UnlockResult {
         val record = store.read() ?: return UnlockResult.KeyLost
         if (nowMs < record.lockedUntilMs) return UnlockResult.Blocked(record.lockedUntilMs)
@@ -58,14 +72,25 @@ class AppLock private constructor(context: Context) {
         }
 
         if (key == null) {
+            // Always runs when a slot exists, so a wrong PIN and the emergency PIN take equally long.
+            val isEmergency = try {
+                VaultCore.matchesDuress(pin, record, wrapper)
+            } catch (e: VaultKeyLostException) {
+                false
+            }
+            if (isEmergency) {
+                startFreshProfile(pin)
+                return UnlockResult.Success
+            }
             val failed = record.failedAttempts + 1
             val until = nowMs + LockoutPolicy.delayMsAfterFailures(failed)
             store.write(record.withAttempts(failed, until))
             return UnlockResult.WrongPin(failed, until)
         }
-        if (record.failedAttempts != 0 || record.lockedUntilMs != 0L) {
-            store.write(record.withAttempts(0, 0L))
-        }
+
+        var updated = VaultCore.upgradeIfNeeded(record, key)
+        if (record.failedAttempts != 0 || record.lockedUntilMs != 0L) updated = updated.withAttempts(0, 0L)
+        if (updated !== record) store.write(updated)
         replaceDataKey(key)
         return UnlockResult.Success
     }
@@ -89,6 +114,78 @@ class AppLock private constructor(context: Context) {
             key.fill(0)
         }
     }
+
+    // ---------------- emergency PIN ----------------
+
+    /** Whether an emergency PIN is set. Only known while unlocked. */
+    fun isDuressConfigured(): Boolean {
+        val record = store.read() ?: return false
+        return withDataKey { VaultCore.isDuressConfigured(record, it) } ?: false
+    }
+
+    /** Sets or changes the emergency PIN. It must differ from the real PIN. Slow: call off the main thread. */
+    fun setDuressPin(pin: CharArray): DuressSetResult {
+        val record = store.read() ?: return DuressSetResult.Failure
+        val key = synchronized(stateLock) { dataKey?.copyOf() } ?: return DuressSetResult.Failure
+        try {
+            VaultCore.open(pin, record, wrapper)?.let {
+                it.fill(0)
+                return DuressSetResult.SameAsPin
+            }
+            store.write(VaultCore.withDuressPin(record, pin, key, wrapper))
+            return DuressSetResult.Success
+        } catch (e: Exception) {
+            return DuressSetResult.Failure
+        } finally {
+            key.fill(0)
+        }
+    }
+
+    /** Removes the emergency PIN. */
+    fun removeDuressPin(): Boolean {
+        val record = store.read() ?: return false
+        return withDataKey { key ->
+            try {
+                store.write(VaultCore.withoutDuress(record, key))
+                true
+            } catch (e: Exception) {
+                false
+            }
+        } ?: false
+    }
+
+    // ---------------- wipe ----------------
+
+    /** Deletes everything on this phone: data, database, PIN vault, hardware key and interface settings. */
+    fun panicWipe() {
+        eraseAllData()
+        appContext.getSharedPreferences("ui_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+    }
+
+    /**
+     * Destroys the keys first (that is what makes the data unreadable: encrypted files without
+     * their keys are useless), then removes the files too.
+     */
+    private fun eraseAllData() {
+        lock()
+        AppData.get(appContext).deleteFiles()
+        store.delete()
+        try {
+            wrapper.deleteKey()
+        } catch (e: Exception) {
+            // The vault file is already gone, so the hardware key alone opens nothing.
+        }
+        listOf(appContext.filesDir, appContext.cacheDir, appContext.noBackupFilesDir, appContext.codeCacheDir)
+            .forEach { dir -> dir?.listFiles()?.forEach { it.deleteRecursively() } }
+    }
+
+    /** After the emergency PIN: an empty profile that opens with the same PIN. */
+    private fun startFreshProfile(pin: CharArray) {
+        eraseAllData()
+        createPin(pin)
+    }
+
+    // ---------------- auto-lock ----------------
 
     /** Call before recreating the activity on purpose (language change) so it does not lock. */
     fun expectRecreate() {

@@ -11,6 +11,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.pocketpad.app.i18n.LocaleHelper
 import org.pocketpad.app.identity.IdentityViewModel
 import org.pocketpad.app.security.AppLock
+import org.pocketpad.app.security.DuressViewModel
 import org.pocketpad.app.security.LockViewModel
 import org.pocketpad.app.settings.AppSettings
 import org.pocketpad.app.settings.SettingsViewModel
@@ -33,10 +34,12 @@ class MainActivity : ComponentActivity() {
             val settingsViewModel: SettingsViewModel = viewModel()
             val lockViewModel: LockViewModel = viewModel()
             val identityViewModel: IdentityViewModel = viewModel()
+            val duressViewModel: DuressViewModel = viewModel()
             PadApp(
                 viewModel = settingsViewModel,
                 lockViewModel = lockViewModel,
                 identityViewModel = identityViewModel,
+                duressViewModel = duressViewModel,
                 onLanguageChanged = {
                     // Recreating the activity must not trigger the auto-lock.
                     AppLock.get(this).expectRecreate()

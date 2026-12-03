@@ -36,7 +36,7 @@ A state that controls domestic ISPs and servers. Assumed capabilities:
 | Tor blocked by DPI | Bridges: obfs4, Snowflake, WebTunnel | 3 | Bridges can be enumerated and blocked |
 | Message content read in transit | E2EE, forward secrecy | 4-5 | Implementation bugs (no audit) |
 | Phone seized, locked | PIN lock; data key needs the PIN and the phone's hardware key (Android Keystore / StrongBox); attempt limiter; auto-lock; database encrypted with SQLCipher (key derived from the vault) | 2a, 2b done | Weak PIN, rooted phone can bypass the software limiter, keys are in memory while unlocked, PBKDF2 is not memory-hard |
-| Phone seized, coerced unlock | Duress PIN, panic wipe | 2 | Adversary may suspect a decoy |
+| Phone seized, coerced unlock | Emergency PIN: destroys the keys and data, then opens an empty profile; panic wipe from Settings or from the PIN screen | 2c done | An informed adversary may not accept an empty app; copies made before the wipe are unaffected; erasing relies on the Keystore deleting the key |
 | Screenshots or recent-apps leak | FLAG_SECURE on the only activity | 2a done | Camera pointed at the screen |
 | App identified on the phone | Neutral name and icon (activity-alias), no permissions, backups off | 1 (done) | Package name `org.pocketpad.app` and the APK are still findable in system settings |
 | Stolen or forged identity | Ed25519 key pair made on the phone, private seed sealed in the encrypted database, short ID compared in person | 2b done, 4 | No backup by design; trust depends on the in-person comparison |

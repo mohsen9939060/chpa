@@ -16,14 +16,21 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -36,6 +43,7 @@ import org.pocketpad.app.R
 import org.pocketpad.app.i18n.AppLanguage
 import org.pocketpad.app.identity.IdentityState
 import org.pocketpad.app.identity.IdentityUi
+import org.pocketpad.app.security.DuressUi
 import org.pocketpad.app.settings.AutoLock
 import org.pocketpad.app.settings.ThemeMode
 import org.pocketpad.app.settings.UiSettings
@@ -46,12 +54,17 @@ import org.pocketpad.app.stealth.AppDisguise
 fun SettingsScreen(
     ui: UiSettings,
     identity: IdentityUi,
+    duress: DuressUi,
     onLanguage: (AppLanguage) -> Unit,
     onTheme: (ThemeMode) -> Unit,
     onDisguise: (AppDisguise.Option) -> Unit,
     onAutoLock: (AutoLock) -> Unit,
     onLockNow: () -> Unit,
+    onDuressStart: () -> Unit,
+    onDuressRemove: () -> Unit,
+    onPanic: () -> Unit,
 ) {
+    var confirmPanic by remember { mutableStateOf(false) }
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -91,6 +104,44 @@ fun SettingsScreen(
             OutlinedButton(onClick = onLockNow) { Text(stringResource(R.string.settings_lock_now)) }
         }
 
+        SettingsCard(R.string.settings_emergency) {
+            Text(text = stringResource(R.string.settings_duress_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.settings_duress_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = stringResource(if (duress.configured) R.string.duress_status_set else R.string.duress_status_unset),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                OutlinedButton(onClick = onDuressStart) {
+                    Text(stringResource(if (duress.configured) R.string.duress_change_button else R.string.duress_set_button))
+                }
+                if (duress.configured) {
+                    TextButton(onClick = onDuressRemove) { Text(stringResource(R.string.duress_remove_button)) }
+                }
+            }
+            Spacer(Modifier.height(20.dp))
+            Text(text = stringResource(R.string.settings_panic_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.settings_panic_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(8.dp))
+            Button(
+                onClick = { confirmPanic = true },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ),
+            ) { Text(stringResource(R.string.panic_button)) }
+        }
+
         SettingsCard(R.string.settings_theme) {
             OptionRow(stringResource(R.string.theme_system), ui.theme == ThemeMode.SYSTEM) { onTheme(ThemeMode.SYSTEM) }
             OptionRow(stringResource(R.string.theme_light), ui.theme == ThemeMode.LIGHT) { onTheme(ThemeMode.LIGHT) }
@@ -113,6 +164,15 @@ fun SettingsScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+    if (confirmPanic) {
+        PanicDialog(
+            onConfirm = {
+                confirmPanic = false
+                onPanic()
+            },
+            onDismiss = { confirmPanic = false },
+        )
     }
 }
 

@@ -72,6 +72,11 @@ class LockViewModel(app: Application) : AndroidViewModel(app) {
     /** Locks the app right now (from settings). */
     fun lockNow() = lock.lock()
 
+    /** Erases everything on this phone. The lock screen then shows first-time setup again. */
+    fun panicWipe() {
+        viewModelScope.launch(Dispatchers.IO) { lock.panicWipe() }
+    }
+
     private fun submitSetup() {
         if (length < MIN_PIN) {
             _state.update { it.copy(error = LockError.TOO_SHORT) }

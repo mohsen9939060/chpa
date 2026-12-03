@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,8 +18,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -41,44 +47,34 @@ fun LockScreen(
     onDigit: (Char) -> Unit,
     onBackspace: () -> Unit,
     onSubmit: () -> Unit,
+    onErase: () -> Unit,
 ) {
+    var confirmErase by remember { mutableStateOf(false) }
     val title = when (ui.status) {
         LockStatus.SETUP -> R.string.lock_setup_title
         LockStatus.SETUP_CONFIRM -> R.string.lock_confirm_title
         else -> R.string.lock_unlock_title
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .systemBarsPadding()
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+    PinEntryLayout(
+        title = stringResource(title),
+        hint = if (ui.status == LockStatus.SETUP) stringResource(R.string.lock_setup_hint) else null,
+        entered = ui.entered,
+        message = messageFor(ui),
+        isError = ui.error != null && !ui.busy,
+        enabled = !ui.busy,
+        language = language,
+        onDigit = onDigit,
+        onBackspace = onBackspace,
+        onSubmit = onSubmit,
     ) {
-        Text(text = stringResource(title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-        if (ui.status == LockStatus.SETUP) {
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.lock_setup_hint),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
+        if (ui.status == LockStatus.LOCKED) {
+            TextButton(onClick = { confirmErase = true }, enabled = !ui.busy) {
+                Text(stringResource(R.string.lock_erase), color = MaterialTheme.colorScheme.error)
+            }
         }
-        Spacer(Modifier.height(24.dp))
-        PinDots(ui.entered)
-        Spacer(Modifier.height(16.dp))
-        Text(
-            text = messageFor(ui),
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (ui.error != null && !ui.busy) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.height(44.dp),
-        )
-        Spacer(Modifier.height(8.dp))
-        Keypad(language, enabled = !ui.busy, onDigit, onBackspace, onSubmit)
+    }
+    if (confirmErase) {
+        PanicDialog(onConfirm = { confirmErase = false; onErase() }, onDismiss = { confirmErase = false })
     }
 }
 
@@ -93,6 +89,58 @@ private fun messageFor(ui: LockUi): String {
         LockError.KEY_LOST -> stringResource(R.string.err_key_lost)
         LockError.STORAGE -> stringResource(R.string.err_storage)
         null -> ""
+    }
+}
+
+/** Shared layout for every PIN screen: title, dots, message, keypad and optional extra content. */
+@Composable
+internal fun PinEntryLayout(
+    title: String,
+    hint: String?,
+    entered: Int,
+    message: String,
+    isError: Boolean,
+    enabled: Boolean,
+    language: AppLanguage,
+    onDigit: (Char) -> Unit,
+    onBackspace: () -> Unit,
+    onSubmit: () -> Unit,
+    extra: @Composable ColumnScope.() -> Unit = {},
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .systemBarsPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(text = title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        if (hint != null) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = hint,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+        Spacer(Modifier.height(24.dp))
+        PinDots(entered)
+        Spacer(Modifier.height(16.dp))
+        Text(
+            text = message,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.height(44.dp),
+        )
+        Spacer(Modifier.height(8.dp))
+        Keypad(language, enabled, onDigit, onBackspace, onSubmit)
+        Spacer(Modifier.height(12.dp))
+        extra()
     }
 }
 

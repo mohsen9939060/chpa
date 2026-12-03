@@ -90,3 +90,21 @@ dataKey       random 32 bytes, stored encrypted with kek (AES-256-GCM); protects
 - **compileSdk 37 on AGP 8.13.2** (found by the first CI build of 2b): SQLCipher 4.18.0 declares a minimum compileSdk of 37.
   Alternatives rejected: an older SQLCipher (unverified runtime match with Room 2.8) and AGP 9 (conflicts with KSP).
 
+## Step 2c: emergency PIN and wipe (D16, D17)
+
+- **D16 Emergency PIN.** The vault has a second slot with its own salt and a verifier encrypted under
+  `HKDF(PBKDF2(emergencyPin, salt2), masterSecret, "chpa/duress-kek/v1")`. It proves "this is the emergency PIN" and opens
+  nothing. The slot always exists: when unused it holds random bytes of identical sizes (and the first byte of a real AEAD
+  blob), and "is it set" is a flag sealed with the data key (`SubKeys.flagsKey`). Unlock always runs the second derivation
+  when the real PIN fails, so a wrong PIN and the emergency PIN take equally long.
+- **On the emergency PIN**: destroy data and keys, then create a fresh vault with that same PIN and open an empty profile
+  (new identity, empty database). The call returns `Success`, like a normal unlock.
+- **D17 Wipe = crypto-erase first.** `AppLock.panicWipe()` and the emergency path lock the app, delete the database
+  files, delete the vault file, delete the Android Keystore key (so even leftover ciphertext is useless), and then remove
+  every file in the app's directories. Panic also clears interface settings.
+- **Vault format version 2** adds the emergency slot. Version 1 files (steps 2a/2b) are read and upgraded at the next
+  successful unlock.
+- The emergency PIN must differ from the real PIN (checked at setup by trying to open the real vault with it).
+- Not done on purpose: wipe after N wrong attempts (accidental wipes would be too costly); a "change PIN" screen
+  (the design supports it by re-encrypting only the data key).
+

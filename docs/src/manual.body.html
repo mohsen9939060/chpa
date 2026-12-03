@@ -85,21 +85,21 @@
   <li>GitHub knows who you are. The repo, commits and builds are tied to your real account, and GitHub (Microsoft) can see everything and answer legal requests.</li>
   <li>Keep your real email out of commits by using GitHub's noreply address (set up below). This matters most on the day the repo becomes public, because history is permanent.</li>
   <li>Never put your real name, phone number or address in code, README or docs.</li>
-  <li>Keep a local copy. Your <code>~/chpa</code> folder and the step ZIPs are your backup, so deleting the repo never loses work.</li>
+  <li>Keep a local copy. Your <code>$CHPA</code> folder and the step ZIPs are your backup, so deleting the repo never loses work.</li>
   <li>Never commit passwords, tokens or signing keys.</li>
 </ul>
 <ul data-l="fa">
   <li>GitHub می‌داند تو کیستی. ریپو، کامیت‌ها و ساخت‌ها به حساب واقعی‌ات وصل‌اند و GitHub (مایکروسافت) همه چیز را می‌بیند و می‌تواند به درخواست‌های قانونی پاسخ دهد.</li>
   <li>ایمیل واقعی‌ات را با آدرس noreply خود GitHub (در بخش‌های بعد تنظیم می‌شود) از کامیت‌ها دور نگه دار. این مهم‌ترین موضوع روزی است که ریپو عمومی می‌شود، چون تاریخچه ماندگار است.</li>
   <li>هرگز نام واقعی، شمارهٔ تلفن یا آدرس را در کد، README یا مستندات ننویس.</li>
-  <li>یک نسخهٔ محلی نگه دار. پوشهٔ <code>~/chpa</code> و ZIPهای مراحل پشتیبان توست؛ پس حذف ریپو هیچ کاری را از بین نمی‌برد.</li>
+  <li>یک نسخهٔ محلی نگه دار. پوشهٔ <code>$CHPA</code> و ZIPهای مراحل پشتیبان توست؛ پس حذف ریپو هیچ کاری را از بین نمی‌برد.</li>
   <li>هرگز رمز، توکن یا کلید امضا را commit نکن.</li>
 </ul>
 <ul data-l="ckb">
   <li>GitHub دەزانێت تۆ کێیت. ڕیپۆ، commitەکان و دروستکردنەکان بە ئەکاونتی ڕاستەقینەتەوە بەستراون و GitHub (مایکرۆسۆفت) هەموو شتێک دەبینێت و دەتوانێت وەڵامی داواکاری یاسایی بداتەوە.</li>
   <li>ئیمەیڵی ڕاستەقینەت بە ناونیشانی noreplyی خودی GitHub (لە بەشەکانی دواتر ڕێک دەخرێت) لە commitەکان دووربخەرەوە. ئەمە لە ڕۆژی گشتیکردنی ڕیپۆدا گرنگترینە، چونکە مێژوو بەردەوامە.</li>
   <li>هەرگیز ناوی ڕاستەقینە، ژمارەی مۆبایل یان ناونیشان لە کۆد، README یان بەڵگەکاندا مەنووسە.</li>
-  <li>کۆپییەکی ناوخۆیی بهێڵەرەوە. بوخچەی <code>~/chpa</code> و ZIPـی قۆناغەکان پشتگیری تۆن؛ بۆیە سڕینەوەی ڕیپۆ هیچ کارێک لەناو نابات.</li>
+  <li>کۆپییەکی ناوخۆیی بهێڵەرەوە. بوخچەی <code>$CHPA</code> و ZIPـی قۆناغەکان پشتگیری تۆن؛ بۆیە سڕینەوەی ڕیپۆ هیچ کارێک لەناو نابات.</li>
   <li>هەرگیز تێپەڕەوشە، token یان کلیلی واژۆ commit مەکە.</li>
 </ul>
 <div class="callout bad"><span class="ic">!</span><div>
@@ -124,7 +124,8 @@ gh repo delete USERNAME/chpa --yes</code></pre></div>
     <div class="st" data-l="en"><b>Remove local copies</b>Delete the project folder and the ZIPs. Full-disk encryption protects deleted files far better than any delete command.</div>
     <div class="st" data-l="fa"><b>کپی‌های محلی را پاک کن</b>پوشهٔ پروژه و ZIPها را حذف کن. رمزگذاری کل دیسک از فایل‌های حذف‌شده خیلی بهتر از هر دستور حذف محافظت می‌کند.</div>
     <div class="st" data-l="ckb"><b>کۆپییە ناوخۆییەکان بسڕەوە</b>بوخچەی پرۆژە و ZIPەکان بسڕەوە. نهێنیکردنی تەواوی دیسک لە هەر فەرمانێکی سڕینەوە باشتر فایلە سڕاوەکان دەپارێزێت.</div>
-    <div class="codewrap"><pre data-lang="bash"><code>rm -rf ~/chpa /tmp/chpa-new ~/Downloads/chpa-step-*.zip</code></pre></div>
+    <div class="codewrap"><pre data-lang="bash"><code>echo "$CHPA"     # check that this prints the right folder before deleting
+rm -rf "$CHPA" /tmp/chpa-new ~/Downloads/chpa-step-*.zip</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Sign out and revoke access</b>Log out of <code>gh</code>, then in GitHub open Settings, Applications and revoke "GitHub CLI". Uninstall the app and delete APK files from your phone.</div>
@@ -171,6 +172,25 @@ gh --version</code></pre></div>
 <p data-l="en">If <code>gh</code> is not found, tell me and I will give the official install method.</p>
 <p data-l="fa">اگر <code>gh</code> پیدا نشد، به من بگو تا روش نصب رسمی را بدهم.</p>
 <p data-l="ckb">ئەگەر <code>gh</code> نەدۆزرایەوە، پێم بڵێ تا ڕێگای دامەزراندنی فەرمی بدەمێ.</p>
+</section>
+
+<!-- ================= Project folder ================= -->
+<section id="folder" data-title-en="Project folder ($CHPA)" data-title-fa="پوشهٔ پروژه ($CHPA)" data-title-ckb="بوخچەی پرۆژە ($CHPA)"
+  data-group-en="Setup" data-group-fa="راه‌اندازی" data-group-ckb="ڕێکخستن" data-k="path folder directory variable CHPA bashrc">
+<h2 data-l="en">Project folder ($CHPA)</h2><h2 data-l="fa">پوشهٔ پروژه ($CHPA)</h2><h2 data-l="ckb">بوخچەی پرۆژە ($CHPA)</h2>
+<p class="lead" data-l="en">The project folder can be anywhere. Store its path in a variable once, and every command in this manual works with your own path.</p>
+<p class="lead" data-l="fa">پوشهٔ پروژه می‌تواند هرجا باشد. مسیرش را یک بار در یک متغیر ذخیره کن تا همهٔ دستورهای این راهنما با مسیر خودت کار کنند.</p>
+<p class="lead" data-l="ckb">بوخچەی پرۆژە دەتوانێت لە هەر شوێنێک بێت. ڕێڕەوەکەی یەک جار لە گۆڕاوێکدا هەڵبگرە تا هەموو فەرمانەکانی ئەم ڕێنماییە لەگەڵ ڕێڕەوی خۆت کار بکەن.</p>
+<div class="codewrap"><pre data-lang="bash"><code># replace the path with the folder that contains .git
+echo 'export CHPA="/path/to/chpa"' >> ~/.bashrc
+source ~/.bashrc
+echo "$CHPA"
+ls "$CHPA/.git"     # after the first push this must list the .git contents</code></pre></div>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en">Do not write a path that contains your real name into the project files, because the repo may become public one day. Keep it only in your <code>~/.bashrc</code>.</p>
+  <p data-l="fa">مسیری که نام واقعی‌ات در آن است را داخل فایل‌های پروژه ننویس، چون ریپو شاید روزی عمومی شود. فقط در <code>~/.bashrc</code> خودت نگهش دار.</p>
+  <p data-l="ckb">ڕێڕەوێک کە ناوی ڕاستەقینەی تێدایە لەناو فایلەکانی پرۆژە مەنووسە، چونکە ڕەنگە ڕیپۆ ڕۆژێک گشتی بێت. تەنها لە <code>~/.bashrc</code>ی خۆتدا بیهێڵەرەوە.</p>
+</div></div>
 </section>
 
 <!-- ================= Account ================= -->
@@ -230,16 +250,17 @@ git config --global init.defaultBranch main</code></pre></div>
 <h2 data-l="en">Create the private repo and push</h2><h2 data-l="fa">ساخت ریپوی خصوصی و اولین push</h2><h2 data-l="ckb">دروستکردنی ڕیپۆی تایبەت و یەکەم push</h2>
 <ol class="steps">
   <li>
-    <div class="st" data-l="en"><b>Unpack the project (first time only)</b>This creates the folder <code>~/chpa</code> in your home directory.</div>
-    <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>این کار پوشهٔ <code>~/chpa</code> را در پوشهٔ خانه می‌سازد.</div>
-    <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ئەمە بوخچەی <code>~/chpa</code> لە بوخچەی ماڵەوە دروست دەکات.</div>
-    <div class="codewrap"><pre data-lang="bash"><code>unzip -q ~/Downloads/chpa-step-01b.zip -d ~</code></pre></div>
+    <div class="st" data-l="en"><b>Unpack the project (first time only)</b>Unzip into the parent folder of <code>$CHPA</code>. This creates the folder named <code>chpa</code> inside it.</div>
+    <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
+    <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
+    <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
+unzip -q ~/Downloads/chpa-step-02c.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
     <div class="st" data-l="fa"><b>اولین commit را بساز</b>commit یعنی ذخیرهٔ یک نسخه از پروژه.</div>
     <div class="st" data-l="ckb"><b>یەکەم commit دروست بکە</b>commit واتە هەڵگرتنی وێنەیەک لە پرۆژەکە.</div>
-    <div class="codewrap"><pre data-lang="bash"><code>cd ~/chpa
+    <div class="codewrap"><pre data-lang="bash"><code>cd "$CHPA"
 git init -b main
 git add -A
 git commit -m "Step 01: Android skeleton"</code></pre></div>
@@ -263,22 +284,22 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <section id="cycle" data-title-en="Update cycle (every step)" data-title-fa="چرخهٔ به‌روزرسانی (هر مرحله)" data-title-ckb="خولی نوێکردنەوە (هەموو قۆناغێک)"
   data-group-en="Daily use" data-group-fa="استفادهٔ روزانه" data-group-ckb="بەکارهێنانی ڕۆژانە" data-k="zip rsync unzip commit push update gh run watch">
 <h2 data-l="en">Update cycle (every step)</h2><h2 data-l="fa">چرخهٔ به‌روزرسانی (هر مرحله)</h2><h2 data-l="ckb">خولی نوێکردنەوە (هەموو قۆناغێک)</h2>
-<p class="lead" data-l="en">Each step delivers a full project ZIP. Unpack it elsewhere and sync it into <code>~/chpa</code> while keeping the hidden <code>.git</code> folder. Then commit and push like any normal project.</p>
-<p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>~/chpa</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
-<p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>~/chpa</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
+<p class="lead" data-l="en">Each step delivers a full project ZIP. Unpack it elsewhere and sync it into <code>$CHPA</code> while keeping the hidden <code>.git</code> folder. Then commit and push like any normal project.</p>
+<p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
+<p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-02b.zip -d /tmp/chpa-new
-rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ ~/chpa/
-cd ~/chpa
+unzip -q ~/Downloads/chpa-step-02c.zip -d /tmp/chpa-new
+rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
+cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 02b: ID and encrypted database"
+git commit -m "Step 02c: emergency PIN and panic wipe"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
-  <p data-l="en"><code>--delete</code> removes files that are absent from the new version. Never keep keystores or other personal files inside <code>~/chpa</code>.</p>
-  <p data-l="fa"><code>--delete</code> فایل‌هایی را که در نسخهٔ جدید نیستند پاک می‌کند. هرگز keystore یا فایل شخصی دیگر را داخل <code>~/chpa</code> نگه نداشته باش.</p>
-  <p data-l="ckb"><code>--delete</code> ئەو فایلانە دەسڕێتەوە کە لە وەشانی نوێ نین. هەرگیز keystore یان فایلی کەسیی تر لەناو <code>~/chpa</code> مەهێڵەرەوە.</p>
+  <p data-l="en"><code>--delete</code> removes files that are absent from the new version. Never keep keystores or other personal files inside <code>$CHPA</code>.</p>
+  <p data-l="fa"><code>--delete</code> فایل‌هایی را که در نسخهٔ جدید نیستند پاک می‌کند. هرگز keystore یا فایل شخصی دیگر را داخل <code>$CHPA</code> نگه نداشته باش.</p>
+  <p data-l="ckb"><code>--delete</code> ئەو فایلانە دەسڕێتەوە کە لە وەشانی نوێ نین. هەرگیز keystore یان فایلی کەسیی تر لەناو <code>$CHPA</code> مەهێڵەرەوە.</p>
 </div></div>
 </section>
 
@@ -459,6 +480,60 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</c
 </div>
 </section>
 
+<!-- ================= Emergency PIN and panic wipe (Step 2c) ================= -->
+<section id="emergency" data-title-en="Step 2c: emergency PIN and wipe" data-title-fa="مرحلهٔ ۲c: رمز اضطراری و پاک‌سازی" data-title-ckb="قۆناغی ٢c: PINی بەپەلە و سڕینەوە"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="duress emergency panic wipe erase delete decoy">
+<h2 data-l="en">Step 2c: emergency PIN and wipe</h2><h2 data-l="fa">مرحلهٔ ۲c: رمز اضطراری و پاک‌سازی</h2><h2 data-l="ckb">قۆناغی ٢c: PINی بەپەلە و سڕینەوە</h2>
+<p class="lead" data-l="en">Two ways to protect yourself under pressure: an emergency PIN that silently destroys your data, and a panic wipe you can trigger yourself.</p>
+<p class="lead" data-l="fa">دو راه برای محافظت از خودت زیر فشار: رمز اضطراری که بی‌صدا اطلاعاتت را نابود می‌کند، و پاک‌سازی اضطراری که خودت فعالش می‌کنی.</p>
+<p class="lead" data-l="ckb">دوو ڕێگا بۆ پاراستنی خۆت لەژێر فشار: PINی بەپەلە کە بێدەنگ زانیارییەکانت لەناو دەبات، و سڕینەوەی بەپەلە کە خۆت چالاکی دەکەیت.</p>
+<ul data-l="en">
+  <li>Emergency PIN: if someone forces you to open the app, enter it instead of your real PIN. The app destroys the keys and the data for good and opens as an empty app with that same PIN.</li>
+  <li>It takes as long as a wrong PIN, and the vault file always contains an emergency slot (random bytes when unused), so the file does not show whether you set one.</li>
+  <li>It must differ from your real PIN and it can never open your real data.</li>
+  <li>Panic wipe: Settings, Erase everything, or "Erase all data" on the PIN screen (no PIN needed). After one confirmation, all data, your ID, the PIN and the hardware key are deleted and the app returns to first-time setup.</li>
+  <li>Deleting works by destroying the keys first: encrypted data without its keys is useless, even if some bytes stay in the phone's flash memory.</li>
+  <li>Vaults from steps 2a and 2b are upgraded automatically at the first unlock.</li>
+</ul>
+<ul data-l="fa">
+  <li>رمز اضطراری: اگر کسی تو را مجبور به باز کردن برنامه کرد، به‌جای رمز اصلی آن را وارد کن. برنامه کلیدها و اطلاعات را برای همیشه نابود می‌کند و با همان رمز، مثل یک برنامهٔ خالی باز می‌شود.</li>
+  <li>زمان بررسی‌اش با رمز اشتباه یکی است و فایل قفل همیشه یک اسلات اضطراری دارد (اگر استفاده نشود، بایت‌های تصادفی)، پس فایل نشان نمی‌دهد که تنظیمش کرده‌ای یا نه.</li>
+  <li>باید با رمز اصلی‌ات فرق کند و هرگز نمی‌تواند اطلاعات واقعی‌ات را باز کند.</li>
+  <li>پاک‌سازی اضطراری: تنظیمات، «پاک کردن همه چیز»، یا «پاک کردن همهٔ اطلاعات» در صفحهٔ رمز (بدون نیاز به رمز). بعد از یک تأیید، همهٔ اطلاعات، شناسه، رمز و کلید سخت‌افزاری پاک می‌شوند و برنامه به راه‌اندازی بار اول برمی‌گردد.</li>
+  <li>پاک‌سازی با نابود کردن کلیدها شروع می‌شود: داده‌های رمزشده بدون کلید بی‌ارزش‌اند، حتی اگر چند بایت در حافظهٔ فلش گوشی بماند.</li>
+  <li>فایل قفل مرحله‌های 2a و 2b در اولین باز شدن خودکار ارتقا می‌یابد.</li>
+</ul>
+<ul data-l="ckb">
+  <li>PINی بەپەلە: ئەگەر کەسێک ناچاری کردیت ئەپەکە بکەیتەوە، لە جیاتی PINی ئەسڵی ئەمە بنووسە. ئەپەکە کلیل و زانیارییەکان بۆ هەمیشە لەناو دەبات و بە هەمان PIN وەک ئەپێکی بەتاڵ دەکرێتەوە.</li>
+  <li>کاتی پشکنینی وەک PINی هەڵەیە و فایلی قفڵ هەمیشە شوێنێکی بەپەلەی تێدایە (کاتێک بەکارنەهێنراوە بایتی هەڕەمەکی)، بۆیە فایلەکە نیشان نادات ئایا دەتناوە یان نا.</li>
+  <li>دەبێت لە PINی ئەسڵیت جیاواز بێت و هەرگیز ناتوانێت زانیارییە ڕاستەقینەکانت بکاتەوە.</li>
+  <li>سڕینەوەی بەپەلە: ڕێکخستنەکان، «سڕینەوەی هەموو شتێک»، یان «سڕینەوەی هەموو زانیاری» لە شاشەی PIN (بێ پێویستی بە PIN). دوای یەک پشتڕاستکردنەوە، هەموو زانیاری، کۆدی ناسنامە، PIN و کلیلی هەرددەکاڵا دەسڕدرێنەوە و ئەپەکە دەگەڕێتەوە بۆ ڕێکخستنی یەکەم جار.</li>
+  <li>سڕینەوە بە لەناوبردنی کلیلەکان دەست پێدەکات: زانیاری نهێنیکراو بێ کلیل بێ سوودە، تەنانەت ئەگەر چەند بایتێک لە بیرگەی فلاشی مۆبایل بمێنێتەوە.</li>
+  <li>فایلی قفڵی قۆناغەکانی 2a و 2b لە یەکەم کردنەوەدا خۆکار نوێ دەکرێتەوە.</li>
+</ul>
+<div class="callout bad"><span class="ic">!</span><div>
+  <p data-l="en">Test the emergency PIN and the wipe only when you accept losing your ID: they really destroy your data and there is no undo.</p>
+  <p data-l="fa">رمز اضطراری و پاک‌سازی را فقط وقتی تست کن که از دست رفتن شناسه‌ات برایت مهم نیست: واقعاً اطلاعات را نابود می‌کنند و بازگشتی ندارند.</p>
+  <p data-l="ckb">PINی بەپەلە و سڕینەوە تەنها کاتێک تاقی بکەرەوە کە لەدەستدانی کۆدی ناسنامەکەت گرنگ نییە: بەڕاستی زانیارییەکان لەناو دەبەن و گەڕانەوەیان نییە.</p>
+</div></div>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en">An empty app may not convince someone who knows the app well, or who copied the phone before the wipe. A wipe cannot undo copies that were made earlier.</p>
+  <p data-l="fa">یک برنامهٔ خالی ممکن است کسی را که برنامه را خوب می‌شناسد یا پیش از پاک‌سازی از گوشی کپی گرفته قانع نکند. پاک‌سازی کپی‌هایی را که قبلاً گرفته شده‌اند از بین نمی‌برد.</p>
+  <p data-l="ckb">ئەپێکی بەتاڵ ڕەنگە کەسێک قایل نەکات کە ئەپەکە باش دەناسێت یان پێش سڕینەوە کۆپی لە مۆبایلەکە گرتووە. سڕینەوە ناتوانێت ئەو کۆپیانە لەناو ببات کە پێشتر گیراون.</p>
+</div></div>
+<div class="cl" data-cl="step2c">
+  <div class="cl-head"><b data-l="en">Step 2c checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۲c</b><b data-l="ckb">پشکنینەکانی قۆناغی ٢c</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="e1"><span><span data-l="en">The build and the unit tests are green (27 tests now).</span><span data-l="fa">ساخت و unit testها سبز هستند (حالا ۲۷ تست).</span><span data-l="ckb">دروستکردن و unit testەکان سەوزن (ئێستا ٢٧ تێست).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="e2"><span><span data-l="en">Installing over the previous version keeps your real PIN and your ID working (the old vault is upgraded).</span><span data-l="fa">نصب روی نسخهٔ قبلی، رمز اصلی و شناسه‌ات را سالم نگه می‌دارد (فایل قفل قدیمی ارتقا می‌یابد).</span><span data-l="ckb">دامەزراندن لەسەر وەشانی پێشوو PINی ئەسڵی و کۆدی ناسنامەکەت دەپارێزێت (فایلی قفڵی کۆن نوێ دەکرێتەوە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="e3"><span><span data-l="en">Settings, Emergency: setting an emergency PIN works, the status says Set, and using your real PIN as the emergency PIN is refused.</span><span data-l="fa">تنظیمات، بخش اضطراری: ساخت رمز اضطراری کار می‌کند، وضعیت «تنظیم شده» می‌شود و استفاده از رمز اصلی به‌عنوان رمز اضطراری رد می‌شود.</span><span data-l="ckb">ڕێکخستنەکان، بەشی بەپەلە: دانانی PINی بەپەلە کار دەکات، دۆخەکە «دانراوە» دەبێت و بەکارهێنانی PINی ئەسڵی وەک PINی بەپەلە ڕەت دەکرێتەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="e4"><span><span data-l="en">TEST ONLY: lock the app and enter the emergency PIN. The app opens empty and shows a different ID. Your old data is gone for good.</span><span data-l="fa">فقط برای تست: برنامه را قفل کن و رمز اضطراری را وارد کن. برنامه خالی باز می‌شود و شناسهٔ دیگری نشان می‌دهد. اطلاعات قبلی برای همیشه رفته است.</span><span data-l="ckb">تەنها بۆ تاقیکردنەوە: ئەپەکە قفڵ بکە و PINی بەپەلە بنووسە. ئەپەکە بەتاڵ دەکرێتەوە و کۆدێکی جیاواز نیشان دەدات. زانیاری پێشوو بۆ هەمیشە ڕۆیشتووە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="e5"><span><span data-l="en">After that, the old real PIN is refused as a wrong PIN.</span><span data-l="fa">بعد از آن، رمز اصلی قبلی به‌عنوان رمز اشتباه رد می‌شود.</span><span data-l="ckb">دوای ئەوە، PINی ئەسڵیی پێشوو وەک PINی هەڵە ڕەت دەکرێتەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="e6"><span><span data-l="en">Settings, Erase everything: a confirmation appears, and after confirming the app shows first-time PIN setup.</span><span data-l="fa">تنظیمات، «پاک کردن همه چیز»: پیام تأیید می‌آید و بعد از تأیید، برنامه ساخت رمز بار اول را نشان می‌دهد.</span><span data-l="ckb">ڕێکخستنەکان، «سڕینەوەی هەموو شتێک»: پەیامی پشتڕاستکردنەوە دێت و دوای پەسەندکردن، ئەپەکە دروستکردنی PINی یەکەم جار نیشان دەدات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="e7"><span><span data-l="en">On the PIN screen, &quot;Erase all data&quot; asks for confirmation and then also returns to first-time setup (no PIN needed).</span><span data-l="fa">در صفحهٔ رمز، «پاک کردن همهٔ اطلاعات» تأیید می‌خواهد و بعد هم به ساخت رمز بار اول برمی‌گردد (بدون نیاز به رمز).</span><span data-l="ckb">لە شاشەی PIN، «سڕینەوەی هەموو زانیاری» پشتڕاستکردنەوە دەخوازێت و پاشان یش دەگەڕێتەوە بۆ دروستکردنی PINی یەکەم جار (بێ پێویستی بە PIN).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="e8"><span><span data-l="en">After a wipe, <code>adb shell run-as org.pocketpad.app ls -la databases no_backup</code> shows no database and no vault file.</span><span data-l="fa">بعد از پاک‌سازی، <code>adb shell run-as org.pocketpad.app ls -la databases no_backup</code> نه دیتابیس نشان می‌دهد و نه فایل قفل.</span><span data-l="ckb">دوای سڕینەوە، <code>adb shell run-as org.pocketpad.app ls -la databases no_backup</code> نە داتابەیس و نە فایلی قفڵ نیشان دەدات.</span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -492,6 +567,7 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</c
     <li>The PIN lock is software plus hardware key, but the attempt limiter is software-only (a rooted phone can bypass it) and PBKDF2 is not memory-hard. There is no encrypted database, identity or Duress PIN yet. The disguise only changes the launcher: the package name <code>org.pocketpad.app</code> is still visible in system settings.</li>
     <li>The debug APK is signed with a throwaway debug key and the first CI build is untested, so expect to fix a version problem.</li>
     <li>While the app is unlocked the keys are in memory, so a rooted or compromised phone can read them. The existence and size of the encrypted database file are still visible. The identity has no backup.</li>
+    <li>Emergency PIN and wipe: an empty app may not convince an informed adversary, copies made before the wipe are not affected, and erasing relies on the Android Keystore really deleting the key.</li>
   </ul>
   <ul data-l="fa">
     <li>حساب واقعی تو به پروژه وصل است. GitHub و Actions متعلق به مایکروسافت‌اند؛ کد و لاگ ساخت را می‌بینند و می‌توانند به درخواست‌های قانونی پاسخ دهند.</li>
@@ -502,6 +578,7 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</c
     <li>قفل رمز ترکیب نرم‌افزار و کلید سخت‌افزاری است، ولی محدودکنندهٔ تلاش فقط نرم‌افزاری است (گوشی روت‌شده می‌تواند دورش بزند) و PBKDF2 حافظه‌سخت (memory-hard) نیست. هنوز دیتابیس رمزشده، هویت و Duress PIN نداریم. ظاهر مبدل فقط لانچر را عوض می‌کند: نام بسته <code>org.pocketpad.app</code> هنوز در تنظیمات سیستم دیده می‌شود.</li>
     <li>APK دیباگ با یک کلید موقت debug امضا شده و اولین ساخت CI هنوز آزمایش نشده؛ پس انتظار داشته باش یک مشکل نسخه را اصلاح کنیم.</li>
     <li>تا وقتی برنامه باز است کلیدها در حافظه‌اند، پس گوشی روت‌شده یا آلوده می‌تواند آن‌ها را بخواند. وجود و اندازهٔ فایل دیتابیس رمزشده هنوز دیده می‌شود. شناسه پشتیبان ندارد.</li>
+    <li>رمز اضطراری و پاک‌سازی: برنامهٔ خالی ممکن است حریف مطلع را قانع نکند، کپی‌هایی که قبل از پاک‌سازی گرفته شده تغییر نمی‌کنند، و پاک شدن به این وابسته است که Android Keystore واقعاً کلید را حذف کند.</li>
   </ul>
   <ul data-l="ckb">
     <li>ئەکاونتی ڕاستەقینەی تۆ بە پرۆژەکەوە بەستراوە. GitHub و Actions هی مایکرۆسۆفتن؛ کۆد و لۆگی دروستکردن دەبینن و دەتوانن وەڵامی داواکاری یاسایی بدەنەوە.</li>
@@ -512,6 +589,7 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</c
     <li>قفڵی PIN تێکەڵەی نەرمەکاڵا و کلیلی هەرددەکاڵایە، بەڵام سنووردارکەری هەوڵ تەنها نەرمەکاڵایە (مۆبایلی root کراو دەتوانێت بیپەڕێنێت) و PBKDF2 memory-hard نییە. هێشتا داتابەیسی نهێنیکراو، ناسنامە و Duress PIN نییە. ڕووکاری گۆڕاو تەنها لاونچەر دەگۆڕێت: ناوی پاکێج <code>org.pocketpad.app</code> هێشتا لە ڕێکخستنەکانی سیستەمدا دەبینرێت.</li>
     <li>APKی debug بە کلیلێکی کاتی debug واژۆ کراوە و یەکەم دروستکردنی CI هێشتا تاقی نەکراوەتەوە؛ بۆیە چاوەڕێ بکە کێشەیەکی وەشان ڕاست بکەینەوە.</li>
     <li>تا ئەپەکە کراوەیە کلیلەکان لە بیرگەدان، بۆیە مۆبایلی root کراو یان تێکچوو دەتوانێت بیانخوێنێتەوە. بوون و قەبارەی فایلی داتابەیسی نهێنیکراو هێشتا دەبینرێت. ناسنامەکە باکئەپی نییە.</li>
+    <li>PINی بەپەلە و سڕینەوە: ئەپێکی بەتاڵ ڕەنگە دوژمنێکی ئاگادار قایل نەکات، ئەو کۆپیانەی پێش سڕینەوە گیراون ناگۆڕێن، و سڕینەوە پشت دەبەستێت بەوەی Android Keystore بەڕاستی کلیلەکە بسڕێتەوە.</li>
   </ul>
 </div></div>
 <footer class="end">

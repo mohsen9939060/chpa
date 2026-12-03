@@ -46,4 +46,24 @@
     <string name="settings_identity_hint">کاتی یەکەم ڕێکخستن لەسەر ئەم مۆبایلە دروست کراوە. ژمارەی مۆبایل نییە و کەس ناتوانێت بیدۆزێتەوە. کاتێک کەسێک زیاد دەکەیت بە ڕووبەڕوو بەراوردی دەکەیت.</string>
     <string name="identity_loading">ئامادەکردن…</string>
     <string name="identity_error">کۆدی ناسنامە ئامادە نەکرا.</string>
+    <string name="cancel">پاشگەزبوونەوە</string>
+    <string name="lock_erase">سڕینەوەی هەموو زانیاری</string>
+    <string name="settings_emergency">بارودۆخی بەپەلە</string>
+    <string name="settings_duress_title">PINی بەپەلە</string>
+    <string name="settings_duress_hint">ئەگەر کەسێک ناچاری کردیت ئەپەکە بکەیتەوە، لە جیاتی PINی ئەسڵی ئەم PINە بنووسە. ئەپەکە بێدەنگ زانیارییە ڕاستەقینەکانت بۆ هەمیشە دەسڕێتەوە و وەک ئەپێکی بەتاڵ دەکرێتەوە.</string>
+    <string name="duress_status_set">دانراوە</string>
+    <string name="duress_status_unset">دانەنراوە</string>
+    <string name="duress_set_button">دانانی PINی بەپەلە</string>
+    <string name="duress_change_button">گۆڕینی PINی بەپەلە</string>
+    <string name="duress_remove_button">لابردن</string>
+    <string name="duress_enter_title">PINێکی بەپەلە هەڵبژێرە</string>
+    <string name="duress_enter_hint">دەبێت لە PINی ئەسڵیت جیاواز بێت. لە تەنیشت PINی ئەسڵی مەینووسە.</string>
+    <string name="duress_confirm_title">PINی بەپەلە دووبارە بنووسەوە</string>
+    <string name="err_same_as_pin">ئەمە هەمان PINی ئەسڵیتە. یەکێکی تر هەڵبژێرە.</string>
+    <string name="settings_panic_title">سڕینەوەی هەموو شتێک</string>
+    <string name="settings_panic_hint">هەموو زانیاری ئەم مۆبایلە یەکجار دەسڕێتەوە. ناگەڕێتەوە.</string>
+    <string name="panic_button">ئێستا هەموو شتێک بسڕەوە</string>
+    <string name="panic_confirm_title">هەموو شتێک بسڕدرێتەوە؟</string>
+    <string name="panic_confirm_body">هەموو زانیاری، کۆدی ناسنامە و PIN بۆ هەمیشە دەسڕدرێنەوە. هیچ ڕێگایەک نییە بیانگەڕێنیتەوە.</string>
+    <string name="panic_confirm_yes">بیسڕەوە</string>
 </resources>
