@@ -1,5 +1,12 @@
 # Changelog
 
+## Step 03a - Tor connection
+- Tor client via Briar's onionwrapper 0.1.7 (Tor 0.4.9.15, lyrebird 0.6.2); binaries unpacked and packaged by Gradle.
+- Settings, Connection: connect and disconnect, bootstrap progress, clock-skew warning.
+- Permissions: INTERNET (and WAKE_LOCK from the library); battery-optimization permission removed.
+- Panic wipe stops Tor before deleting its folder.
+- ABIs limited to arm64-v8a and armeabi-v7a. License decision (AGPL-3.0-or-later recommended) recorded as open.
+
 ## Step 02c - Emergency PIN and panic wipe
 - Emergency PIN: destroys keys and data, then opens an empty profile with the same PIN; always-present slot so the
   vault file does not reveal whether it is used; same timing as a wrong PIN.

@@ -20,6 +20,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -48,6 +49,8 @@ import org.pocketpad.app.settings.AutoLock
 import org.pocketpad.app.settings.ThemeMode
 import org.pocketpad.app.settings.UiSettings
 import org.pocketpad.app.stealth.AppDisguise
+import org.pocketpad.app.tor.TorPhase
+import org.pocketpad.app.tor.TorUi
 
 /** Language, security, appearance, app disguise and an honest note about this version. */
 @Composable
@@ -55,6 +58,7 @@ fun SettingsScreen(
     ui: UiSettings,
     identity: IdentityUi,
     duress: DuressUi,
+    tor: TorUi,
     onLanguage: (AppLanguage) -> Unit,
     onTheme: (ThemeMode) -> Unit,
     onDisguise: (AppDisguise.Option) -> Unit,
@@ -63,6 +67,7 @@ fun SettingsScreen(
     onDuressStart: () -> Unit,
     onDuressRemove: () -> Unit,
     onPanic: () -> Unit,
+    onTorToggle: () -> Unit,
 ) {
     var confirmPanic by remember { mutableStateOf(false) }
     Column(
@@ -91,6 +96,46 @@ fun SettingsScreen(
                     stringResource(R.string.identity_error),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
+                )
+            }
+        }
+
+        SettingsCard(R.string.settings_connection, hint = R.string.settings_connection_hint) {
+            val torBusy = tor.phase == TorPhase.STOPPING
+            Text(
+                text = when (tor.phase) {
+                    TorPhase.OFF -> stringResource(R.string.tor_off)
+                    TorPhase.STARTING -> stringResource(R.string.tor_starting)
+                    TorPhase.CONNECTING -> stringResource(R.string.tor_connecting, tor.percent)
+                    TorPhase.CONNECTED -> stringResource(R.string.tor_connected)
+                    TorPhase.STOPPING -> stringResource(R.string.tor_stopping)
+                    TorPhase.ERROR -> stringResource(R.string.tor_error)
+                },
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (tor.phase == TorPhase.ERROR) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+            )
+            if (tor.phase == TorPhase.CONNECTING || tor.phase == TorPhase.STARTING) {
+                Spacer(Modifier.height(8.dp))
+                LinearProgressIndicator(
+                    progress = { tor.percent / 100f },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            if (tor.clockSkewSeconds != 0L) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = stringResource(R.string.tor_clock_skew),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = onTorToggle, enabled = !torBusy) {
+                Text(
+                    stringResource(
+                        if (tor.phase == TorPhase.OFF || tor.phase == TorPhase.ERROR) R.string.tor_connect_button
+                        else R.string.tor_disconnect_button,
+                    ),
                 )
             }
         }

@@ -41,7 +41,6 @@
     <string name="autolock_1">دوای ١ خولەک</string>
     <string name="autolock_5">دوای ٥ خولەک</string>
     <string name="settings_lock_now">ئێستا قفڵ بکە</string>
-    <string name="about_body">ئەمە وەشانێکی تاقیکاری سەرەتاییە. هێشتا کەسێکی سەربەخۆ نەیپشکنیوە و کاتێک ئاسایشت لە مەترسیدایە نابێت جێگەی ئامرازێکی وەک Briar یان Signal بگرێتەوە. تەنها زانیاریی قفڵی PIN لەسەر ئەم مۆبایلە هەڵدەگیرێت و هیچ شتێک بۆ هیچ شوێنێک نانێردرێت.</string>
     <string name="settings_identity">کۆدی ناسنامەکەت</string>
     <string name="settings_identity_hint">کاتی یەکەم ڕێکخستن لەسەر ئەم مۆبایلە دروست کراوە. ژمارەی مۆبایل نییە و کەس ناتوانێت بیدۆزێتەوە. کاتێک کەسێک زیاد دەکەیت بە ڕووبەڕوو بەراوردی دەکەیت.</string>
     <string name="identity_loading">ئامادەکردن…</string>
@@ -66,4 +65,16 @@
     <string name="panic_confirm_title">هەموو شتێک بسڕدرێتەوە؟</string>
     <string name="panic_confirm_body">هەموو زانیاری، کۆدی ناسنامە و PIN بۆ هەمیشە دەسڕدرێنەوە. هیچ ڕێگایەک نییە بیانگەڕێنیتەوە.</string>
     <string name="panic_confirm_yes">بیسڕەوە</string>
+    <string name="settings_connection">پەیوەندی</string>
+    <string name="settings_connection_hint">لە ڕێگای تۆڕی Tor پەیوەندی دەکات کە شوێنی تۆ دەشارێتەوە. هەندێک تۆڕ Tor بلۆک دەکەن؛ چارەسەرەکەی لە وەشانە داهاتووەکان دێت.</string>
+    <string name="tor_off">پەیوەندی نییە</string>
+    <string name="tor_starting">دەستپێدەکات…</string>
+    <string name="tor_connecting">پەیوەندی دەکات… %1$d%%</string>
+    <string name="tor_connected">پەیوەندی کراوە</string>
+    <string name="tor_stopping">پچڕاندن…</string>
+    <string name="tor_error">پەیوەندی نەکرا. دووبارە هەوڵبدەرەوە.</string>
+    <string name="tor_clock_skew">کاتژمێری ئەم مۆبایلە هەڵە دیارە و ڕێگری لە پەیوەندی دەکات. بەروار و کات بخەرە سەر خۆکار.</string>
+    <string name="tor_connect_button">پەیوەندی بکە</string>
+    <string name="tor_disconnect_button">پەیوەندی بپچڕێنە</string>
+    <string name="about_body">ئەمە وەشانێکی تاقیکاری سەرەتاییە. هێشتا کەسێکی سەربەخۆ نەیپشکنیوە و کاتێک ئاسایشت لە مەترسیدایە نابێت جێگەی ئامرازێکی وەک Briar یان Signal بگرێتەوە. زانیاریی قفڵی PIN لەسەر ئەم مۆبایلە هەڵدەگیرێت. ئەپەکە تەنها کاتێک «پەیوەندی بکە» دەکەیت بە تۆڕ پەیوەندی دەکات و هێشتا هیچ پەیامێک نانێرێت.</string>
 </resources>

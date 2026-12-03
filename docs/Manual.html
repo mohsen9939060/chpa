@@ -559,7 +559,7 @@ git config --global init.defaultBranch main</code></pre></div>
     <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
     <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
     <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
-unzip -q ~/Downloads/chpa-step-02c.zip -d "$(dirname "$CHPA")"</code></pre></div>
+unzip -q ~/Downloads/chpa-step-03a.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
@@ -593,12 +593,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-02c.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-03a.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 02c: emergency PIN and panic wipe"
+git commit -m "Step 03a: Tor connection"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -839,6 +839,65 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</c
 </div>
 </section>
 
+<!-- ================= Tor (Step 3a) ================= -->
+<section id="tor" data-title-en="Step 3a: Tor connection" data-title-fa="مرحلهٔ ۳a: اتصال Tor" data-title-ckb="قۆناغی ٣a: پەیوەندی Tor"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="tor network connect onionwrapper briar lyrebird bridge gpl license permission internet">
+<h2 data-l="en">Step 3a: Tor connection</h2><h2 data-l="fa">مرحلهٔ ۳a: اتصال Tor</h2><h2 data-l="ckb">قۆناغی ٣a: پەیوەندی Tor</h2>
+<p class="lead" data-l="en">The app can now connect to the Tor network. This step only shows the connection status. Your own address and the messages come in the next steps.</p>
+<p class="lead" data-l="fa">برنامه حالا می‌تواند به شبکهٔ Tor وصل شود. این مرحله فقط وضعیت اتصال را نشان می‌دهد. آدرس خودت و پیام‌ها در مراحل بعد می‌آیند.</p>
+<p class="lead" data-l="ckb">ئەپەکە ئێستا دەتوانێت بە تۆڕی Tor پەیوەندی بکات. ئەم قۆناغە تەنها دۆخی پەیوەندی نیشان دەدات. ناونیشانی خۆت و پەیامەکان لە قۆناغەکانی دواتر دێن.</p>
+<ul data-l="en">
+  <li>Press Connect in Settings, Connection. Tor starts as a separate process on the phone and the progress climbs to 100 percent. The first time can take a minute or two.</li>
+  <li>The Tor client is Briar's open-source wrapper (onionwrapper 0.1.7, Tor 0.4.9.15, lyrebird 0.6.2), the same set Briar ships.</li>
+  <li>Tor hides where you are from the people you talk to, but not the fact that this phone uses Tor: the network operator can see Tor traffic. Bridges (step 3c) make it harder to recognize.</li>
+  <li>Permissions are now Internet and Wake lock (keeps Tor running). The battery-optimization permission that a helper library asks for is removed.</li>
+  <li>The APK is much larger and runs only on real ARM phones, not on x86 emulators.</li>
+  <li>Tor keeps its files in the app's private area. Erase everything stops Tor first and then deletes them.</li>
+  <li>Tor listens on local ports 59050 and 59051 on the phone itself. In theory another app on the same phone could send traffic through your Tor. This is accepted for now and revisited in step 3b.</li>
+</ul>
+<ul data-l="fa">
+  <li>در تنظیمات، بخش اتصال، «اتصال» را بزن. Tor به‌عنوان یک پردازش جدا روی گوشی شروع می‌شود و پیشرفت تا ۱۰۰ درصد بالا می‌رود. بار اول ممکن است یکی دو دقیقه طول بکشد.</li>
+  <li>کلاینت Tor همان wrapper متن‌باز Briar است (onionwrapper 0.1.7، Tor 0.4.9.15، lyrebird 0.6.2)، دقیقاً همان مجموعه‌ای که خود Briar استفاده می‌کند.</li>
+  <li>Tor محل تو را از کسانی که با آن‌ها صحبت می‌کنی پنهان می‌کند، ولی این را که این گوشی از Tor استفاده می‌کند پنهان نمی‌کند: اپراتور شبکه ترافیک Tor را می‌بیند. پل‌ها (مرحلهٔ ۳c) تشخیصش را سخت‌تر می‌کنند.</li>
+  <li>دسترسی‌ها حالا اینترنت و Wake lock (برای زنده نگه داشتن Tor) هستند. دسترسی بهینه‌سازی باتری که یک کتابخانهٔ کمکی می‌خواست حذف شده است.</li>
+  <li>APK خیلی بزرگ‌تر است و فقط روی گوشی‌های واقعی ARM اجرا می‌شود، نه شبیه‌ساز x86.</li>
+  <li>Tor فایل‌هایش را در بخش خصوصی برنامه نگه می‌دارد. «پاک کردن همه چیز» اول Tor را متوقف می‌کند و بعد آن‌ها را پاک می‌کند.</li>
+  <li>Tor روی پورت‌های محلی ۵۹۰۵۰ و ۵۹۰۵۱ خود گوشی گوش می‌دهد. در تئوری برنامهٔ دیگری روی همین گوشی می‌تواند ترافیکش را از Tor تو رد کند. فعلاً پذیرفته شده و در مرحلهٔ ۳b دوباره بررسی می‌شود.</li>
+</ul>
+<ul data-l="ckb">
+  <li>لە ڕێکخستنەکان، بەشی پەیوەندی، «پەیوەندی بکە» دابگرە. Tor وەک پرۆسەیەکی جیا لەسەر مۆبایل دەست پێدەکات و پێشکەوتن بەرز دەبێتەوە بۆ ١٠٠ لە سەد. یەکەم جار ڕەنگە یەک دوو خولەک بخایەنێت.</li>
+  <li>کلایەنتی Tor هەمان wrapperی کۆدکراوەی Briarە (onionwrapper 0.1.7، Tor 0.4.9.15، lyrebird 0.6.2)، ڕێک هەمان کۆمەڵەی خودی Briar.</li>
+  <li>Tor شوێنی تۆ لەو کەسانە دەشارێتەوە کە قسەیان لەگەڵ دەکەیت، بەڵام ئەوەی ئەم مۆبایلە Tor بەکاردەهێنێت ناشارێتەوە: ئۆپەراتۆری تۆڕ هاتوچۆی Tor دەبینێت. پرد (قۆناغی ٣c) ناسینەوەی قورستر دەکات.</li>
+  <li>مۆڵەتەکان ئێستا ئینتەرنێت و Wake lockن (بۆ زیندوو هێشتنەوەی Tor). مۆڵەتی باشکردنی باتری کە کتێبخانەیەکی یاریدەدەر داوای دەکرد لابراوە.</li>
+  <li>APK زۆر گەورەترە و تەنها لەسەر مۆبایلی ڕاستەقینەی ARM کار دەکات، نەک لەسەر ئێمیولەیتەری x86.</li>
+  <li>Tor فایلەکانی لە بەشی تایبەتی ئەپەکە دەهێڵێتەوە. «سڕینەوەی هەموو شتێک» سەرەتا Tor دەوەستێنێت و پاشان دەیانسڕێتەوە.</li>
+  <li>Tor گوێ دەگرێت لە پۆرتە ناوخۆییەکانی ٥٩٠٥٠ و ٥٩٠٥١ی خودی مۆبایل. لە تیۆریدا ئەپێکی تر لەسەر هەمان مۆبایل دەتوانێت هاتوچۆی خۆی بە Torی تۆدا ببات. ئێستا قبوڵ کراوە و لە قۆناغی ٣b دووبارە دەبینرێتەوە.</li>
+</ul>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en"><b>License decision needed before going public.</b> The Tor wrapper is GPL-3.0-or-later, so if you ever release this app, the whole project must use a GPL-compatible license. I recommend AGPL-3.0-or-later (it also fits the Signal protocol library planned for step 4). While the repo is private this changes nothing, but tell me your choice before the checklist "Before going public".</p>
+  <p data-l="fa"><b>قبل از عمومی‌کردن باید دربارهٔ لایسنس تصمیم بگیری.</b> wrapper مربوط به Tor با GPL-3.0-or-later است، پس اگر روزی این برنامه را منتشر کنی، کل پروژه باید لایسنس سازگار با GPL داشته باشد. AGPL-3.0-or-later را پیشنهاد می‌کنم (با کتابخانهٔ پروتکل Signal که برای مرحلهٔ ۴ برنامه‌ریزی شده هم جور است). تا وقتی ریپو خصوصی است چیزی را عوض نمی‌کند، ولی قبل از چک‌لیست «قبل از عمومی‌کردن» انتخابت را به من بگو.</p>
+  <p data-l="ckb"><b>پێش گشتیکردن پێویستە بڕیار لەسەر مۆڵەتنامە بدەیت.</b> wrapperی Tor بە GPL-3.0-or-laterە، بۆیە ئەگەر ڕۆژێک ئەم ئەپە بڵاو بکەیتەوە، هەموو پرۆژەکە دەبێت مۆڵەتنامەیەکی گونجاو لەگەڵ GPL هەبێت. AGPL-3.0-or-later پێشنیار دەکەم (لەگەڵ کتێبخانەی پرۆتۆکۆلی Signal کە بۆ قۆناغی ٤ پلان دانراوە یش دەگونجێت). تا ڕیپۆ تایبەتە هیچ ناگۆڕێت، بەڵام پێش لیستی «پێش گشتیکردن» هەڵبژاردنەکەت پێم بڵێ.</p>
+</div></div>
+<div class="callout note"><span class="ic">i</span><div>
+  <p data-l="en">This is the first build with the Tor binaries. If it is red, the most likely cause is how the Tor archives are unpacked. Send the last 50 lines of the failed step.</p>
+  <p data-l="fa">این اولین ساخت با فایل‌های Tor است. اگر قرمز شد، محتمل‌ترین علت نحوهٔ باز کردن آرشیو Tor است. ۵۰ خط آخر مرحلهٔ قرمز را بفرست.</p>
+  <p data-l="ckb">ئەمە یەکەم دروستکردنە لەگەڵ فایلەکانی Tor. ئەگەر سوور بوو، ئەگەرتری هۆکار شێوازی کردنەوەی ئارشیڤی Torە. ٥٠ دێڕی کۆتایی هەنگاوە سوورەکە بنێرە.</p>
+</div></div>
+<div class="codewrap"><pre data-lang="bash"><code>adb shell run-as org.pocketpad.app ls no_backup/tor
+adb shell ps -A | grep -i tor</code></pre></div>
+<div class="cl" data-cl="step3a">
+  <div class="cl-head"><b data-l="en">Step 3a checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۳a</b><b data-l="ckb">پشکنینەکانی قۆناغی ٣a</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="t1"><span><span data-l="en">The build is green. The first build is slow because the Tor binaries are downloaded, and the debug APK is much larger than before.</span><span data-l="fa">ساخت سبز است. اولین ساخت کند است چون فایل‌های Tor دانلود می‌شوند و APK دیباگ خیلی بزرگ‌تر از قبل است.</span><span data-l="ckb">دروستکردن سەوزە. یەکەم دروستکردن هێواشە چونکە فایلەکانی Tor دادەبەزێن و APKی debug زۆر گەورەترە لە پێشوو.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="t2"><span><span data-l="en">Android Settings, Apps, this app, Permissions: only Internet is used (and Wake lock); there is no battery-optimization permission.</span><span data-l="fa">تنظیمات اندروید، برنامه‌ها، این برنامه، دسترسی‌ها: فقط اینترنت (و Wake lock) استفاده شده؛ دسترسی بهینه‌سازی باتری وجود ندارد.</span><span data-l="ckb">ڕێکخستنەکانی ئەندرۆید، ئەپەکان، ئەم ئەپە، مۆڵەتەکان: تەنها ئینتەرنێت (و Wake lock) بەکارهاتووە؛ مۆڵەتی باشکردنی باتری نییە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="t3"><span><span data-l="en">Settings, Connection, Connect: the progress reaches 100 percent and the status says Connected (allow up to two minutes).</span><span data-l="fa">تنظیمات، اتصال، «اتصال»: پیشرفت به ۱۰۰ درصد می‌رسد و وضعیت «وصل است» می‌شود (تا دو دقیقه صبر کن).</span><span data-l="ckb">ڕێکخستنەکان، پەیوەندی، «پەیوەندی بکە»: پێشکەوتن دەگاتە ١٠٠ لە سەد و دۆخەکە «پەیوەندی کراوە» دەبێت (تا دوو خولەک چاوەڕێ بکە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="t4"><span><span data-l="en">Disconnect shows Not connected, and Connect works again.</span><span data-l="fa">«قطع اتصال» وضعیت «وصل نیست» را نشان می‌دهد و دوباره «اتصال» کار می‌کند.</span><span data-l="ckb">«پەیوەندی بپچڕێنە» دۆخی «پەیوەندی نییە» نیشان دەدات و دووبارە «پەیوەندی بکە» کار دەکات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="t5"><span><span data-l="en">In airplane mode the app does not crash. After turning airplane mode off, pressing Connect again works.</span><span data-l="fa">در حالت هواپیما برنامه کرش نمی‌کند. بعد از خاموش کردن حالت هواپیما، زدن دوبارهٔ «اتصال» کار می‌کند.</span><span data-l="ckb">لە دۆخی فڕۆکە ئەپەکە کڕاش ناکات. دوای کوژاندنەوەی دۆخی فڕۆکە، دووبارە «پەیوەندی بکە» کار دەکات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="t6"><span><span data-l="en">While connected, <code>adb shell run-as org.pocketpad.app ls no_backup/tor</code> lists Tor's files.</span><span data-l="fa">وقتی وصل است، <code>adb shell run-as org.pocketpad.app ls no_backup/tor</code> فایل‌های Tor را نشان می‌دهد.</span><span data-l="ckb">کاتێک پەیوەندی کراوە، <code>adb shell run-as org.pocketpad.app ls no_backup/tor</code> فایلەکانی Tor نیشان دەدات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="t7"><span><span data-l="en">After Erase everything, Tor is stopped and that folder is gone (<code>adb shell ps -A | grep -i tor</code> shows no Tor process).</span><span data-l="fa">بعد از «پاک کردن همه چیز»، Tor متوقف است و آن پوشه نیست (<code>adb shell ps -A | grep -i tor</code> هیچ پردازش Tor نشان نمی‌دهد).</span><span data-l="ckb">دوای «سڕینەوەی هەموو شتێک»، Tor وەستاوە و ئەو بوخچەیە نەماوە (<code>adb shell ps -A | grep -i tor</code> هیچ پرۆسەیەکی Tor نیشان نادات).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="t8"><span><span data-l="en">Optional: with a wrong date and time on the phone, a clock warning appears.</span><span data-l="fa">اختیاری: با تاریخ و ساعت اشتباه روی گوشی، هشدار ساعت ظاهر می‌شود.</span><span data-l="ckb">ئارەزوومەندانە: بە بەروار و کاتی هەڵە لەسەر مۆبایل، ئاگادارکردنەوەی کاتژمێر دەردەکەوێت.</span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -873,6 +932,7 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</c
     <li>The debug APK is signed with a throwaway debug key and the first CI build is untested, so expect to fix a version problem.</li>
     <li>While the app is unlocked the keys are in memory, so a rooted or compromised phone can read them. The existence and size of the encrypted database file are still visible. The identity has no backup.</li>
     <li>Emergency PIN and wipe: an empty app may not convince an informed adversary, copies made before the wipe are not affected, and erasing relies on the Android Keystore really deleting the key.</li>
+    <li>Tor: your network operator can still see that this phone uses Tor (bridges come in 3c). Tor's local ports could be used by another app on the phone. This is the first build with Tor, so a build problem is possible.</li>
   </ul>
   <ul data-l="fa">
     <li>حساب واقعی تو به پروژه وصل است. GitHub و Actions متعلق به مایکروسافت‌اند؛ کد و لاگ ساخت را می‌بینند و می‌توانند به درخواست‌های قانونی پاسخ دهند.</li>
@@ -884,6 +944,7 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</c
     <li>APK دیباگ با یک کلید موقت debug امضا شده و اولین ساخت CI هنوز آزمایش نشده؛ پس انتظار داشته باش یک مشکل نسخه را اصلاح کنیم.</li>
     <li>تا وقتی برنامه باز است کلیدها در حافظه‌اند، پس گوشی روت‌شده یا آلوده می‌تواند آن‌ها را بخواند. وجود و اندازهٔ فایل دیتابیس رمزشده هنوز دیده می‌شود. شناسه پشتیبان ندارد.</li>
     <li>رمز اضطراری و پاک‌سازی: برنامهٔ خالی ممکن است حریف مطلع را قانع نکند، کپی‌هایی که قبل از پاک‌سازی گرفته شده تغییر نمی‌کنند، و پاک شدن به این وابسته است که Android Keystore واقعاً کلید را حذف کند.</li>
+    <li>Tor: اپراتور شبکه هنوز می‌تواند ببیند این گوشی از Tor استفاده می‌کند (پل‌ها در ۳c می‌آیند). پورت‌های محلی Tor را برنامهٔ دیگری روی گوشی می‌تواند استفاده کند. این اولین ساخت با Tor است، پس مشکل ساخت ممکن است.</li>
   </ul>
   <ul data-l="ckb">
     <li>ئەکاونتی ڕاستەقینەی تۆ بە پرۆژەکەوە بەستراوە. GitHub و Actions هی مایکرۆسۆفتن؛ کۆد و لۆگی دروستکردن دەبینن و دەتوانن وەڵامی داواکاری یاسایی بدەنەوە.</li>
@@ -895,6 +956,7 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</c
     <li>APKی debug بە کلیلێکی کاتی debug واژۆ کراوە و یەکەم دروستکردنی CI هێشتا تاقی نەکراوەتەوە؛ بۆیە چاوەڕێ بکە کێشەیەکی وەشان ڕاست بکەینەوە.</li>
     <li>تا ئەپەکە کراوەیە کلیلەکان لە بیرگەدان، بۆیە مۆبایلی root کراو یان تێکچوو دەتوانێت بیانخوێنێتەوە. بوون و قەبارەی فایلی داتابەیسی نهێنیکراو هێشتا دەبینرێت. ناسنامەکە باکئەپی نییە.</li>
     <li>PINی بەپەلە و سڕینەوە: ئەپێکی بەتاڵ ڕەنگە دوژمنێکی ئاگادار قایل نەکات، ئەو کۆپیانەی پێش سڕینەوە گیراون ناگۆڕێن، و سڕینەوە پشت دەبەستێت بەوەی Android Keystore بەڕاستی کلیلەکە بسڕێتەوە.</li>
+    <li>Tor: ئۆپەراتۆری تۆڕ هێشتا دەتوانێت ببینێت ئەم مۆبایلە Tor بەکاردەهێنێت (پرد لە ٣c دێت). پۆرتە ناوخۆییەکانی Tor ئەپێکی تر لەسەر مۆبایل دەتوانێت بەکاری بهێنێت. ئەمە یەکەم دروستکردنە لەگەڵ Tor، بۆیە کێشەی دروستکردن دەکرێت.</li>
   </ul>
 </div></div>
 <footer class="end">
@@ -929,7 +991,7 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</c
     auto:        { fa: 'خودکار', ckb: 'خۆکار', en: 'Auto' },
     light:       { fa: 'روشن', ckb: 'ڕووناک', en: 'Light' },
     dark:        { fa: 'تیره', ckb: 'تاریک', en: 'Dark' },
-    sfoot:       { fa: 'مرحلهٔ ۲c · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٢c · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 2c · docs are updated together with the code' },
+    sfoot:       { fa: 'مرحلهٔ ۳a · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٣a · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 3a · docs are updated together with the code' },
     copy:        { fa: 'کپی', ckb: 'کۆپی', en: 'Copy' },
     copied:      { fa: 'کپی شد ✓', ckb: 'کۆپی کرا ✓', en: 'Copied ✓' },
     failed:      { fa: 'کپی نشد', ckb: 'کۆپی نەکرا', en: 'Copy failed' },

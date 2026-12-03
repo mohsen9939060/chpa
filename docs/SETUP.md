@@ -45,12 +45,12 @@ gh auth status
 
 ```bash
 rm -rf /tmp/chpa-new && mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-02c.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-03a.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short
-git commit -m "Step 02c: emergency PIN and panic wipe"
+git commit -m "Step 03a: Tor connection"
 git push
 gh run watch
 ```
@@ -82,6 +82,15 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd
 ```bash
 adb shell run-as org.pocketpad.app ls -la databases no_backup
 ```
+
+## بررسی Tor با adb (فقط نسخهٔ debug)
+
+```bash
+adb shell run-as org.pocketpad.app ls no_backup/tor
+adb shell ps -A | grep -i tor
+```
+
+وقتی وصل هستی، فایل‌های Tor باید دیده شوند. بعد از «پاک کردن همه چیز» نباید پوشه یا پردازشی بماند.
 
 ## اگر در خطر بودی (حذف)
 

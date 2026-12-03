@@ -14,6 +14,11 @@ ksp = "2.2.10-2.0.2"          # verified: KSP release built for Kotlin 2.2.10
 room = "2.8.5"                # verified: latest stable Room 2.x (Room 3 is not used: new API)
 sqlcipher = "4.18.0"          # verified: version shown in the official SQLCipher for Android README
 tink = "1.21.0"               # verified: tink-android release listed by tink-java
+# Tor stack: the exact set Briar ships (verified in Briar's build.gradle); onionwrapper is GPL-3.0-or-later.
+onionwrapper = "0.1.7"
+tor = "0.4.9.15"
+lyrebird = "0.6.2"
+dontKillMe = "0.2.8"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -27,6 +32,8 @@ junit = { module = "junit:junit", version.ref = "junit" }
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 sqlcipher-android = { module = "net.zetetic:sqlcipher-android", version.ref = "sqlcipher" }
+onionwrapper-android = { module = "org.briarproject:onionwrapper-android", version.ref = "onionwrapper" }
+dont-kill-me-lib = { module = "org.briarproject:dont-kill-me-lib", version.ref = "dontKillMe" }
 tink-android = { module = "com.google.crypto.tink:tink-android", version.ref = "tink" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
 

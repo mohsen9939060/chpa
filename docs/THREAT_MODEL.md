@@ -33,7 +33,9 @@ A state that controls domestic ISPs and servers. Assumed capabilities:
 | Threat | Planned mitigation | Step | Residual risk |
 |---|---|---|---|
 | Central server seized or blocked | No server; P2P over Tor Onion Services | 3 | Tor itself can be blocked |
-| Tor blocked by DPI | Bridges: obfs4, Snowflake, WebTunnel | 3 | Bridges can be enumerated and blocked |
+| Tor blocked by DPI | Bridges: obfs4, meek_lite, Snowflake (supported by the Tor wrapper; WebTunnel is not listed by it and is unverified) | 3c | Bridges can be enumerated and blocked |
+| Network operator sees Tor use | Tor hides destinations, not the use of Tor itself; bridges reduce recognizability | 3a, 3c | Traffic analysis can still flag Tor-like patterns |
+| Another app uses the phone's Tor ports | Control port needs a cookie; SOCKS port is local only. Restriction to be revisited | 3a, 3b | Another app on the same phone may use the SOCKS port |
 | Message content read in transit | E2EE, forward secrecy | 4-5 | Implementation bugs (no audit) |
 | Phone seized, locked | PIN lock; data key needs the PIN and the phone's hardware key (Android Keystore / StrongBox); attempt limiter; auto-lock; database encrypted with SQLCipher (key derived from the vault) | 2a, 2b done | Weak PIN, rooted phone can bypass the software limiter, keys are in memory while unlocked, PBKDF2 is not memory-hard |
 | Phone seized, coerced unlock | Emergency PIN: destroys the keys and data, then opens an empty profile; panic wipe from Settings or from the PIN screen | 2c done | An informed adversary may not accept an empty app; copies made before the wipe are unaffected; erasing relies on the Keystore deleting the key |

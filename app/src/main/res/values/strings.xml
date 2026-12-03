@@ -41,7 +41,6 @@
     <string name="autolock_1">After 1 minute</string>
     <string name="autolock_5">After 5 minutes</string>
     <string name="settings_lock_now">Lock now</string>
-    <string name="about_body">This is an early test version. It has not been independently reviewed and must not replace tools such as Briar or Signal when your safety is at risk. Only your PIN lock data is stored on this phone, and nothing is sent anywhere.</string>
     <string name="settings_identity">Your ID</string>
     <string name="settings_identity_hint">Created on this phone when you first set it up. It is not a phone number and nobody can look it up. You will compare it in person when adding a contact.</string>
     <string name="identity_loading">Preparing…</string>
@@ -66,4 +65,16 @@
     <string name="panic_confirm_title">Erase everything?</string>
     <string name="panic_confirm_body">All data, your ID and the PIN will be deleted for good. There is no way to get them back.</string>
     <string name="panic_confirm_yes">Erase</string>
+    <string name="settings_connection">Connection</string>
+    <string name="settings_connection_hint">Connects through the Tor network, which hides where you are. Some networks block Tor; help for that comes in a later version.</string>
+    <string name="tor_off">Not connected</string>
+    <string name="tor_starting">Starting…</string>
+    <string name="tor_connecting">Connecting… %1$d%%</string>
+    <string name="tor_connected">Connected</string>
+    <string name="tor_stopping">Disconnecting…</string>
+    <string name="tor_error">Could not connect. Try again.</string>
+    <string name="tor_clock_skew">The clock on this phone looks wrong, which stops the connection. Set the date and time to automatic.</string>
+    <string name="tor_connect_button">Connect</string>
+    <string name="tor_disconnect_button">Disconnect</string>
+    <string name="about_body">This is an early test version. It has not been independently reviewed and must not replace tools such as Briar or Signal when your safety is at risk. Your PIN lock data is stored on this phone. The app connects to the network only when you press Connect, and it sends no messages yet.</string>
 </resources>

@@ -34,6 +34,8 @@ import org.pocketpad.app.security.LockStatus
 import org.pocketpad.app.security.LockViewModel
 import org.pocketpad.app.settings.SettingsViewModel
 import org.pocketpad.app.settings.UiSettings
+import org.pocketpad.app.tor.TorUi
+import org.pocketpad.app.tor.TorViewModel
 import org.pocketpad.app.ui.screens.DuressSetupScreen
 import org.pocketpad.app.ui.screens.LockScreen
 import org.pocketpad.app.ui.screens.PlaceholderScreen
@@ -54,12 +56,14 @@ fun PadApp(
     lockViewModel: LockViewModel,
     identityViewModel: IdentityViewModel,
     duressViewModel: DuressViewModel,
+    torViewModel: TorViewModel,
     onLanguageChanged: () -> Unit,
 ) {
     val ui by viewModel.state.collectAsState()
     val lockUi by lockViewModel.state.collectAsState()
     val identityUi by identityViewModel.state.collectAsState()
     val duressUi by duressViewModel.state.collectAsState()
+    val torUi by torViewModel.state.collectAsState()
     val dark = isDarkTheme(ui.theme)
     SystemBarsEffect(dark)
     PadTheme(dark = dark, language = ui.language) {
@@ -74,7 +78,7 @@ fun PadApp(
                     onCancel = duressViewModel::cancel,
                 )
             } else {
-                PadScaffold(viewModel, lockViewModel, duressViewModel, ui, identityUi, duressUi, onLanguageChanged)
+                PadScaffold(viewModel, lockViewModel, duressViewModel, torViewModel, ui, identityUi, duressUi, torUi, onLanguageChanged)
             }
         } else {
             LockScreen(
@@ -110,9 +114,11 @@ private fun PadScaffold(
     viewModel: SettingsViewModel,
     lockViewModel: LockViewModel,
     duressViewModel: DuressViewModel,
+    torViewModel: TorViewModel,
     ui: UiSettings,
     identity: IdentityUi,
     duress: DuressUi,
+    tor: TorUi,
     onLanguageChanged: () -> Unit,
 ) {
     val nav = rememberNavController()
@@ -152,6 +158,7 @@ private fun PadScaffold(
                     ui = ui,
                     identity = identity,
                     duress = duress,
+                    tor = tor,
                     onLanguage = { language ->
                         if (language != ui.language) {
                             viewModel.setLanguage(language)
@@ -165,6 +172,7 @@ private fun PadScaffold(
                     onDuressStart = duressViewModel::start,
                     onDuressRemove = duressViewModel::remove,
                     onPanic = lockViewModel::panicWipe,
+                    onTorToggle = torViewModel::toggle,
                 )
             }
         }

@@ -5,6 +5,19 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// Tor and lyrebird (obfs4, meek, snowflake) binaries are published as archives with one folder per
+// CPU type. They are unpacked into a build folder before every build and packaged as native libraries
+// (the same method Briar uses).
+val torBinaries by configurations.creating
+val torJniLibsDir = layout.buildDirectory.dir("generated/tor-jniLibs")
+
+val unpackTorBinaries by tasks.registering(Sync::class) {
+    from({ torBinaries.files.map { zipTree(it) } })
+    into(torJniLibsDir)
+}
+
+tasks.named("preBuild") { dependsOn(unpackTorBinaries) }
+
 android {
     // Neutral identifier: it must not reveal the purpose of the app.
     namespace = "org.pocketpad.app"
@@ -16,6 +29,11 @@ android {
         applicationId = "org.pocketpad.app"
         minSdk = 26
         targetSdk = 35
+
+        // Only real phones. Tor and lyrebird add several MB per CPU type; x86 emulators are left out.
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
         versionCode = 1
         versionName = "0.1.0"
     }
@@ -45,6 +63,18 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+        jniLibs {
+            // Tor runs as a separate process, so its binaries must exist as real files on disk.
+            useLegacyPackaging = true
+            // Do not strip the Go-built lyrebird binary (stripping can break it).
+            keepDebugSymbols += "**/*.so"
+        }
+    }
+
+    sourceSets {
+        getByName("main") {
+            jniLibs.srcDir(torJniLibsDir)
+        }
     }
 }
 
@@ -69,6 +99,12 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     implementation(libs.sqlcipher.android)
     implementation(libs.tink.android)
+
+    // Tor client wrapper (Briar), its wake lock helper, and the Tor and lyrebird binaries.
+    implementation(libs.onionwrapper.android)
+    implementation(libs.dont.kill.me.lib)
+    add("torBinaries", "org.briarproject:tor-android:${libs.versions.tor.get()}")
+    add("torBinaries", "org.briarproject:lyrebird-android:${libs.versions.lyrebird.get()}")
 
     testImplementation(libs.junit)
 }

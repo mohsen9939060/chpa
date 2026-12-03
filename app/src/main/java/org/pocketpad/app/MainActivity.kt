@@ -15,6 +15,7 @@ import org.pocketpad.app.security.DuressViewModel
 import org.pocketpad.app.security.LockViewModel
 import org.pocketpad.app.settings.AppSettings
 import org.pocketpad.app.settings.SettingsViewModel
+import org.pocketpad.app.tor.TorViewModel
 import org.pocketpad.app.ui.PadApp
 
 /** Single activity hosting the whole Compose UI. */
@@ -35,11 +36,13 @@ class MainActivity : ComponentActivity() {
             val lockViewModel: LockViewModel = viewModel()
             val identityViewModel: IdentityViewModel = viewModel()
             val duressViewModel: DuressViewModel = viewModel()
+            val torViewModel: TorViewModel = viewModel()
             PadApp(
                 viewModel = settingsViewModel,
                 lockViewModel = lockViewModel,
                 identityViewModel = identityViewModel,
                 duressViewModel = duressViewModel,
+                torViewModel = torViewModel,
                 onLanguageChanged = {
                     // Recreating the activity must not trigger the auto-lock.
                     AppLock.get(this).expectRecreate()

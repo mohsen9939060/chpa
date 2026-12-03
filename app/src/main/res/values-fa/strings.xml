@@ -41,7 +41,6 @@
     <string name="autolock_1">بعد از ۱ دقیقه</string>
     <string name="autolock_5">بعد از ۵ دقیقه</string>
     <string name="settings_lock_now">همین حالا قفل کن</string>
-    <string name="about_body">این یک نسخهٔ آزمایشی اولیه است. هنوز توسط کسی مستقل بررسی نشده و وقتی امنیتت در خطر است نباید جای ابزارهایی مثل Briar یا Signal را بگیرد. فقط اطلاعات قفل رمز روی این گوشی ذخیره می‌شود و چیزی به جایی ارسال نمی‌شود.</string>
     <string name="settings_identity">شناسهٔ تو</string>
     <string name="settings_identity_hint">هنگام اولین راه‌اندازی روی همین گوشی ساخته شده است. شمارهٔ تلفن نیست و کسی نمی‌تواند پیدایش کند. هنگام افزودن مخاطب، آن را حضوری مقایسه می‌کنی.</string>
     <string name="identity_loading">در حال آماده‌سازی…</string>
@@ -66,4 +65,16 @@
     <string name="panic_confirm_title">همه چیز پاک شود؟</string>
     <string name="panic_confirm_body">همهٔ اطلاعات، شناسه و رمز برای همیشه پاک می‌شوند. هیچ راهی برای برگرداندنشان نیست.</string>
     <string name="panic_confirm_yes">پاک کن</string>
+    <string name="settings_connection">اتصال</string>
+    <string name="settings_connection_hint">از طریق شبکهٔ Tor وصل می‌شود که محل تو را پنهان می‌کند. بعضی شبکه‌ها Tor را مسدود می‌کنند؛ راه‌حلش در نسخه‌های بعدی می‌آید.</string>
+    <string name="tor_off">وصل نیست</string>
+    <string name="tor_starting">در حال شروع…</string>
+    <string name="tor_connecting">در حال اتصال… %1$d%%</string>
+    <string name="tor_connected">وصل است</string>
+    <string name="tor_stopping">در حال قطع…</string>
+    <string name="tor_error">وصل نشد. دوباره امتحان کن.</string>
+    <string name="tor_clock_skew">ساعت این گوشی اشتباه به نظر می‌رسد و جلوی اتصال را می‌گیرد. تاریخ و ساعت را روی خودکار بگذار.</string>
+    <string name="tor_connect_button">اتصال</string>
+    <string name="tor_disconnect_button">قطع اتصال</string>
+    <string name="about_body">این یک نسخهٔ آزمایشی اولیه است. هنوز توسط کسی مستقل بررسی نشده و وقتی امنیتت در خطر است نباید جای ابزارهایی مثل Briar یا Signal را بگیرد. اطلاعات قفل رمز روی این گوشی ذخیره می‌شود. برنامه فقط وقتی «اتصال» را بزنی به شبکه وصل می‌شود و هنوز پیامی نمی‌فرستد.</string>
 </resources>

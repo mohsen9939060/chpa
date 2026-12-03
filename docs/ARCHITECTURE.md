@@ -12,7 +12,7 @@ fewer plugins and annotation processors mean fewer opaque build failures.
 | D2 | DI with **Koin** (not Hilt) | No code generation, fewer build failures without a local IDE | Deferred to Step 2: nothing to inject yet, and fewer dependencies means fewer build failures |
 | D3 | Local DB: Room + SQLCipher; its key is the vault `dataKey` (see D13) | Encrypted at rest | Done in 2b: `net.zetetic:sqlcipher-android` with Room 2.x `SupportOpenHelperFactory` (documented integration), KSP |
 | D4 | Identity: Ed25519 keypair generated on device, via Google Tink (`tink-android`, raw 32-byte keys, subtle API) | No accounts; Tink is reviewed and avoids native code | Done in 2b; checked against RFC 8032 test vector 1 in CI |
-| D5 | Transport: Tor v3 Onion Service per user, bridges via IPtProxy | No server to seize | Maven coordinates and licenses in Step 3 |
+| D5 | Transport: Tor v3 through Briar's `onionwrapper` 0.1.7 with `tor-android` 0.4.9.15 and `lyrebird-android` 0.6.2 (obfs4, meek_lite, snowflake) | The wrapper already manages the Tor process, hidden services and bridges and is used in production by Briar; the version set is copied from Briar's build | Done in 3a. WebTunnel is not listed by the wrapper (unverified). onionwrapper is GPL-3.0-or-later |
 | D6 | 1:1 crypto: an established Double Ratchet implementation (candidate: libsignal) or Noise from a reviewed library | Do not invent crypto | **Open**: libsignal is AGPL; confirm license fit, availability and size in Step 4 |
 | D7 | Cells (<= ~20 members): pairwise fan-out over the 1:1 ratchets, not a shared group key | Simpler, per-message forward secrecy, fewer new primitives. Cost: up to 20 sends | Revisit if delivery is too slow |
 | D8 | Board: signed events (`id, author, type, payload, timestamp, signature`), gossip sync by exchanging ID sets and fetching missing events | Works offline, no server | Event format fixed in Step 7 |
@@ -107,4 +107,20 @@ dataKey       random 32 bytes, stored encrypted with kek (AES-256-GCM); protects
 - The emergency PIN must differ from the real PIN (checked at setup by trying to open the real vault with it).
 - Not done on purpose: wipe after N wrong attempts (accidental wipes would be too costly); a "change PIN" screen
   (the design supports it by re-encrypting only the data key).
+
+## Step 3a notes (D18, D19)
+
+- **D18 License (decision needed from the developer before going public).** onionwrapper is GPL-3.0-or-later, so a released
+  app must be GPL-compatible. Recommendation: **AGPL-3.0-or-later**: it is compatible with GPL-3.0 code and also with the
+  AGPL Signal protocol library considered for step 4 (D6). A `LICENSE` file is added when the decision is made.
+- **D19 Tor lifecycle.** `TorManager` builds an `AndroidTorWrapper` (Tor runs as a separate process started from the native
+  library folder), serializes start and stop on one thread and publishes a `TorUi` state (phase, bootstrap percent, clock-skew
+  flag). In 3a Tor starts only when the user presses Connect. A background service and automatic start come with step 5.
+- **Binaries**: the `tor-android` and `lyrebird-android` archives are unpacked by a Gradle `Sync` task into
+  `build/generated/tor-jniLibs` before every build and packaged with `useLegacyPackaging = true` (files must exist on disk to
+  be executed) and `keepDebugSymbols` (stripping can break the Go-built lyrebird). Only `arm64-v8a` and `armeabi-v7a` are packaged.
+- **Permissions**: `INTERNET`, `WAKE_LOCK` (library). `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` from the helper library is removed.
+- **Local ports** 59050 (SOCKS) and 59051 (control, cookie authentication). Tor state lives in `noBackupFilesDir/tor`,
+  so panic wipe covers it (`TorManager.stopAndWait` runs first).
+- **Step 3 split**: 3a connection (this), 3b own onion address + local listener + self-test, 3c bridges (obfs4, Snowflake) and UI.
 
