@@ -92,4 +92,15 @@
     <string name="onion_test_running">Testing… this can take up to a minute and a half.</string>
     <string name="onion_test_ok">Test passed: your address works through Tor.</string>
     <string name="onion_test_failed">Test failed. Wait a minute and try again.</string>
+    <string name="settings_bridge_method">Connection method</string>
+    <string name="settings_bridge_hint">Bridges hide that you use Tor. Automatic tries direct first, then Snowflake, then obfs4. Changing this reconnects.</string>
+    <string name="bridge_auto">Automatic (recommended)</string>
+    <string name="bridge_direct">Direct</string>
+    <string name="bridge_snowflake">Snowflake</string>
+    <string name="bridge_obfs4">obfs4</string>
+    <string name="settings_bridge_region">Where are you?</string>
+    <string name="region_iran">Iran</string>
+    <string name="region_other">Another country</string>
+    <string name="tor_connecting_snowflake">Connecting through Snowflake… %1$d%%</string>
+    <string name="tor_connecting_obfs4">Connecting through obfs4… %1$d%%</string>
 </resources>

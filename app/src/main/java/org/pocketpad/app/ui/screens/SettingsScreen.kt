@@ -52,6 +52,10 @@ import org.pocketpad.app.settings.AutoLock
 import org.pocketpad.app.settings.ThemeMode
 import org.pocketpad.app.settings.UiSettings
 import org.pocketpad.app.stealth.AppDisguise
+import org.pocketpad.app.tor.BridgeMode
+import org.pocketpad.app.tor.BridgeRegion
+import org.pocketpad.app.tor.BridgeStage
+import org.pocketpad.app.tor.BridgeUi
 import org.pocketpad.app.tor.TorPhase
 import org.pocketpad.app.tor.TorUi
 
@@ -62,6 +66,7 @@ fun SettingsScreen(
     identity: IdentityUi,
     duress: DuressUi,
     tor: TorUi,
+    bridge: BridgeUi,
     onion: OnionUi,
     onLanguage: (AppLanguage) -> Unit,
     onTheme: (ThemeMode) -> Unit,
@@ -72,6 +77,8 @@ fun SettingsScreen(
     onDuressRemove: () -> Unit,
     onPanic: () -> Unit,
     onTorToggle: () -> Unit,
+    onBridgeMode: (BridgeMode) -> Unit,
+    onBridgeRegion: (BridgeRegion) -> Unit,
     onOnionToggle: () -> Unit,
     onOnionTest: () -> Unit,
 ) {
@@ -112,7 +119,14 @@ fun SettingsScreen(
                 text = when (tor.phase) {
                     TorPhase.OFF -> stringResource(R.string.tor_off)
                     TorPhase.STARTING -> stringResource(R.string.tor_starting)
-                    TorPhase.CONNECTING -> stringResource(R.string.tor_connecting, tor.percent)
+                    TorPhase.CONNECTING -> stringResource(
+                        when (tor.stage) {
+                            BridgeStage.DIRECT -> R.string.tor_connecting
+                            BridgeStage.SNOWFLAKE -> R.string.tor_connecting_snowflake
+                            BridgeStage.OBFS4 -> R.string.tor_connecting_obfs4
+                        },
+                        tor.percent,
+                    )
                     TorPhase.CONNECTED -> stringResource(R.string.tor_connected)
                     TorPhase.STOPPING -> stringResource(R.string.tor_stopping)
                     TorPhase.ERROR -> stringResource(R.string.tor_error)
@@ -144,6 +158,21 @@ fun SettingsScreen(
                     ),
                 )
             }
+            Spacer(Modifier.height(16.dp))
+            Text(text = stringResource(R.string.settings_bridge_method), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.settings_bridge_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OptionRow(stringResource(R.string.bridge_auto), bridge.mode == BridgeMode.AUTO) { onBridgeMode(BridgeMode.AUTO) }
+            OptionRow(stringResource(R.string.bridge_direct), bridge.mode == BridgeMode.DIRECT) { onBridgeMode(BridgeMode.DIRECT) }
+            OptionRow(stringResource(R.string.bridge_snowflake), bridge.mode == BridgeMode.SNOWFLAKE) { onBridgeMode(BridgeMode.SNOWFLAKE) }
+            OptionRow(stringResource(R.string.bridge_obfs4), bridge.mode == BridgeMode.OBFS4) { onBridgeMode(BridgeMode.OBFS4) }
+            Spacer(Modifier.height(8.dp))
+            Text(text = stringResource(R.string.settings_bridge_region), style = MaterialTheme.typography.titleMedium)
+            OptionRow(stringResource(R.string.region_iran), bridge.region == BridgeRegion.IRAN) { onBridgeRegion(BridgeRegion.IRAN) }
+            OptionRow(stringResource(R.string.region_other), bridge.region == BridgeRegion.OTHER) { onBridgeRegion(BridgeRegion.OTHER) }
         }
 
         SettingsCard(R.string.settings_onion, hint = R.string.settings_onion_hint) {

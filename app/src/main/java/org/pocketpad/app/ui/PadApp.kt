@@ -36,6 +36,7 @@ import org.pocketpad.app.settings.SettingsViewModel
 import org.pocketpad.app.settings.UiSettings
 import org.pocketpad.app.onion.OnionUi
 import org.pocketpad.app.onion.OnionViewModel
+import org.pocketpad.app.tor.BridgeUi
 import org.pocketpad.app.tor.TorUi
 import org.pocketpad.app.tor.TorViewModel
 import org.pocketpad.app.ui.screens.DuressSetupScreen
@@ -67,6 +68,7 @@ fun PadApp(
     val identityUi by identityViewModel.state.collectAsState()
     val duressUi by duressViewModel.state.collectAsState()
     val torUi by torViewModel.state.collectAsState()
+    val bridgeUi by torViewModel.bridge.collectAsState()
     val onionUi by onionViewModel.state.collectAsState()
     val dark = isDarkTheme(ui.theme)
     SystemBarsEffect(dark)
@@ -82,7 +84,7 @@ fun PadApp(
                     onCancel = duressViewModel::cancel,
                 )
             } else {
-                PadScaffold(viewModel, lockViewModel, duressViewModel, torViewModel, onionViewModel, ui, identityUi, duressUi, torUi, onionUi, onLanguageChanged)
+                PadScaffold(viewModel, lockViewModel, duressViewModel, torViewModel, onionViewModel, ui, identityUi, duressUi, torUi, bridgeUi, onionUi, onLanguageChanged)
             }
         } else {
             LockScreen(
@@ -124,6 +126,7 @@ private fun PadScaffold(
     identity: IdentityUi,
     duress: DuressUi,
     tor: TorUi,
+    bridge: BridgeUi,
     onion: OnionUi,
     onLanguageChanged: () -> Unit,
 ) {
@@ -165,6 +168,7 @@ private fun PadScaffold(
                     identity = identity,
                     duress = duress,
                     tor = tor,
+                    bridge = bridge,
                     onion = onion,
                     onLanguage = { language ->
                         if (language != ui.language) {
@@ -180,6 +184,8 @@ private fun PadScaffold(
                     onDuressRemove = duressViewModel::remove,
                     onPanic = lockViewModel::panicWipe,
                     onTorToggle = torViewModel::toggle,
+                    onBridgeMode = torViewModel::setBridgeMode,
+                    onBridgeRegion = torViewModel::setBridgeRegion,
                     onOnionToggle = onionViewModel::toggle,
                     onOnionTest = onionViewModel::selfTest,
                 )

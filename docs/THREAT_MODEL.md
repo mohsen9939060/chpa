@@ -33,7 +33,7 @@ A state that controls domestic ISPs and servers. Assumed capabilities:
 | Threat | Planned mitigation | Step | Residual risk |
 |---|---|---|---|
 | Central server seized or blocked | No server; P2P over Tor Onion Services | 3 | Tor itself can be blocked |
-| Tor blocked by DPI | Bridges: obfs4, meek_lite, Snowflake (supported by the Tor wrapper; WebTunnel is not listed by it and is unverified) | 3c | Bridges can be enumerated and blocked |
+| Tor blocked by DPI | Bridges: Snowflake and obfs4 from the lists built into the Tor library, tried automatically (direct 45 s, Snowflake 120 s, obfs4); meek and WebTunnel not offered | 3c done (untested in a blocking network) | Lists are static and can be blocked or outdated; custom bridges are not supported yet |
 | Network operator sees Tor use | Tor hides destinations, not the use of Tor itself; bridges reduce recognizability | 3a, 3c | Traffic analysis can still flag Tor-like patterns |
 | Someone who knows your address checks if you are online | Listener answers only a PING line, 5 s timeout, 8 connections; the real protocol will require authentication | 3b, 4 | Anyone with the address can see presence until step 4 |
 | Onion key stolen from the phone | Sealed with a key derived from the PIN vault; file in no-backup folder; removed by wipe | 3b done | Same limits as other keys while unlocked |

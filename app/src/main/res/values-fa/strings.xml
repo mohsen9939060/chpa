@@ -92,4 +92,15 @@
     <string name="onion_test_running">در حال تست… تا یک دقیقه و نیم طول می‌کشد.</string>
     <string name="onion_test_ok">تست موفق: آدرس تو از طریق Tor کار می‌کند.</string>
     <string name="onion_test_failed">تست ناموفق بود. یک دقیقه صبر کن و دوباره امتحان کن.</string>
+    <string name="settings_bridge_method">روش اتصال</string>
+    <string name="settings_bridge_hint">پل‌ها نشان نمی‌دهند که از Tor استفاده می‌کنی. حالت خودکار اول مستقیم، بعد Snowflake و بعد obfs4 را امتحان می‌کند. تغییرش اتصال را دوباره برقرار می‌کند.</string>
+    <string name="bridge_auto">خودکار (پیشنهادی)</string>
+    <string name="bridge_direct">مستقیم</string>
+    <string name="bridge_snowflake">Snowflake</string>
+    <string name="bridge_obfs4">obfs4</string>
+    <string name="settings_bridge_region">کجا هستی؟</string>
+    <string name="region_iran">ایران</string>
+    <string name="region_other">کشور دیگر</string>
+    <string name="tor_connecting_snowflake">در حال اتصال از طریق Snowflake… %1$d%%</string>
+    <string name="tor_connecting_obfs4">در حال اتصال از طریق obfs4… %1$d%%</string>
 </resources>

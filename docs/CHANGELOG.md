@@ -1,5 +1,11 @@
 # Changelog
 
+## Step 03c - Bridges
+- Connection method: Automatic, Direct, Snowflake or obfs4, and a region (Iran or another country) for the built-in bridge lists.
+- Automatic mode tries direct (45 s), then Snowflake (up to 120 s), then obfs4; progress text names the bridge in use.
+- Changing the method while connected reconnects. Panic wipe resets the choice.
+- Pure `BridgePlanner` with 5 unit tests (41 pure tests pass locally).
+
 ## Step 03b - Onion address
 - Own v3 onion address published through Tor; private key sealed in `onion.bin`, same address after restart.
 - Loopback-only listener that answers a PING test; self-test connects to the own address through Tor.

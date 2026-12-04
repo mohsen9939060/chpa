@@ -140,3 +140,17 @@ dataKey       random 32 bytes, stored encrypted with kek (AES-256-GCM); protects
   operation come with step 5.
 - Pure code (`OnionStoreFormat`, `SelfTestProtocol`, `BoundedLineReader`) has 9 unit tests; 36 pure tests pass locally.
 
+## Step 3c notes (D21)
+
+- **D21 Bridges.** The Tor library ships bridge lists per country (`bridges-<type>-<country>`): Snowflake (IR, ZZ, CN, RU, BY, TM),
+  obfs4 default and non-default, meek (TM) and vanilla. The app uses `CircumventionProviderFactory`: Snowflake for the chosen
+  region, obfs4 non-default for Iran and default obfs4 elsewhere. Lines are passed to Tor with `enableBridges` before the
+  network is enabled.
+- **Automatic mode** (`BridgePlanner`, pure and unit-tested): direct for 45 s, then Snowflake for up to 120 s, then obfs4. A monitor checks
+  every 5 s on the control thread and stops once Tor is connected. Manual modes never switch.
+- **Region** (Iran or another country) only selects the list. The first guess follows the interface language; the choice is stored in
+  the plain interface preferences and reset by panic wipe.
+- **Not offered**: meek (only for Turkmenistan) and WebTunnel (not in the library). **Open work**: user-supplied bridge lines,
+  keeping the library (and so the lists) up to date, a test in a really blocking network.
+- 41 pure unit tests pass locally.
+

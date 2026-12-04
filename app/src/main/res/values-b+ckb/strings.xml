@@ -92,4 +92,15 @@
     <string name="onion_test_running">تێست دەکرێت… تا یەک خولەک و نیو دەخایەنێت.</string>
     <string name="onion_test_ok">تێست سەرکەوتوو بوو: ناونیشانەکەت لە ڕێگای Tor کار دەکات.</string>
     <string name="onion_test_failed">تێست سەرنەکەوت. یەک خولەک چاوەڕێ بکە و دووبارە هەوڵبدەرەوە.</string>
+    <string name="settings_bridge_method">شێوازی پەیوەندی</string>
+    <string name="settings_bridge_hint">پردەکان ئەوە دەشارنەوە کە Tor بەکاردەهێنیت. خۆکار سەرەتا ڕاستەوخۆ، پاشان Snowflake و پاشان obfs4 تاقی دەکاتەوە. گۆڕینی پەیوەندییەکە دووبارە دەکاتەوە.</string>
+    <string name="bridge_auto">خۆکار (پێشنیارکراو)</string>
+    <string name="bridge_direct">ڕاستەوخۆ</string>
+    <string name="bridge_snowflake">Snowflake</string>
+    <string name="bridge_obfs4">obfs4</string>
+    <string name="settings_bridge_region">لە کوێیت؟</string>
+    <string name="region_iran">ئێران</string>
+    <string name="region_other">وڵاتێکی تر</string>
+    <string name="tor_connecting_snowflake">پەیوەندی لە ڕێگای Snowflake… %1$d%%</string>
+    <string name="tor_connecting_obfs4">پەیوەندی لە ڕێگای obfs4… %1$d%%</string>
 </resources>

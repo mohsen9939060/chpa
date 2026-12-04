@@ -254,7 +254,7 @@ git config --global init.defaultBranch main</code></pre></div>
     <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
     <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
     <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
-unzip -q ~/Downloads/chpa-step-03b.zip -d "$(dirname "$CHPA")"</code></pre></div>
+unzip -q ~/Downloads/chpa-step-03c.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
@@ -288,12 +288,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-03b.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-03c.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 03b: onion address"
+git commit -m "Step 03c: bridges"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -647,6 +647,61 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
 </div>
 </section>
 
+<!-- ================= Bridges (Step 3c) ================= -->
+<section id="bridges" data-title-en="Step 3c: bridges" data-title-fa="مرحلهٔ ۳c: پل‌ها" data-title-ckb="قۆناغی ٣c: پردەکان"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="bridge snowflake obfs4 censorship blocked iran automatic region">
+<h2 data-l="en">Step 3c: bridges</h2><h2 data-l="fa">مرحلهٔ ۳c: پل‌ها</h2><h2 data-l="ckb">قۆناغی ٣c: پردەکان</h2>
+<p class="lead" data-l="en">In some countries the network blocks Tor. Bridges are entry points that are harder to recognize and block. The app can now connect directly, through Snowflake or through obfs4, and can try them one after another.</p>
+<p class="lead" data-l="fa">در بعضی کشورها شبکه Tor را مسدود می‌کند. پل‌ها نقطه‌های ورودی‌ای هستند که تشخیص و مسدود کردنشان سخت‌تر است. برنامه حالا می‌تواند مستقیم، از طریق Snowflake یا از طریق obfs4 وصل شود و می‌تواند آن‌ها را یکی‌یکی امتحان کند.</p>
+<p class="lead" data-l="ckb">لە هەندێک وڵات تۆڕ Tor بلۆک دەکات. پردەکان خاڵی چوونەژوورەوەن کە ناسینەوە و بلۆککردنیان قورستر. ئەپەکە ئێستا دەتوانێت ڕاستەوخۆ، لە ڕێگای Snowflake یان لە ڕێگای obfs4 پەیوەندی بکات و دەتوانێت یەک بە یەک تاقییان بکاتەوە.</p>
+<ul data-l="en">
+  <li><b>Automatic (recommended):</b> tries a direct connection for 45 seconds, then Snowflake for up to 2 minutes, then obfs4. On a free network it connects directly and bridges are never used.</li>
+  <li><b>Snowflake:</b> your traffic goes through volunteers' browsers and looks like an ordinary video call. Usually the best choice where Tor is blocked.</li>
+  <li><b>obfs4:</b> bridges that hide the shape of Tor traffic. They can be blocked once they are found.</li>
+  <li><b>Direct:</b> no bridge. Fastest, but the network operator can see that you use Tor.</li>
+  <li>"Where are you?" only picks which built-in bridge list is used (Iran has its own list). It is stored on this phone only, and Erase everything resets it.</li>
+  <li>The bridge lists come with the Tor library (onionwrapper 0.1.7). They can become outdated or blocked; updating the library is part of later maintenance. Meek is not offered (only for Turkmenistan) and WebTunnel is not available in this library.</li>
+</ul>
+<ul data-l="fa">
+  <li><b>خودکار (پیشنهادی):</b> ۴۵ ثانیه اتصال مستقیم را امتحان می‌کند، بعد تا ۲ دقیقه Snowflake، بعد obfs4. روی شبکهٔ آزاد مستقیم وصل می‌شود و هرگز از پل استفاده نمی‌کند.</li>
+  <li><b>Snowflake:</b> ترافیکت از مرورگر داوطلب‌ها رد می‌شود و شبیه یک تماس تصویری معمولی است. معمولاً بهترین انتخاب جایی است که Tor مسدود است.</li>
+  <li><b>obfs4:</b> پل‌هایی که شکل ترافیک Tor را پنهان می‌کنند. وقتی پیدا شوند مسدود می‌شوند.</li>
+  <li><b>مستقیم:</b> بدون پل. سریع‌ترین است ولی اپراتور شبکه می‌تواند ببیند که از Tor استفاده می‌کنی.</li>
+  <li>«کجا هستی؟» فقط انتخاب می‌کند از کدام فهرست پل داخلی استفاده شود (ایران فهرست جدا دارد). فقط روی همین گوشی ذخیره می‌شود و «پاک کردن همه چیز» آن را برمی‌گرداند.</li>
+  <li>فهرست پل‌ها همراه کتابخانهٔ Tor می‌آید (onionwrapper 0.1.7). ممکن است کهنه یا مسدود شوند؛ به‌روز کردن کتابخانه بخشی از نگه‌داری بعدی است. Meek ارائه نمی‌شود (فقط برای ترکمنستان) و WebTunnel در این کتابخانه نیست.</li>
+</ul>
+<ul data-l="ckb">
+  <li><b>خۆکار (پێشنیارکراو):</b> ٤٥ چرکە پەیوەندی ڕاستەوخۆ تاقی دەکاتەوە، پاشان تا ٢ خولەک Snowflake، پاشان obfs4. لەسەر تۆڕی ئازاد ڕاستەوخۆ پەیوەندی دەکات و هەرگیز پرد بەکارنایەت.</li>
+  <li><b>Snowflake:</b> هاتوچۆکەت بە وێبگەڕی خۆبەخشەکاندا دەڕوات و وەک پەیوەندییەکی ڤیدیۆیی ئاسایی دەچێت. زۆرجار باشترین هەڵبژاردەیە لەو شوێنانەی Tor بلۆک کراوە.</li>
+  <li><b>obfs4:</b> پردەکانێک کە شێوەی هاتوچۆی Tor دەشارنەوە. کاتێک بدۆزرێنەوە بلۆک دەکرێن.</li>
+  <li><b>ڕاستەوخۆ:</b> بێ پرد. خێراترینە، بەڵام ئۆپەراتۆری تۆڕ دەتوانێت ببینێت Tor بەکاردەهێنیت.</li>
+  <li>«لە کوێیت؟» تەنها هەڵدەبژێرێت کام لیستی پردی ناوخۆیی بەکاربێت (ئێران لیستی تایبەتی خۆی هەیە). تەنها لەسەر ئەم مۆبایلە هەڵدەگیرێت و «سڕینەوەی هەموو شتێک» دەیگەڕێنێتەوە.</li>
+  <li>لیستی پردەکان لەگەڵ کتێبخانەی Tor دێن (onionwrapper 0.1.7). ڕەنگە کۆن یان بلۆک بکرێن؛ نوێکردنەوەی کتێبخانە بەشێکە لە پاراستنی دواتر. Meek پێشکەش ناکرێت (تەنها بۆ تورکمەنستان) و WebTunnel لەم کتێبخانەیەدا نییە.</li>
+</ul>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en"><b>Not tested where it matters.</b> I could only check the logic, not a network that really blocks Tor. Please have someone inside Iran try the Automatic and Snowflake modes (check g9) and tell me what happens, including how long it takes.</p>
+  <p data-l="fa"><b>در جایی که مهم است تست نشده.</b> فقط منطق را توانسته‌ام بسنجم، نه شبکه‌ای که واقعاً Tor را مسدود می‌کند. لطفاً از یک نفر داخل ایران بخواه حالت‌های «خودکار» و Snowflake را امتحان کند (مورد g9) و بگوید چه شد، از جمله چقدر طول کشید.</p>
+  <p data-l="ckb"><b>لەو شوێنەی گرنگە تاقی نەکراوەتەوە.</b> تەنها توانیومە لۆژیکەکە بپشکنم، نەک تۆڕێک کە بەڕاستی Tor بلۆک دەکات. تکایە لە کەسێک لە ناو ئێران بخوازە دۆخی «خۆکار» و Snowflake تاقی بکاتەوە (خاڵی g9) و پێت بڵێت چی بوو، لەوانە چەند خایاند.</p>
+</div></div>
+<div class="callout note"><span class="ic">i</span><div>
+  <p data-l="en">Not done yet: pasting your own bridge lines (for example from bridges.torproject.org). It is a natural next addition if the built-in lists turn out to be blocked.</p>
+  <p data-l="fa">هنوز انجام نشده: چسباندن پل‌های خودت (مثلاً از bridges.torproject.org). اگر فهرست‌های داخلی مسدود شوند، این اضافهٔ بعدی طبیعی است.</p>
+  <p data-l="ckb">هێشتا نەکراوە: لکاندنی پردەکانی خۆت (بۆ نموونە لە bridges.torproject.org). ئەگەر لیستە ناوخۆییەکان بلۆک کران، ئەمە زیادکراوی داهاتووی سروشتییە.</p>
+</div></div>
+<div class="cl" data-cl="step3c">
+  <div class="cl-head"><b data-l="en">Step 3c checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۳c</b><b data-l="ckb">پشکنینەکانی قۆناغی ٣c</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="g1"><span><span data-l="en">The build and the unit tests are green (41 pure tests).</span><span data-l="fa">ساخت و unit testها سبز هستند (۴۱ تست).</span><span data-l="ckb">دروستکردن و unit testەکان سەوزن (٤١ تێست).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="g2"><span><span data-l="en">Settings, Connection shows four methods (Automatic, Direct, Snowflake, obfs4) and two places (Iran, Another country). Automatic is selected by default.</span><span data-l="fa">تنظیمات، اتصال، چهار روش (خودکار، مستقیم، Snowflake، obfs4) و دو مکان (ایران، کشور دیگر) را نشان می‌دهد. پیش‌فرض «خودکار» است.</span><span data-l="ckb">ڕێکخستنەکان، پەیوەندی، چوار شێواز (خۆکار، ڕاستەوخۆ، Snowflake، obfs4) و دوو شوێن (ئێران، وڵاتێکی تر) نیشان دەدات. بنەڕەت «خۆکار»ە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="g3"><span><span data-l="en">Choose Snowflake and Connect: the text says Connecting through Snowflake and reaches 100 percent (allow up to two minutes).</span><span data-l="fa">Snowflake را انتخاب کن و «اتصال» را بزن: متن «در حال اتصال از طریق Snowflake» را نشان می‌دهد و به ۱۰۰ درصد می‌رسد (تا دو دقیقه صبر کن).</span><span data-l="ckb">Snowflake هەڵبژێرە و «پەیوەندی بکە» دابگرە: دەقەکە «پەیوەندی لە ڕێگای Snowflake» نیشان دەدات و دەگاتە ١٠٠ لە سەد (تا دوو خولەک چاوەڕێ بکە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="g4"><span><span data-l="en">Choose obfs4 and Connect: it reaches 100 percent. If it does not, the built-in bridges may be down: tell me.</span><span data-l="fa">obfs4 را انتخاب کن و «اتصال» را بزن: به ۱۰۰ درصد می‌رسد. اگر نرسید، شاید پل‌های داخلی از کار افتاده باشند: به من بگو.</span><span data-l="ckb">obfs4 هەڵبژێرە و «پەیوەندی بکە» دابگرە: دەگاتە ١٠٠ لە سەد. ئەگەر نەگەیشت، ڕەنگە پردە ناوخۆییەکان کار نەکەن: پێم بڵێ.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="g5"><span><span data-l="en">Choose Direct and Connect: it connects as in step 3a.</span><span data-l="fa">«مستقیم» را انتخاب کن و «اتصال» را بزن: مثل مرحلهٔ ۳a وصل می‌شود.</span><span data-l="ckb">«ڕاستەوخۆ» هەڵبژێرە و «پەیوەندی بکە» دابگرە: وەک قۆناغی ٣a پەیوەندی دەکات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="g6"><span><span data-l="en">Automatic on a normal network connects directly within about 45 seconds and never shows a bridge name.</span><span data-l="fa">حالت «خودکار» روی یک شبکهٔ معمولی در حدود ۴۵ ثانیه مستقیم وصل می‌شود و هیچ‌وقت نام پلی را نشان نمی‌دهد.</span><span data-l="ckb">«خۆکار» لەسەر تۆڕێکی ئاسایی لە نزیکەی ٤٥ چرکەدا ڕاستەوخۆ پەیوەندی دەکات و هەرگیز ناوی پردێک نیشان نادات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="g7"><span><span data-l="en">Changing the method while connected reconnects automatically.</span><span data-l="fa">عوض کردن روش وقتی وصل هستی، به‌طور خودکار دوباره وصل می‌کند.</span><span data-l="ckb">گۆڕینی شێواز لەکاتی پەیوەندیدا خۆکارانە دووبارە پەیوەندی دەکاتەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="g8"><span><span data-l="en">After Erase everything, the method goes back to Automatic.</span><span data-l="fa">بعد از «پاک کردن همه چیز»، روش به «خودکار» برمی‌گردد.</span><span data-l="ckb">دوای «سڕینەوەی هەموو شتێک»، شێوازەکە دەگەڕێتەوە بۆ «خۆکار».</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="g9"><span><span data-l="en">NEEDS A NETWORK THAT BLOCKS TOR (ideally inside Iran, ask a trusted person): Automatic switches to Snowflake after about 45 seconds and then connects.</span><span data-l="fa">نیازمند شبکه‌ای که Tor را مسدود می‌کند (بهتر است داخل ایران، از یک آدم مورد اعتماد بخواه): حالت «خودکار» بعد از حدود ۴۵ ثانیه به Snowflake می‌رود و بعد وصل می‌شود.</span><span data-l="ckb">پێویستی بە تۆڕێکە کە Tor بلۆک دەکات (باشترە لە ناو ئێران، لە کەسێکی متمانەپێکراو بخوازە): «خۆکار» دوای نزیکەی ٤٥ چرکە دەچێتە سەر Snowflake و پاشان پەیوەندی دەکات.</span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -681,7 +736,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>The debug APK is signed with a throwaway debug key and the first CI build is untested, so expect to fix a version problem.</li>
     <li>While the app is unlocked the keys are in memory, so a rooted or compromised phone can read them. The existence and size of the encrypted database file are still visible. The identity has no backup.</li>
     <li>Emergency PIN and wipe: an empty app may not convince an informed adversary, copies made before the wipe are not affected, and erasing relies on the Android Keystore really deleting the key.</li>
-    <li>Tor: your network operator can still see that this phone uses Tor (bridges come in 3c). Tor's local ports could be used by another app on the phone.</li>
+    <li>Tor: with Direct (and in Automatic's first 45 seconds) your network operator can see that this phone uses Tor. Bridges help but are not magic: the built-in lists can be blocked, and Snowflake and obfs4 are untested in a really blocking network. Tor's local ports could be used by another app on the phone.</li>
     <li>Your onion address: anyone who knows it can connect and see that you are online; the real protocol will require a proof of identity (step 4). The address is not yet signed by your identity.</li>
   </ul>
   <ul data-l="fa">
@@ -694,7 +749,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>APK دیباگ با یک کلید موقت debug امضا شده و اولین ساخت CI هنوز آزمایش نشده؛ پس انتظار داشته باش یک مشکل نسخه را اصلاح کنیم.</li>
     <li>تا وقتی برنامه باز است کلیدها در حافظه‌اند، پس گوشی روت‌شده یا آلوده می‌تواند آن‌ها را بخواند. وجود و اندازهٔ فایل دیتابیس رمزشده هنوز دیده می‌شود. شناسه پشتیبان ندارد.</li>
     <li>رمز اضطراری و پاک‌سازی: برنامهٔ خالی ممکن است حریف مطلع را قانع نکند، کپی‌هایی که قبل از پاک‌سازی گرفته شده تغییر نمی‌کنند، و پاک شدن به این وابسته است که Android Keystore واقعاً کلید را حذف کند.</li>
-    <li>Tor: اپراتور شبکه هنوز می‌تواند ببیند این گوشی از Tor استفاده می‌کند (پل‌ها در ۳c می‌آیند). پورت‌های محلی Tor را برنامهٔ دیگری روی گوشی می‌تواند استفاده کند.</li>
+    <li>Tor: با «مستقیم» (و در ۴۵ ثانیهٔ اول حالت «خودکار») اپراتور شبکه می‌تواند ببیند این گوشی از Tor استفاده می‌کند. پل‌ها کمک می‌کنند ولی جادو نیستند: فهرست‌های داخلی ممکن است مسدود شوند، و Snowflake و obfs4 در یک شبکهٔ واقعاً مسدودکننده تست نشده‌اند. پورت‌های محلی Tor را برنامهٔ دیگری روی گوشی می‌تواند استفاده کند.</li>
     <li>آدرس onion تو: هر کس آن را بداند می‌تواند وصل شود و ببیند آنلاین هستی؛ پروتکل واقعی اثبات هویت می‌خواهد (مرحلهٔ ۴). آدرس هنوز با هویتت امضا نشده.</li>
   </ul>
   <ul data-l="ckb">
@@ -707,7 +762,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>APKی debug بە کلیلێکی کاتی debug واژۆ کراوە و یەکەم دروستکردنی CI هێشتا تاقی نەکراوەتەوە؛ بۆیە چاوەڕێ بکە کێشەیەکی وەشان ڕاست بکەینەوە.</li>
     <li>تا ئەپەکە کراوەیە کلیلەکان لە بیرگەدان، بۆیە مۆبایلی root کراو یان تێکچوو دەتوانێت بیانخوێنێتەوە. بوون و قەبارەی فایلی داتابەیسی نهێنیکراو هێشتا دەبینرێت. ناسنامەکە باکئەپی نییە.</li>
     <li>PINی بەپەلە و سڕینەوە: ئەپێکی بەتاڵ ڕەنگە دوژمنێکی ئاگادار قایل نەکات، ئەو کۆپیانەی پێش سڕینەوە گیراون ناگۆڕێن، و سڕینەوە پشت دەبەستێت بەوەی Android Keystore بەڕاستی کلیلەکە بسڕێتەوە.</li>
-    <li>Tor: ئۆپەراتۆری تۆڕ هێشتا دەتوانێت ببینێت ئەم مۆبایلە Tor بەکاردەهێنێت (پرد لە ٣c دێت). پۆرتە ناوخۆییەکانی Tor ئەپێکی تر لەسەر مۆبایل دەتوانێت بەکاری بهێنێت.</li>
+    <li>Tor: بە «ڕاستەوخۆ» (و لە ٤٥ چرکەی یەکەمی «خۆکار») ئۆپەراتۆری تۆڕ دەتوانێت ببینێت ئەم مۆبایلە Tor بەکاردەهێنێت. پردەکان یارمەتی دەدەن بەڵام سیحر نین: لیستە ناوخۆییەکان دەکرێت بلۆک بکرێن، و Snowflake و obfs4 لە تۆڕێکی بەڕاستی بلۆککەر تاقی نەکراونەتەوە. پۆرتە ناوخۆییەکانی Tor ئەپێکی تر لەسەر مۆبایل دەتوانێت بەکاری بهێنێت.</li>
     <li>ناونیشانی onionی تۆ: هەر کەسێک بیزانێت دەتوانێت پەیوەندی بکات و ببینێت ئۆنلاینیت؛ پرۆتۆکۆلی ڕاستەقینە بەڵگەی ناسنامە دەخوازێت (قۆناغی ٤). ناونیشانەکە هێشتا بە ناسنامەکەت واژۆ نەکراوە.</li>
   </ul>
 </div></div>
