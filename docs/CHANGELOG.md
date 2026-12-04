@@ -1,11 +1,19 @@
 # Changelog
 
+## Step 03b - Onion address
+- Own v3 onion address published through Tor; private key sealed in `onion.bin`, same address after restart.
+- Loopback-only listener that answers a PING test; self-test connects to the own address through Tor.
+- Settings, Your address: publish, stop, address, "published to the network" status, test result.
+- Panic wipe closes the listener before stopping Tor; `onion.bin` is removed with the folder.
+- 9 new pure unit tests (36 pure tests pass locally).
+
 ## Step 03a - Tor connection
 - Tor client via Briar's onionwrapper 0.1.7 (Tor 0.4.9.15, lyrebird 0.6.2); binaries unpacked and packaged by Gradle.
 - Settings, Connection: connect and disconnect, bootstrap progress, clock-skew warning.
 - Permissions: INTERNET (and WAKE_LOCK from the library); battery-optimization permission removed.
 - Panic wipe stops Tor before deleting its folder.
-- ABIs limited to arm64-v8a and armeabi-v7a. License decision (AGPL-3.0-or-later recommended) recorded as open.
+- ABIs limited to arm64-v8a and armeabi-v7a.
+- License decided: AGPL-3.0-or-later (free). Added `LICENSE` and `docs/THIRD_PARTY.md`.
 
 ## Step 02c - Emergency PIN and panic wipe
 - Emergency PIN: destroys keys and data, then opens an empty profile with the same PIN; always-present slot so the

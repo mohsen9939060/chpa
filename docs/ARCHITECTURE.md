@@ -23,8 +23,7 @@ fewer plugins and annotation processors mean fewer opaque build failures.
 
 ## Open decisions for the developer
 
-1. **License.** If libsignal is used, AGPL-3.0 is likely required. Also note that
-   F-Droid and community audits need public source, while the repo is private for now.
+1. **License.** Decided: AGPL-3.0-or-later (see D18). F-Droid and community audits need public source, while the repo is private for now.
 2. **applicationId and app name.** Must not reveal the purpose. Decided in Step 1.
 
 ## Planned repository layout
@@ -110,9 +109,9 @@ dataKey       random 32 bytes, stored encrypted with kek (AES-256-GCM); protects
 
 ## Step 3a notes (D18, D19)
 
-- **D18 License (decision needed from the developer before going public).** onionwrapper is GPL-3.0-or-later, so a released
-  app must be GPL-compatible. Recommendation: **AGPL-3.0-or-later**: it is compatible with GPL-3.0 code and also with the
-  AGPL Signal protocol library considered for step 4 (D6). A `LICENSE` file is added when the decision is made.
+- **D18 License: decided, AGPL-3.0-or-later** (free of charge). onionwrapper is GPL-3.0-or-later, so a released app must be
+  GPL-compatible. AGPL-3.0 is compatible with GPL-3.0 code and with the AGPL Signal protocol library considered for step 4 (D6).
+  `LICENSE` holds the official text; `docs/THIRD_PARTY.md` lists the components.
 - **D19 Tor lifecycle.** `TorManager` builds an `AndroidTorWrapper` (Tor runs as a separate process started from the native
   library folder), serializes start and stop on one thread and publishes a `TorUi` state (phase, bootstrap percent, clock-skew
   flag). In 3a Tor starts only when the user presses Connect. A background service and automatic start come with step 5.
@@ -123,4 +122,21 @@ dataKey       random 32 bytes, stored encrypted with kek (AES-256-GCM); protects
 - **Local ports** 59050 (SOCKS) and 59051 (control, cookie authentication). Tor state lives in `noBackupFilesDir/tor`,
   so panic wipe covers it (`TorManager.stopAndWait` runs first).
 - **Step 3 split**: 3a connection (this), 3b own onion address + local listener + self-test, 3c bridges (obfs4, Snowflake) and UI.
+
+## Step 3b notes (D20)
+
+- **D20 Onion service.** `OnionManager` publishes one ephemeral v3 onion service through the Tor control port
+  (`publishHiddenService`). The private key is created by Tor on first use and then sealed with
+  `AES-GCM(HKDF(dataKey, "chpa/onion/v1"))` in `noBackupFilesDir/onion.bin`, so the same address returns after every
+  restart. The key is kept separate from the identity key on purpose (no key reuse; the address can be replaced
+  without changing the identity). Step 4 binds the two by signing the address with the identity.
+- **Listener**: `OnionListener` binds only to `127.0.0.1` on a random port; Tor forwards the onion port (7777) to it.
+  It reads one line (max 64 bytes), answers `PING <nonce>` with `PONG <nonce>`, drops everything else, times out after 5 s
+  and serves at most 8 connections. Self-test: connect to our own address through the Tor SOCKS port using an
+  unresolved host name (so nothing is resolved locally) and expect the matching PONG.
+- **Why a file and not the database**: avoids a Room migration now; the key moves into the database in step 4 together
+  with contacts and a tested migration.
+- **Lifecycle**: the service exists only while Tor is connected; losing Tor removes it. Auto-start and background
+  operation come with step 5.
+- Pure code (`OnionStoreFormat`, `SelfTestProtocol`, `BoundedLineReader`) has 9 unit tests; 36 pure tests pass locally.
 

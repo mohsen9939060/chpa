@@ -1,8 +1,8 @@
 # chpa
 
 A text-only, peer-to-peer messenger for Android, designed for people who need to
-coordinate peacefully under censorship and surveillance. **Status: Step 3a (Tor connection). The app locks with a PIN, has an emergency PIN and a panic wipe,
-creates an identity and can connect to Tor; it cannot send messages yet.**
+coordinate peacefully under censorship and surveillance. **Status: Step 3b (onion address). The app locks with a PIN, has an emergency PIN and a panic wipe,
+creates an identity, connects to Tor and publishes its own onion address; it cannot send messages yet.**
 
 ## Read this first
 
@@ -41,3 +41,8 @@ reviewed tools such as **Briar** or **Signal**. If your safety is at risk, use t
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Changelog](docs/CHANGELOG.md)
 - Trilingual manual: `docs/Manual.html` (Kurdish Sorani, Persian, English)
+
+## License
+
+AGPL-3.0-or-later. See `LICENSE` and `docs/THIRD_PARTY.md`. Copyright belongs to the chpa contributors.
+

@@ -37,6 +37,14 @@ class TorManager private constructor(context: Context) {
     @Volatile
     private var wrapper: TorWrapper? = null
 
+    private val _uploaded = MutableStateFlow<Set<String>>(emptySet())
+
+    /** Onion addresses (without ".onion") whose descriptor Tor has published during this connection. */
+    val uploaded: StateFlow<Set<String>> = _uploaded.asStateFlow()
+
+    /** The running Tor wrapper, or null when Tor is not running. Used to publish the onion service. */
+    fun wrapperOrNull(): TorWrapper? = wrapper
+
     /** Called on the main thread by the wrapper. */
     private val observer = object : TorWrapper.Observer {
         override fun onState(s: TorWrapper.TorState) {
@@ -58,7 +66,7 @@ class TorManager private constructor(context: Context) {
         }
 
         override fun onHsDescriptorUpload(onion: String) {
-            // Used from step 3b, when this phone publishes its own address.
+            _uploaded.update { it + onion }
         }
 
         override fun onClockSkewDetected(skewSeconds: Long) {
@@ -111,6 +119,7 @@ class TorManager private constructor(context: Context) {
                 // Already stopped or never started.
             }
             wrapper = null
+            _uploaded.value = emptySet()
             _state.value = TorUi(phase = TorPhase.ERROR)
         }
     }
@@ -124,6 +133,7 @@ class TorManager private constructor(context: Context) {
             // Nothing more to do: the process is stopped or stopping.
         }
         wrapper = null
+        _uploaded.value = emptySet()
         _state.value = TorUi(phase = TorPhase.OFF)
     }
 

@@ -77,4 +77,19 @@
     <string name="tor_connect_button">اتصال</string>
     <string name="tor_disconnect_button">قطع اتصال</string>
     <string name="about_body">این یک نسخهٔ آزمایشی اولیه است. هنوز توسط کسی مستقل بررسی نشده و وقتی امنیتت در خطر است نباید جای ابزارهایی مثل Briar یا Signal را بگیرد. اطلاعات قفل رمز روی این گوشی ذخیره می‌شود. برنامه فقط وقتی «اتصال» را بزنی به شبکه وصل می‌شود و هنوز پیامی نمی‌فرستد.</string>
+    <string name="settings_onion">آدرس تو</string>
+    <string name="settings_onion_hint">دیگران از طریق Tor با این آدرس به تو می‌رسند. روی همین گوشی ساخته شده و بخش محرمانه‌اش رمزشده نگه‌داری می‌شود. هر کس آن را بداند می‌تواند ببیند آنلاین هستی یا نه، پس فقط حضوری به اشتراک بگذارش.</string>
+    <string name="onion_need_tor">اول به Tor وصل شو.</string>
+    <string name="onion_off">در دسترس نیست</string>
+    <string name="onion_publishing">در حال ساختن آدرس…</string>
+    <string name="onion_published">در دسترس است</string>
+    <string name="onion_uploaded">در شبکه منتشر شد.</string>
+    <string name="onion_uploading">در حال انتشار در شبکه… ممکن است یک دقیقه طول بکشد.</string>
+    <string name="onion_error">ساخت آدرس ناموفق بود. دوباره امتحان کن.</string>
+    <string name="onion_publish_button">قابل دسترس شو</string>
+    <string name="onion_stop_button">توقف</string>
+    <string name="onion_test_button">تست: اتصال به خودم</string>
+    <string name="onion_test_running">در حال تست… تا یک دقیقه و نیم طول می‌کشد.</string>
+    <string name="onion_test_ok">تست موفق: آدرس تو از طریق Tor کار می‌کند.</string>
+    <string name="onion_test_failed">تست ناموفق بود. یک دقیقه صبر کن و دوباره امتحان کن.</string>
 </resources>

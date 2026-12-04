@@ -77,4 +77,19 @@
     <string name="tor_connect_button">پەیوەندی بکە</string>
     <string name="tor_disconnect_button">پەیوەندی بپچڕێنە</string>
     <string name="about_body">ئەمە وەشانێکی تاقیکاری سەرەتاییە. هێشتا کەسێکی سەربەخۆ نەیپشکنیوە و کاتێک ئاسایشت لە مەترسیدایە نابێت جێگەی ئامرازێکی وەک Briar یان Signal بگرێتەوە. زانیاریی قفڵی PIN لەسەر ئەم مۆبایلە هەڵدەگیرێت. ئەپەکە تەنها کاتێک «پەیوەندی بکە» دەکەیت بە تۆڕ پەیوەندی دەکات و هێشتا هیچ پەیامێک نانێرێت.</string>
+    <string name="settings_onion">ناونیشانی تۆ</string>
+    <string name="settings_onion_hint">خەڵک لە ڕێگای Tor بەم ناونیشانە دەگەنە تۆ. لەسەر ئەم مۆبایلە دروست کراوە و بەشە نهێنییەکەی نهێنیکراو هەڵدەگیرێت. هەر کەسێک بیزانێت دەتوانێت ببینێت ئۆنلاینیت یان نا، بۆیە تەنها بە ڕووبەڕوو بڵاوی بکەرەوە.</string>
+    <string name="onion_need_tor">سەرەتا بە Tor پەیوەندی بکە.</string>
+    <string name="onion_off">بەردەست نییە</string>
+    <string name="onion_publishing">دروستکردنی ناونیشان…</string>
+    <string name="onion_published">بەردەستە</string>
+    <string name="onion_uploaded">لە تۆڕدا بڵاو کرایەوە.</string>
+    <string name="onion_uploading">بڵاوکردنەوە لە تۆڕدا… ڕەنگە یەک خولەک بخایەنێت.</string>
+    <string name="onion_error">دروستکردنی ناونیشان سەرنەکەوت. دووبارە هەوڵبدەرەوە.</string>
+    <string name="onion_publish_button">بمکە بەردەست</string>
+    <string name="onion_stop_button">بوەستێنە</string>
+    <string name="onion_test_button">تێست: پەیوەندی بە خۆمەوە</string>
+    <string name="onion_test_running">تێست دەکرێت… تا یەک خولەک و نیو دەخایەنێت.</string>
+    <string name="onion_test_ok">تێست سەرکەوتوو بوو: ناونیشانەکەت لە ڕێگای Tor کار دەکات.</string>
+    <string name="onion_test_failed">تێست سەرنەکەوت. یەک خولەک چاوەڕێ بکە و دووبارە هەوڵبدەرەوە.</string>
 </resources>

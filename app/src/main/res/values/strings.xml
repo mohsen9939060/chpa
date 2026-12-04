@@ -77,4 +77,19 @@
     <string name="tor_connect_button">Connect</string>
     <string name="tor_disconnect_button">Disconnect</string>
     <string name="about_body">This is an early test version. It has not been independently reviewed and must not replace tools such as Briar or Signal when your safety is at risk. Your PIN lock data is stored on this phone. The app connects to the network only when you press Connect, and it sends no messages yet.</string>
+    <string name="settings_onion">Your address</string>
+    <string name="settings_onion_hint">Other people reach you at this address through Tor. It is made on this phone and its secret part is kept encrypted. Anyone who knows it can see whether you are online, so share it only in person.</string>
+    <string name="onion_need_tor">Connect to Tor first.</string>
+    <string name="onion_off">Not reachable</string>
+    <string name="onion_publishing">Creating your address…</string>
+    <string name="onion_published">Reachable</string>
+    <string name="onion_uploaded">Published to the network.</string>
+    <string name="onion_uploading">Publishing to the network… this can take a minute.</string>
+    <string name="onion_error">Could not create the address. Try again.</string>
+    <string name="onion_publish_button">Make me reachable</string>
+    <string name="onion_stop_button">Stop</string>
+    <string name="onion_test_button">Test: connect to myself</string>
+    <string name="onion_test_running">Testing… this can take up to a minute and a half.</string>
+    <string name="onion_test_ok">Test passed: your address works through Tor.</string>
+    <string name="onion_test_failed">Test failed. Wait a minute and try again.</string>
 </resources>

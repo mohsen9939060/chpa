@@ -448,7 +448,7 @@ rm -rf "$CHPA" /tmp/chpa-new ~/Downloads/chpa-step-*.zip</code></pre></div>
   <label class="chk"><input type="checkbox" data-id="p1"><span><span data-l="en">The app is finished and every step checklist passed.</span><span data-l="fa">اپ کامل است و چک‌لیست همهٔ مراحل پاس شده.</span><span data-l="ckb">ئەپەکە تەواوە و پشکنینی هەموو قۆناغەکان تێپەڕیوە.</span></span></label>
   <label class="chk"><input type="checkbox" data-id="p2"><span><span data-l="en">The author list shows only your username and the noreply email (command below).</span><span data-l="fa">فهرست نویسندگان فقط نام کاربری و ایمیل noreply تو را نشان می‌دهد (دستور زیر).</span><span data-l="ckb">لیستی نووسەرەکان تەنها ناوی بەکارهێنەر و ئیمەیڵی noreplyی تۆ نیشان دەدات (فەرمانی خوارەوە).</span></span></label>
   <label class="chk"><input type="checkbox" data-id="p3"><span><span data-l="en">No passwords, tokens, keystores or personal data in the files or the history.</span><span data-l="fa">هیچ رمز، توکن، keystore یا اطلاعات شخصی در فایل‌ها و تاریخچه نیست.</span><span data-l="ckb">هیچ تێپەڕەوشە، token، keystore یان زانیاری کەسی لە فایلەکان و مێژووەکەدا نییە.</span></span></label>
-  <label class="chk"><input type="checkbox" data-id="p4"><span><span data-l="en">A license is chosen and a <code>LICENSE</code> file is added (we decide this together).</span><span data-l="fa">لایسنس انتخاب شده و فایل <code>LICENSE</code> اضافه شده (با هم تصمیم می‌گیریم).</span><span data-l="ckb">مۆڵەتنامەیەک هەڵبژێردراوە و فایلی <code>LICENSE</code> زیاد کراوە (پێکەوە بڕیار دەدەین).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="p4"><span><span data-l="en">The <code>LICENSE</code> file (AGPL-3.0-or-later) is present and the README says so. The "check" rows in <code>docs/THIRD_PARTY.md</code> are confirmed.</span><span data-l="fa">فایل <code>LICENSE</code> (AGPL-3.0-or-later) هست و README آن را می‌گوید. ردیف‌های «check» در <code>docs/THIRD_PARTY.md</code> تأیید شده‌اند.</span><span data-l="ckb">فایلی <code>LICENSE</code> (AGPL-3.0-or-later) هەیە و README ئەوە دەڵێت. ڕیزەکانی «check» لە <code>docs/THIRD_PARTY.md</code> پشتڕاست کراونەتەوە.</span></span></label>
   <label class="chk"><input type="checkbox" data-id="p5"><span><span data-l="en">The README states the limitations and says the app is not audited (use Briar or Signal when in danger).</span><span data-l="fa">README محدودیت‌ها را می‌گوید و اعلام می‌کند اپ audit نشده (در خطر از Briar یا Signal استفاده کن).</span><span data-l="ckb">README سنوورەکان دەڵێت و ڕایدەگەیەنێت ئەپەکە audit نەکراوە (لە مەترسیدا Briar یان Signal بەکاربهێنە).</span></span></label>
   <label class="chk"><input type="checkbox" data-id="p6"><span><span data-l="en">You chose: publish the full history, or a fresh repo with one clean first commit (safer if you have any doubt).</span><span data-l="fa">انتخاب کرده‌ای: انتشار کل تاریخچه، یا یک ریپوی تازه با یک کامیت اول تمیز (اگر کمی شک داری امن‌تر است).</span><span data-l="ckb">هەڵتبژاردووە: بڵاوکردنەوەی هەموو مێژوو، یان ڕیپۆیەکی نوێ بە یەک commitی یەکەمی پاک (ئەگەر کەمێک گومانت هەیە پارێزراوترە).</span></span></label>
 </div>
@@ -559,7 +559,7 @@ git config --global init.defaultBranch main</code></pre></div>
     <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
     <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
     <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
-unzip -q ~/Downloads/chpa-step-03a.zip -d "$(dirname "$CHPA")"</code></pre></div>
+unzip -q ~/Downloads/chpa-step-03b.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
@@ -593,12 +593,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-03a.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-03b.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 03a: Tor connection"
+git commit -m "Step 03b: onion address"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -873,10 +873,10 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd</c
   <li>Tor فایلەکانی لە بەشی تایبەتی ئەپەکە دەهێڵێتەوە. «سڕینەوەی هەموو شتێک» سەرەتا Tor دەوەستێنێت و پاشان دەیانسڕێتەوە.</li>
   <li>Tor گوێ دەگرێت لە پۆرتە ناوخۆییەکانی ٥٩٠٥٠ و ٥٩٠٥١ی خودی مۆبایل. لە تیۆریدا ئەپێکی تر لەسەر هەمان مۆبایل دەتوانێت هاتوچۆی خۆی بە Torی تۆدا ببات. ئێستا قبوڵ کراوە و لە قۆناغی ٣b دووبارە دەبینرێتەوە.</li>
 </ul>
-<div class="callout warn"><span class="ic">!</span><div>
-  <p data-l="en"><b>License decision needed before going public.</b> The Tor wrapper is GPL-3.0-or-later, so if you ever release this app, the whole project must use a GPL-compatible license. I recommend AGPL-3.0-or-later (it also fits the Signal protocol library planned for step 4). While the repo is private this changes nothing, but tell me your choice before the checklist "Before going public".</p>
-  <p data-l="fa"><b>قبل از عمومی‌کردن باید دربارهٔ لایسنس تصمیم بگیری.</b> wrapper مربوط به Tor با GPL-3.0-or-later است، پس اگر روزی این برنامه را منتشر کنی، کل پروژه باید لایسنس سازگار با GPL داشته باشد. AGPL-3.0-or-later را پیشنهاد می‌کنم (با کتابخانهٔ پروتکل Signal که برای مرحلهٔ ۴ برنامه‌ریزی شده هم جور است). تا وقتی ریپو خصوصی است چیزی را عوض نمی‌کند، ولی قبل از چک‌لیست «قبل از عمومی‌کردن» انتخابت را به من بگو.</p>
-  <p data-l="ckb"><b>پێش گشتیکردن پێویستە بڕیار لەسەر مۆڵەتنامە بدەیت.</b> wrapperی Tor بە GPL-3.0-or-laterە، بۆیە ئەگەر ڕۆژێک ئەم ئەپە بڵاو بکەیتەوە، هەموو پرۆژەکە دەبێت مۆڵەتنامەیەکی گونجاو لەگەڵ GPL هەبێت. AGPL-3.0-or-later پێشنیار دەکەم (لەگەڵ کتێبخانەی پرۆتۆکۆلی Signal کە بۆ قۆناغی ٤ پلان دانراوە یش دەگونجێت). تا ڕیپۆ تایبەتە هیچ ناگۆڕێت، بەڵام پێش لیستی «پێش گشتیکردن» هەڵبژاردنەکەت پێم بڵێ.</p>
+<div class="callout note"><span class="ic">i</span><div>
+  <p data-l="en"><b>License: AGPL-3.0-or-later (decided, free of charge).</b> The Tor wrapper is GPL-3.0-or-later, so the project uses a compatible license. The file <code>LICENSE</code> holds the official text and <code>docs/THIRD_PARTY.md</code> lists the components. Nothing else changes while the repo is private.</p>
+  <p data-l="fa"><b>لایسنس: AGPL-3.0-or-later (تصمیم گرفته شد، رایگان).</b> wrapper مربوط به Tor با GPL-3.0-or-later است، پس پروژه لایسنس سازگار دارد. فایل <code>LICENSE</code> متن رسمی را دارد و <code>docs/THIRD_PARTY.md</code> اجزا را فهرست می‌کند. تا وقتی ریپو خصوصی است چیز دیگری عوض نمی‌شود.</p>
+  <p data-l="ckb"><b>مۆڵەتنامە: AGPL-3.0-or-later (بڕیار دراوە، بێبەرامبەر).</b> wrapperی Tor بە GPL-3.0-or-laterە، بۆیە پرۆژەکە مۆڵەتنامەیەکی گونجاوی هەیە. فایلی <code>LICENSE</code> دەقی فەرمی هەڵگرتووە و <code>docs/THIRD_PARTY.md</code> پێکهاتەکان لیست دەکات. تا ڕیپۆ تایبەتە هیچی تر ناگۆڕێت.</p>
 </div></div>
 <div class="callout note"><span class="ic">i</span><div>
   <p data-l="en">This is the first build with the Tor binaries. If it is red, the most likely cause is how the Tor archives are unpacked. Send the last 50 lines of the failed step.</p>
@@ -895,6 +895,60 @@ adb shell ps -A | grep -i tor</code></pre></div>
   <label class="chk"><input type="checkbox" data-id="t6"><span><span data-l="en">While connected, <code>adb shell run-as org.pocketpad.app ls no_backup/tor</code> lists Tor's files.</span><span data-l="fa">وقتی وصل است، <code>adb shell run-as org.pocketpad.app ls no_backup/tor</code> فایل‌های Tor را نشان می‌دهد.</span><span data-l="ckb">کاتێک پەیوەندی کراوە، <code>adb shell run-as org.pocketpad.app ls no_backup/tor</code> فایلەکانی Tor نیشان دەدات.</span></span></label>
   <label class="chk"><input type="checkbox" data-id="t7"><span><span data-l="en">After Erase everything, Tor is stopped and that folder is gone (<code>adb shell ps -A | grep -i tor</code> shows no Tor process).</span><span data-l="fa">بعد از «پاک کردن همه چیز»، Tor متوقف است و آن پوشه نیست (<code>adb shell ps -A | grep -i tor</code> هیچ پردازش Tor نشان نمی‌دهد).</span><span data-l="ckb">دوای «سڕینەوەی هەموو شتێک»، Tor وەستاوە و ئەو بوخچەیە نەماوە (<code>adb shell ps -A | grep -i tor</code> هیچ پرۆسەیەکی Tor نیشان نادات).</span></span></label>
   <label class="chk"><input type="checkbox" data-id="t8"><span><span data-l="en">Optional: with a wrong date and time on the phone, a clock warning appears.</span><span data-l="fa">اختیاری: با تاریخ و ساعت اشتباه روی گوشی، هشدار ساعت ظاهر می‌شود.</span><span data-l="ckb">ئارەزوومەندانە: بە بەروار و کاتی هەڵە لەسەر مۆبایل، ئاگادارکردنەوەی کاتژمێر دەردەکەوێت.</span></span></label>
+</div>
+</section>
+
+<!-- ================= Onion address (Step 3b) ================= -->
+<section id="onion" data-title-en="Step 3b: your address" data-title-fa="مرحلهٔ ۳b: آدرس تو" data-title-ckb="قۆناغی ٣b: ناونیشانی تۆ"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="onion address hidden service listener self test publish key sealed">
+<h2 data-l="en">Step 3b: your address</h2><h2 data-l="fa">مرحلهٔ ۳b: آدرس تو</h2><h2 data-l="ckb">قۆناغی ٣b: ناونیشانی تۆ</h2>
+<p class="lead" data-l="en">Each phone gets its own onion address. Other phones will reach you there through Tor, with no server in between. This step creates the address and tests that it works by connecting to yourself.</p>
+<p class="lead" data-l="fa">هر گوشی آدرس onion مخصوص خودش را می‌گیرد. گوشی‌های دیگر از طریق Tor، بدون هیچ سروری در میان، آنجا به تو می‌رسند. این مرحله آدرس را می‌سازد و با وصل شدن به خودت تست می‌کند که کار می‌کند.</p>
+<p class="lead" data-l="ckb">هەر مۆبایلێک ناونیشانی onionی تایبەتی خۆی وەردەگرێت. مۆبایلەکانی تر لە ڕێگای Tor، بێ هیچ سێرڤەرێک لە نێواندا، لەوێ دەگەنە تۆ. ئەم قۆناغە ناونیشانەکە دروست دەکات و بە پەیوەندیکردن بە خۆتەوە تێستی دەکات کە کار دەکات.</p>
+<ul data-l="en">
+  <li>The address is an ordinary Tor v3 onion service. Its secret key is made by Tor, then sealed on this phone with a key derived from your PIN vault (file <code>onion.bin</code>), so the same address comes back every time.</li>
+  <li>A small listener waits on 127.0.0.1 (only Tor can reach it). For now it only answers a PING test line. It reads one short line, times out after 5 seconds and serves at most 8 connections at once.</li>
+  <li>Anyone who knows your address can connect and see that you are online. Share it only in person. The real protocol will require a proof of who is connecting (step 4).</li>
+  <li>The address is not tied to your identity yet. Step 4 will sign it with your identity so a contact can check that it is really yours.</li>
+  <li>Tor removes the address when it disconnects. Reconnecting and pressing Make me reachable brings the same address back.</li>
+</ul>
+<ul data-l="fa">
+  <li>آدرس یک سرویس onion نسخهٔ ۳ معمولی Tor است. کلید محرمانه‌اش را Tor می‌سازد و بعد روی همین گوشی با کلیدی که از گاوصندوق رمزت مشتق می‌شود مهروموم می‌شود (فایل <code>onion.bin</code>)، پس هر بار همان آدرس برمی‌گردد.</li>
+  <li>یک شنونده (listener) کوچک روی 127.0.0.1 منتظر می‌ماند (فقط Tor به آن می‌رسد). فعلاً فقط به یک خط تست PING جواب می‌دهد. یک خط کوتاه می‌خواند، بعد از ۵ ثانیه قطع می‌کند و حداکثر ۸ اتصال هم‌زمان را جواب می‌دهد.</li>
+  <li>هر کس آدرست را بداند می‌تواند وصل شود و ببیند آنلاین هستی. فقط حضوری به اشتراک بگذارش. پروتکل واقعی اثبات می‌خواهد که چه کسی وصل می‌شود (مرحلهٔ ۴).</li>
+  <li>آدرس هنوز به هویتت گره نخورده. مرحلهٔ ۴ آن را با هویتت امضا می‌کند تا مخاطب بتواند چک کند واقعاً مال توست.</li>
+  <li>Tor با قطع شدن، آدرس را برمی‌دارد. دوباره وصل شدن و زدن «قابل دسترس شو» همان آدرس را برمی‌گرداند.</li>
+</ul>
+<ul data-l="ckb">
+  <li>ناونیشانەکە خزمەتگوزارییەکی ئاسایی onionی وەشانی ٣ی Torە. کلیلە نهێنییەکەی Tor دروستی دەکات و پاشان لەسەر هەمان مۆبایل بە کلیلێک دادەخرێت کە لە گاوسندووقی PINەکەتەوە وەرگیراوە (فایلی <code>onion.bin</code>)، بۆیە هەر جارێک هەمان ناونیشان دەگەڕێتەوە.</li>
+  <li>گوێگرێکی (listener) بچووک لەسەر 127.0.0.1 چاوەڕێ دەکات (تەنها Tor پێی دەگات). ئێستا تەنها وەڵامی دێڕێکی تێستی PING دەداتەوە. دێڕێکی کورت دەخوێنێتەوە، دوای ٥ چرکە دەپچڕێت و زۆرینە ٨ پەیوەندی لە یەک کاتدا وەڵام دەداتەوە.</li>
+  <li>هەر کەسێک ناونیشانەکەت بزانێت دەتوانێت پەیوەندی بکات و ببینێت ئۆنلاینیت. تەنها بە ڕووبەڕوو بڵاوی بکەرەوە. پرۆتۆکۆلی ڕاستەقینە بەڵگە دەخوازێت کە کێ پەیوەندی دەکات (قۆناغی ٤).</li>
+  <li>ناونیشانەکە هێشتا بە ناسنامەکەتەوە نەبەستراوە. قۆناغی ٤ بە ناسنامەکەت واژۆی دەکات تا پەیوەندیکەر بتوانێت بپشکنێت بەڕاستی هی تۆیە.</li>
+  <li>Tor کاتێک دەپچڕێت ناونیشانەکە لادەبات. دووبارە پەیوەندیکردن و داگرتنی «بمکە بەردەست» هەمان ناونیشان دەگەڕێنێتەوە.</li>
+</ul>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en">The self-test needs a published address, which can take up to a minute. If the test fails, wait a minute and try once more before reporting it.</p>
+  <p data-l="fa">تست خودی به آدرس منتشرشده نیاز دارد و این ممکن است تا یک دقیقه طول بکشد. اگر تست ناموفق بود، قبل از گزارش یک دقیقه صبر کن و یک بار دیگر امتحان کن.</p>
+  <p data-l="ckb">تێستی خۆیی پێویستی بە ناونیشانی بڵاوکراوە هەیە و ئەمە ڕەنگە تا یەک خولەک بخایەنێت. ئەگەر تێستەکە سەرنەکەوت، پێش ڕاپۆرتکردن یەک خولەک چاوەڕێ بکە و یەک جار تر هەوڵبدەرەوە.</p>
+</div></div>
+<div class="callout note"><span class="ic">i</span><div>
+  <p data-l="en">The private key is kept in its own sealed file instead of the database, so the database format does not change in this step. It moves into the database in step 4, together with contacts and a proper schema migration.</p>
+  <p data-l="fa">کلید خصوصی به‌جای دیتابیس در یک فایل مهروموم‌شدهٔ جدا نگه‌داری می‌شود تا قالب دیتابیس در این مرحله عوض نشود. در مرحلهٔ ۴ همراه مخاطبین و یک مهاجرت (migration) درست طرح‌واره به دیتابیس می‌رود.</p>
+  <p data-l="ckb">کلیلی تایبەت لە فایلێکی داخراوی جیا هەڵدەگیرێت لە جیاتی داتابەیس، بۆیە شێوەی داتابەیس لەم قۆناغەدا ناگۆڕێت. لە قۆناغی ٤ لەگەڵ پەیوەندیکەران و migrationـێکی دروستی schema دەچێتە ناو داتابەیس.</p>
+</div></div>
+<div class="codewrap"><pre data-lang="bash"><code>adb exec-out run-as org.pocketpad.app cat no_backup/onion.bin | xxd | head
+adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
+<div class="cl" data-cl="step3b">
+  <div class="cl-head"><b data-l="en">Step 3b checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۳b</b><b data-l="ckb">پشکنینەکانی قۆناغی ٣b</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="o1"><span><span data-l="en">The build and the unit tests are green (36 tests now).</span><span data-l="fa">ساخت و unit testها سبز هستند (حالا ۳۶ تست).</span><span data-l="ckb">دروستکردن و unit testەکان سەوزن (ئێستا ٣٦ تێست).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="o2"><span><span data-l="en">Before connecting to Tor, the Your address card says &quot;Connect to Tor first&quot; and its button is disabled.</span><span data-l="fa">قبل از اتصال به Tor، کارت «آدرس تو» می‌گوید «اول به Tor وصل شو» و دکمه‌اش غیرفعال است.</span><span data-l="ckb">پێش پەیوەندی بە Tor، کارتی «ناونیشانی تۆ» دەڵێت «سەرەتا بە Tor پەیوەندی بکە» و دوگمەکەی ناچالاکە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="o3"><span><span data-l="en">After connecting to Tor, Make me reachable shows an address of 56 characters ending in .onion.</span><span data-l="fa">بعد از اتصال به Tor، «قابل دسترس شو» یک آدرس ۵۶ حرفی که به .onion ختم می‌شود نشان می‌دهد.</span><span data-l="ckb">دوای پەیوەندی بە Tor، «بمکە بەردەست» ناونیشانێکی ٥٦ پیتی کە بە .onion کۆتایی دێت نیشان دەدات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="o4"><span><span data-l="en">After up to about a minute the card says Published to the network.</span><span data-l="fa">بعد از حداکثر حدود یک دقیقه، کارت «در شبکه منتشر شد» را نشان می‌دهد.</span><span data-l="ckb">دوای زۆرینە نزیکەی یەک خولەک، کارتەکە «لە تۆڕدا بڵاو کرایەوە» نیشان دەدات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="o5"><span><span data-l="en">Test: connect to myself says the test passed. If it fails, wait a minute and try again once.</span><span data-l="fa">«تست: اتصال به خودم» موفق می‌شود. اگر ناموفق بود، یک دقیقه صبر کن و یک بار دوباره امتحان کن.</span><span data-l="ckb">«تێست: پەیوەندی بە خۆمەوە» سەرکەوتوو دەبێت. ئەگەر سەرنەکەوت، یەک خولەک چاوەڕێ بکە و یەک جار دووبارە هەوڵبدەرەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="o6"><span><span data-l="en">Stop, then Make me reachable again: the SAME address appears (it comes back from the encrypted key).</span><span data-l="fa">«توقف» و بعد دوباره «قابل دسترس شو»: همان آدرس قبلی ظاهر می‌شود (از کلید رمزشده برمی‌گردد).</span><span data-l="ckb">«بوەستێنە» و پاشان دووبارە «بمکە بەردەست»: هەمان ناونیشانی پێشوو دەردەکەوێت (لە کلیلی نهێنیکراو دەگەڕێتەوە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="o7"><span><span data-l="en">Disconnecting Tor also removes the address (the card goes back to Not reachable).</span><span data-l="fa">قطع Tor آدرس را هم برمی‌دارد (کارت به «در دسترس نیست» برمی‌گردد).</span><span data-l="ckb">پچڕاندنی Tor ناونیشانەکەش لادەبات (کارتەکە دەگەڕێتەوە بۆ «بەردەست نییە»).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="o8"><span><span data-l="en">The key is encrypted on disk: <code>adb exec-out run-as org.pocketpad.app cat no_backup/onion.bin | xxd | head</code> shows random bytes and no readable text.</span><span data-l="fa">کلید روی دیسک رمزشده است: <code>adb exec-out run-as org.pocketpad.app cat no_backup/onion.bin | xxd | head</code> بایت‌های تصادفی نشان می‌دهد و هیچ متن خوانایی نیست.</span><span data-l="ckb">کلیلەکە لەسەر دیسک نهێنیکراوە: <code>adb exec-out run-as org.pocketpad.app cat no_backup/onion.bin | xxd | head</code> بایتی هەڕەمەکی نیشان دەدات و هیچ دەقێکی خوێندراو نییە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="o9"><span><span data-l="en">After Erase everything, <code>onion.bin</code> is gone and a new address (different from before) is created next time.</span><span data-l="fa">بعد از «پاک کردن همه چیز»، فایل <code>onion.bin</code> نیست و دفعهٔ بعد آدرس جدیدی (متفاوت از قبل) ساخته می‌شود.</span><span data-l="ckb">دوای «سڕینەوەی هەموو شتێک»، فایلی <code>onion.bin</code> نەماوە و جاری داهاتوو ناونیشانێکی نوێ (جیاواز لە پێشوو) دروست دەکرێت.</span></span></label>
 </div>
 </section>
 
@@ -932,7 +986,8 @@ adb shell ps -A | grep -i tor</code></pre></div>
     <li>The debug APK is signed with a throwaway debug key and the first CI build is untested, so expect to fix a version problem.</li>
     <li>While the app is unlocked the keys are in memory, so a rooted or compromised phone can read them. The existence and size of the encrypted database file are still visible. The identity has no backup.</li>
     <li>Emergency PIN and wipe: an empty app may not convince an informed adversary, copies made before the wipe are not affected, and erasing relies on the Android Keystore really deleting the key.</li>
-    <li>Tor: your network operator can still see that this phone uses Tor (bridges come in 3c). Tor's local ports could be used by another app on the phone. This is the first build with Tor, so a build problem is possible.</li>
+    <li>Tor: your network operator can still see that this phone uses Tor (bridges come in 3c). Tor's local ports could be used by another app on the phone.</li>
+    <li>Your onion address: anyone who knows it can connect and see that you are online; the real protocol will require a proof of identity (step 4). The address is not yet signed by your identity.</li>
   </ul>
   <ul data-l="fa">
     <li>حساب واقعی تو به پروژه وصل است. GitHub و Actions متعلق به مایکروسافت‌اند؛ کد و لاگ ساخت را می‌بینند و می‌توانند به درخواست‌های قانونی پاسخ دهند.</li>
@@ -944,7 +999,8 @@ adb shell ps -A | grep -i tor</code></pre></div>
     <li>APK دیباگ با یک کلید موقت debug امضا شده و اولین ساخت CI هنوز آزمایش نشده؛ پس انتظار داشته باش یک مشکل نسخه را اصلاح کنیم.</li>
     <li>تا وقتی برنامه باز است کلیدها در حافظه‌اند، پس گوشی روت‌شده یا آلوده می‌تواند آن‌ها را بخواند. وجود و اندازهٔ فایل دیتابیس رمزشده هنوز دیده می‌شود. شناسه پشتیبان ندارد.</li>
     <li>رمز اضطراری و پاک‌سازی: برنامهٔ خالی ممکن است حریف مطلع را قانع نکند، کپی‌هایی که قبل از پاک‌سازی گرفته شده تغییر نمی‌کنند، و پاک شدن به این وابسته است که Android Keystore واقعاً کلید را حذف کند.</li>
-    <li>Tor: اپراتور شبکه هنوز می‌تواند ببیند این گوشی از Tor استفاده می‌کند (پل‌ها در ۳c می‌آیند). پورت‌های محلی Tor را برنامهٔ دیگری روی گوشی می‌تواند استفاده کند. این اولین ساخت با Tor است، پس مشکل ساخت ممکن است.</li>
+    <li>Tor: اپراتور شبکه هنوز می‌تواند ببیند این گوشی از Tor استفاده می‌کند (پل‌ها در ۳c می‌آیند). پورت‌های محلی Tor را برنامهٔ دیگری روی گوشی می‌تواند استفاده کند.</li>
+    <li>آدرس onion تو: هر کس آن را بداند می‌تواند وصل شود و ببیند آنلاین هستی؛ پروتکل واقعی اثبات هویت می‌خواهد (مرحلهٔ ۴). آدرس هنوز با هویتت امضا نشده.</li>
   </ul>
   <ul data-l="ckb">
     <li>ئەکاونتی ڕاستەقینەی تۆ بە پرۆژەکەوە بەستراوە. GitHub و Actions هی مایکرۆسۆفتن؛ کۆد و لۆگی دروستکردن دەبینن و دەتوانن وەڵامی داواکاری یاسایی بدەنەوە.</li>
@@ -956,7 +1012,8 @@ adb shell ps -A | grep -i tor</code></pre></div>
     <li>APKی debug بە کلیلێکی کاتی debug واژۆ کراوە و یەکەم دروستکردنی CI هێشتا تاقی نەکراوەتەوە؛ بۆیە چاوەڕێ بکە کێشەیەکی وەشان ڕاست بکەینەوە.</li>
     <li>تا ئەپەکە کراوەیە کلیلەکان لە بیرگەدان، بۆیە مۆبایلی root کراو یان تێکچوو دەتوانێت بیانخوێنێتەوە. بوون و قەبارەی فایلی داتابەیسی نهێنیکراو هێشتا دەبینرێت. ناسنامەکە باکئەپی نییە.</li>
     <li>PINی بەپەلە و سڕینەوە: ئەپێکی بەتاڵ ڕەنگە دوژمنێکی ئاگادار قایل نەکات، ئەو کۆپیانەی پێش سڕینەوە گیراون ناگۆڕێن، و سڕینەوە پشت دەبەستێت بەوەی Android Keystore بەڕاستی کلیلەکە بسڕێتەوە.</li>
-    <li>Tor: ئۆپەراتۆری تۆڕ هێشتا دەتوانێت ببینێت ئەم مۆبایلە Tor بەکاردەهێنێت (پرد لە ٣c دێت). پۆرتە ناوخۆییەکانی Tor ئەپێکی تر لەسەر مۆبایل دەتوانێت بەکاری بهێنێت. ئەمە یەکەم دروستکردنە لەگەڵ Tor، بۆیە کێشەی دروستکردن دەکرێت.</li>
+    <li>Tor: ئۆپەراتۆری تۆڕ هێشتا دەتوانێت ببینێت ئەم مۆبایلە Tor بەکاردەهێنێت (پرد لە ٣c دێت). پۆرتە ناوخۆییەکانی Tor ئەپێکی تر لەسەر مۆبایل دەتوانێت بەکاری بهێنێت.</li>
+    <li>ناونیشانی onionی تۆ: هەر کەسێک بیزانێت دەتوانێت پەیوەندی بکات و ببینێت ئۆنلاینیت؛ پرۆتۆکۆلی ڕاستەقینە بەڵگەی ناسنامە دەخوازێت (قۆناغی ٤). ناونیشانەکە هێشتا بە ناسنامەکەت واژۆ نەکراوە.</li>
   </ul>
 </div></div>
 <footer class="end">
@@ -991,7 +1048,7 @@ adb shell ps -A | grep -i tor</code></pre></div>
     auto:        { fa: 'خودکار', ckb: 'خۆکار', en: 'Auto' },
     light:       { fa: 'روشن', ckb: 'ڕووناک', en: 'Light' },
     dark:        { fa: 'تیره', ckb: 'تاریک', en: 'Dark' },
-    sfoot:       { fa: 'مرحلهٔ ۳a · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٣a · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 3a · docs are updated together with the code' },
+    sfoot:       { fa: 'مرحلهٔ ۳b · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٣b · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 3b · docs are updated together with the code' },
     copy:        { fa: 'کپی', ckb: 'کۆپی', en: 'Copy' },
     copied:      { fa: 'کپی شد ✓', ckb: 'کۆپی کرا ✓', en: 'Copied ✓' },
     failed:      { fa: 'کپی نشد', ckb: 'کۆپی نەکرا', en: 'Copy failed' },

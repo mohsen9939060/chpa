@@ -45,12 +45,12 @@ gh auth status
 
 ```bash
 rm -rf /tmp/chpa-new && mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-03a.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-03b.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short
-git commit -m "Step 03a: Tor connection"
+git commit -m "Step 03b: onion address"
 git push
 gh run watch
 ```
@@ -91,6 +91,15 @@ adb shell ps -A | grep -i tor
 ```
 
 وقتی وصل هستی، فایل‌های Tor باید دیده شوند. بعد از «پاک کردن همه چیز» نباید پوشه یا پردازشی بماند.
+
+## بررسی آدرس onion با adb (فقط نسخهٔ debug)
+
+```bash
+adb exec-out run-as org.pocketpad.app cat no_backup/onion.bin | xxd | head
+adb shell run-as org.pocketpad.app ls -la no_backup
+```
+
+فایل `onion.bin` باید بایت‌های تصادفی باشد (کلید رمزشده است). بعد از «پاک کردن همه چیز» نباید وجود داشته باشد.
 
 ## اگر در خطر بودی (حذف)
 

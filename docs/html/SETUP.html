@@ -307,12 +307,12 @@ gh auth status
 </code></pre>
 <h2>چرخهٔ به‌روزرسانی (هر مرحله)</h2>
 <pre><code class="language-bash">rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-03a.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-03b.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ &quot;$CHPA&quot;/
 cd &quot;$CHPA&quot;
 git add -A
 git status --short
-git commit -m &quot;Step 03a: Tor connection&quot;
+git commit -m &quot;Step 03b: onion address&quot;
 git push
 gh run watch
 </code></pre>
@@ -337,6 +337,11 @@ adb exec-out run-as org.pocketpad.app cat databases/pad.db | head -c 32 | xxd
 adb shell ps -A | grep -i tor
 </code></pre>
 <p>وقتی وصل هستی، فایل‌های Tor باید دیده شوند. بعد از «پاک کردن همه چیز» نباید پوشه یا پردازشی بماند.</p>
+<h2>بررسی آدرس onion با adb (فقط نسخهٔ debug)</h2>
+<pre><code class="language-bash">adb exec-out run-as org.pocketpad.app cat no_backup/onion.bin | xxd | head
+adb shell run-as org.pocketpad.app ls -la no_backup
+</code></pre>
+<p>فایل <code>onion.bin</code> باید بایت‌های تصادفی باشد (کلید رمزشده است). بعد از «پاک کردن همه چیز» نباید وجود داشته باشد.</p>
 <h2>اگر در خطر بودی (حذف)</h2>
 <pre><code class="language-bash">echo &quot;$CHPA&quot;        # اول مطمئن شو مسیر درست است
 gh auth refresh -h github.com -s delete_repo

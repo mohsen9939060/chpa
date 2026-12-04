@@ -34,6 +34,8 @@ import org.pocketpad.app.security.LockStatus
 import org.pocketpad.app.security.LockViewModel
 import org.pocketpad.app.settings.SettingsViewModel
 import org.pocketpad.app.settings.UiSettings
+import org.pocketpad.app.onion.OnionUi
+import org.pocketpad.app.onion.OnionViewModel
 import org.pocketpad.app.tor.TorUi
 import org.pocketpad.app.tor.TorViewModel
 import org.pocketpad.app.ui.screens.DuressSetupScreen
@@ -57,6 +59,7 @@ fun PadApp(
     identityViewModel: IdentityViewModel,
     duressViewModel: DuressViewModel,
     torViewModel: TorViewModel,
+    onionViewModel: OnionViewModel,
     onLanguageChanged: () -> Unit,
 ) {
     val ui by viewModel.state.collectAsState()
@@ -64,6 +67,7 @@ fun PadApp(
     val identityUi by identityViewModel.state.collectAsState()
     val duressUi by duressViewModel.state.collectAsState()
     val torUi by torViewModel.state.collectAsState()
+    val onionUi by onionViewModel.state.collectAsState()
     val dark = isDarkTheme(ui.theme)
     SystemBarsEffect(dark)
     PadTheme(dark = dark, language = ui.language) {
@@ -78,7 +82,7 @@ fun PadApp(
                     onCancel = duressViewModel::cancel,
                 )
             } else {
-                PadScaffold(viewModel, lockViewModel, duressViewModel, torViewModel, ui, identityUi, duressUi, torUi, onLanguageChanged)
+                PadScaffold(viewModel, lockViewModel, duressViewModel, torViewModel, onionViewModel, ui, identityUi, duressUi, torUi, onionUi, onLanguageChanged)
             }
         } else {
             LockScreen(
@@ -115,10 +119,12 @@ private fun PadScaffold(
     lockViewModel: LockViewModel,
     duressViewModel: DuressViewModel,
     torViewModel: TorViewModel,
+    onionViewModel: OnionViewModel,
     ui: UiSettings,
     identity: IdentityUi,
     duress: DuressUi,
     tor: TorUi,
+    onion: OnionUi,
     onLanguageChanged: () -> Unit,
 ) {
     val nav = rememberNavController()
@@ -159,6 +165,7 @@ private fun PadScaffold(
                     identity = identity,
                     duress = duress,
                     tor = tor,
+                    onion = onion,
                     onLanguage = { language ->
                         if (language != ui.language) {
                             viewModel.setLanguage(language)
@@ -173,6 +180,8 @@ private fun PadScaffold(
                     onDuressRemove = duressViewModel::remove,
                     onPanic = lockViewModel::panicWipe,
                     onTorToggle = torViewModel::toggle,
+                    onOnionToggle = onionViewModel::toggle,
+                    onOnionTest = onionViewModel::selfTest,
                 )
             }
         }

@@ -43,6 +43,9 @@ import androidx.compose.ui.unit.dp
 import org.pocketpad.app.R
 import org.pocketpad.app.i18n.AppLanguage
 import org.pocketpad.app.identity.IdentityState
+import org.pocketpad.app.onion.OnionPhase
+import org.pocketpad.app.onion.OnionUi
+import org.pocketpad.app.onion.SelfTestState
 import org.pocketpad.app.identity.IdentityUi
 import org.pocketpad.app.security.DuressUi
 import org.pocketpad.app.settings.AutoLock
@@ -59,6 +62,7 @@ fun SettingsScreen(
     identity: IdentityUi,
     duress: DuressUi,
     tor: TorUi,
+    onion: OnionUi,
     onLanguage: (AppLanguage) -> Unit,
     onTheme: (ThemeMode) -> Unit,
     onDisguise: (AppDisguise.Option) -> Unit,
@@ -68,6 +72,8 @@ fun SettingsScreen(
     onDuressRemove: () -> Unit,
     onPanic: () -> Unit,
     onTorToggle: () -> Unit,
+    onOnionToggle: () -> Unit,
+    onOnionTest: () -> Unit,
 ) {
     var confirmPanic by remember { mutableStateOf(false) }
     Column(
@@ -136,6 +142,67 @@ fun SettingsScreen(
                         if (tor.phase == TorPhase.OFF || tor.phase == TorPhase.ERROR) R.string.tor_connect_button
                         else R.string.tor_disconnect_button,
                     ),
+                )
+            }
+        }
+
+        SettingsCard(R.string.settings_onion, hint = R.string.settings_onion_hint) {
+            val torConnected = tor.phase == TorPhase.CONNECTED
+            if (!torConnected && onion.phase == OnionPhase.OFF) {
+                Text(text = stringResource(R.string.onion_need_tor), style = MaterialTheme.typography.bodyMedium)
+            }
+            Text(
+                text = when (onion.phase) {
+                    OnionPhase.OFF -> stringResource(R.string.onion_off)
+                    OnionPhase.PUBLISHING -> stringResource(R.string.onion_publishing)
+                    OnionPhase.PUBLISHED -> stringResource(R.string.onion_published)
+                    OnionPhase.ERROR -> stringResource(R.string.onion_error)
+                },
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (onion.phase == OnionPhase.ERROR) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+            )
+            if (onion.phase == OnionPhase.PUBLISHED && onion.address != null) {
+                Spacer(Modifier.height(8.dp))
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Text(
+                        text = onion.address,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontFamily = FontFamily.Monospace,
+                    )
+                }
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = stringResource(if (onion.uploaded) R.string.onion_uploaded else R.string.onion_uploading),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                OutlinedButton(
+                    onClick = onOnionToggle,
+                    enabled = onion.phase != OnionPhase.PUBLISHING && (torConnected || onion.phase == OnionPhase.PUBLISHED),
+                ) {
+                    Text(stringResource(if (onion.phase == OnionPhase.PUBLISHED) R.string.onion_stop_button else R.string.onion_publish_button))
+                }
+                if (onion.phase == OnionPhase.PUBLISHED) {
+                    OutlinedButton(onClick = onOnionTest, enabled = onion.selfTest != SelfTestState.RUNNING) {
+                        Text(stringResource(R.string.onion_test_button))
+                    }
+                }
+            }
+            if (onion.phase == OnionPhase.PUBLISHED && onion.selfTest != SelfTestState.IDLE) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = stringResource(
+                        when (onion.selfTest) {
+                            SelfTestState.RUNNING -> R.string.onion_test_running
+                            SelfTestState.OK -> R.string.onion_test_ok
+                            else -> R.string.onion_test_failed
+                        },
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (onion.selfTest == SelfTestState.FAILED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
                 )
             }
         }

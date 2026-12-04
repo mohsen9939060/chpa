@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.pocketpad.app.data.AppData
+import org.pocketpad.app.onion.OnionManager
 import org.pocketpad.app.tor.TorManager
 import org.pocketpad.app.security.vault.KeystoreSecretWrapper
 import org.pocketpad.app.security.vault.LockoutPolicy
@@ -169,7 +170,8 @@ class AppLock private constructor(context: Context) {
      */
     private fun eraseAllData() {
         lock()
-        // Tor keeps files in the folder that is deleted below, so stop it first.
+        // Close the local listener, then stop Tor: it keeps files in the folder that is deleted below.
+        OnionManager.get(appContext).shutdown()
         TorManager.get(appContext).stopAndWait(3_000L)
         AppData.get(appContext).deleteFiles()
         store.delete()
