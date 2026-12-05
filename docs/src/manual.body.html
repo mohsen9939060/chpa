@@ -254,7 +254,7 @@ git config --global init.defaultBranch main</code></pre></div>
     <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
     <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
     <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
-unzip -q ~/Downloads/chpa-step-03c.zip -d "$(dirname "$CHPA")"</code></pre></div>
+unzip -q ~/Downloads/chpa-step-03d.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
@@ -288,12 +288,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-03c.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-03d.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 03c: bridges"
+git commit -m "Step 03d: your own bridges"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -660,7 +660,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
   <li><b>obfs4:</b> bridges that hide the shape of Tor traffic. They can be blocked once they are found.</li>
   <li><b>Direct:</b> no bridge. Fastest, but the network operator can see that you use Tor.</li>
   <li>"Where are you?" only picks which built-in bridge list is used (Iran has its own list). It is stored on this phone only, and Erase everything resets it.</li>
-  <li>The bridge lists come with the Tor library (onionwrapper 0.1.7). They can become outdated or blocked; updating the library is part of later maintenance. Meek is not offered (only for Turkmenistan) and WebTunnel is not available in this library.</li>
+  <li>The bridge lists come with the Tor library (onionwrapper 0.1.7). They can become outdated or blocked; updating the library is part of later maintenance. Meek is not offered (only for Turkmenistan) and WebTunnel is not available in this library. For fresh bridges see step 3d.</li>
 </ul>
 <ul data-l="fa">
   <li><b>خودکار (پیشنهادی):</b> ۴۵ ثانیه اتصال مستقیم را امتحان می‌کند، بعد تا ۲ دقیقه Snowflake، بعد obfs4. روی شبکهٔ آزاد مستقیم وصل می‌شود و هرگز از پل استفاده نمی‌کند.</li>
@@ -684,9 +684,9 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
   <p data-l="ckb"><b>لەو شوێنەی گرنگە تاقی نەکراوەتەوە.</b> تەنها توانیومە لۆژیکەکە بپشکنم، نەک تۆڕێک کە بەڕاستی Tor بلۆک دەکات. تکایە لە کەسێک لە ناو ئێران بخوازە دۆخی «خۆکار» و Snowflake تاقی بکاتەوە (خاڵی g9) و پێت بڵێت چی بوو، لەوانە چەند خایاند.</p>
 </div></div>
 <div class="callout note"><span class="ic">i</span><div>
-  <p data-l="en">Not done yet: pasting your own bridge lines (for example from bridges.torproject.org). It is a natural next addition if the built-in lists turn out to be blocked.</p>
-  <p data-l="fa">هنوز انجام نشده: چسباندن پل‌های خودت (مثلاً از bridges.torproject.org). اگر فهرست‌های داخلی مسدود شوند، این اضافهٔ بعدی طبیعی است.</p>
-  <p data-l="ckb">هێشتا نەکراوە: لکاندنی پردەکانی خۆت (بۆ نموونە لە bridges.torproject.org). ئەگەر لیستە ناوخۆییەکان بلۆک کران، ئەمە زیادکراوی داهاتووی سروشتییە.</p>
+  <p data-l="en">Result of the first test: Snowflake and Direct worked, but the built-in obfs4 bridges did not. Tor's own documentation says the same: the built-in obfs4 bridges are widely known and often blocked, so ask for fresh ones. That is what step 3d adds.</p>
+  <p data-l="fa">نتیجهٔ اولین تست: Snowflake و «مستقیم» کار کردند، ولی پل‌های obfs4 داخلی نه. مستندات خود Tor هم همین را می‌گوید: پل‌های obfs4 داخلی کاملاً شناخته‌شده‌اند و اغلب مسدود می‌شوند، پس پل تازه بخواه. مرحلهٔ ۳d همین را اضافه می‌کند.</p>
+  <p data-l="ckb">ئەنجامی یەکەم تێست: Snowflake و «ڕاستەوخۆ» کاریان کرد، بەڵام پردە ناوخۆییەکانی obfs4 نا. بەڵگەنامەکانی خودی Torیش هەمان شت دەڵێن: پردە ناوخۆییەکانی obfs4 زۆر ناسراون و زۆرجار بلۆک دەکرێن، بۆیە پردی نوێ بخوازە. قۆناغی ٣d ئەمە زیاد دەکات.</p>
 </div></div>
 <div class="cl" data-cl="step3c">
   <div class="cl-head"><b data-l="en">Step 3c checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۳c</b><b data-l="ckb">پشکنینەکانی قۆناغی ٣c</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
@@ -699,6 +699,70 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
   <label class="chk"><input type="checkbox" data-id="g7"><span><span data-l="en">Changing the method while connected reconnects automatically.</span><span data-l="fa">عوض کردن روش وقتی وصل هستی، به‌طور خودکار دوباره وصل می‌کند.</span><span data-l="ckb">گۆڕینی شێواز لەکاتی پەیوەندیدا خۆکارانە دووبارە پەیوەندی دەکاتەوە.</span></span></label>
   <label class="chk"><input type="checkbox" data-id="g8"><span><span data-l="en">After Erase everything, the method goes back to Automatic.</span><span data-l="fa">بعد از «پاک کردن همه چیز»، روش به «خودکار» برمی‌گردد.</span><span data-l="ckb">دوای «سڕینەوەی هەموو شتێک»، شێوازەکە دەگەڕێتەوە بۆ «خۆکار».</span></span></label>
   <label class="chk"><input type="checkbox" data-id="g9"><span><span data-l="en">NEEDS A NETWORK THAT BLOCKS TOR (ideally inside Iran, ask a trusted person): Automatic switches to Snowflake after about 45 seconds and then connects.</span><span data-l="fa">نیازمند شبکه‌ای که Tor را مسدود می‌کند (بهتر است داخل ایران، از یک آدم مورد اعتماد بخواه): حالت «خودکار» بعد از حدود ۴۵ ثانیه به Snowflake می‌رود و بعد وصل می‌شود.</span><span data-l="ckb">پێویستی بە تۆڕێکە کە Tor بلۆک دەکات (باشترە لە ناو ئێران، لە کەسێکی متمانەپێکراو بخوازە): «خۆکار» دوای نزیکەی ٤٥ چرکە دەچێتە سەر Snowflake و پاشان پەیوەندی دەکات.</span></span></label>
+</div>
+</section>
+
+<!-- ================= Own bridges (Step 3d) ================= -->
+<section id="ownbridges" data-title-en="Step 3d: your own bridges" data-title-fa="مرحلهٔ ۳d: پل‌های خودت" data-title-ckb="قۆناغی ٣d: پردەکانی خۆت"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="bridge custom telegram getbridgesbot obfs4 webtunnel paste clipboard">
+<h2 data-l="en">Step 3d: your own bridges</h2><h2 data-l="fa">مرحلهٔ ۳d: پل‌های خودت</h2><h2 data-l="ckb">قۆناغی ٣d: پردەکانی خۆت</h2>
+<p class="lead" data-l="en">Fresh bridges from the Tor Project work better than the built-in ones. You can now ask for them and paste them into the app.</p>
+<p class="lead" data-l="fa">پل‌های تازه از پروژهٔ Tor بهتر از پل‌های داخلی کار می‌کنند. حالا می‌توانی آن‌ها را بخواهی و در برنامه بچسبانی.</p>
+<p class="lead" data-l="ckb">پردە نوێیەکان لە پرۆژەی Tor باشتر کار دەکەن لە ناوخۆییەکان. ئێستا دەتوانیت داوایان بکەیت و لە ئەپەکە بیانلکێنیت.</p>
+<ol class="steps">
+  <li>
+    <div class="st" data-l="en"><b>Ask the Tor bot</b>In Settings, Connection, press "Get bridges: Telegram bot". In the bot send <code>/obfs4</code>. (The website button opens bridges.torproject.org, which may be blocked where you live.)</div>
+    <div class="st" data-l="fa"><b>از ربات Tor پل بخواه</b>در تنظیمات، اتصال، «گرفتن پل: ربات تلگرام» را بزن. در ربات <code>/obfs4</code> را بفرست. (دکمهٔ وب‌سایت bridges.torproject.org را باز می‌کند که ممکن است در جایی که زندگی می‌کنی مسدود باشد.)</div>
+    <div class="st" data-l="ckb"><b>لە بۆتی Tor پرد بخوازە</b>لە ڕێکخستنەکان، پەیوەندی، «وەرگرتنی پرد: بۆتی تێلێگرام» دابگرە. لە بۆتەکە <code>/obfs4</code> بنێرە. (دوگمەی ماڵپەڕ bridges.torproject.org دەکاتەوە کە ڕەنگە لەو شوێنەی تێیدا دەژیت بلۆک کرابێت.)</div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Copy the lines</b>Select the bridge lines the bot sends and copy them. Each line starts with <code>obfs4</code> and an address.</div>
+    <div class="st" data-l="fa"><b>خط‌ها را کپی کن</b>خط‌های پلی را که ربات می‌فرستد انتخاب و کپی کن. هر خط با <code>obfs4</code> و یک آدرس شروع می‌شود.</div>
+    <div class="st" data-l="ckb"><b>دێڕەکان کۆپی بکە</b>ئەو دێڕانەی پرد کە بۆتەکە دەینێرێت هەڵبژێرە و کۆپییان بکە. هەر دێڕێک بە <code>obfs4</code> و ناونیشانێک دەست پێدەکات.</div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Paste them in the app</b>Come back (the app locked while you were away: unlock it), press "Add bridges", then Paste and Save. The app checks every line and tells you which one is wrong. The clipboard is cleared after saving.</div>
+    <div class="st" data-l="fa"><b>در برنامه بچسبان</b>برگرد (برنامه وقتی دور بودی قفل شد: بازش کن)، «افزودن پل» را بزن، بعد «چسباندن» و «ذخیره». برنامه هر خط را بررسی می‌کند و می‌گوید کدام اشتباه است. بعد از ذخیره، کلیپ‌بورد پاک می‌شود.</div>
+    <div class="st" data-l="ckb"><b>لە ئەپەکە بیلکێنە</b>بگەڕێوە (ئەپەکە لەکاتی دوورکەوتنەوەت قفڵ بوو: بیکەرەوە)، «زیادکردنی پرد» دابگرە، پاشان «لکاندن» و «هەڵگرتن». ئەپەکە هەموو دێڕێک دەپشکنێت و پێت دەڵێت کامیان هەڵەیە. دوای هەڵگرتن کلیپبۆرد پاک دەکرێتەوە.</div>
+  </li>
+  <li>
+    <div class="st" data-l="en"><b>Use them</b>Choose "My own bridges" and press Connect. In Automatic mode they are tried after Snowflake and before the built-in obfs4 bridges.</div>
+    <div class="st" data-l="fa"><b>از آن‌ها استفاده کن</b>«پل‌های خودم» را انتخاب کن و «اتصال» را بزن. در حالت «خودکار» بعد از Snowflake و قبل از پل‌های obfs4 داخلی امتحان می‌شوند.</div>
+    <div class="st" data-l="ckb"><b>بەکاریان بهێنە</b>«پردەکانی خۆم» هەڵبژێرە و «پەیوەندی بکە» دابگرە. لە دۆخی «خۆکار» دوای Snowflake و پێش پردە ناوخۆییەکانی obfs4 تاقی دەکرێنەوە.</div>
+  </li>
+</ol>
+<ul data-l="en">
+  <li>Only obfs4 bridges and plain bridges are accepted. WebTunnel, which Tor now recommends in some places (for example on mobile internet in Russia), is not supported by the Tor library we use, and the app says so instead of failing silently.</li>
+  <li>Every line is checked strictly before it is saved, because the lines are sent to Tor's control port: only known shapes, a limited set of parameters, plain ASCII, at most 20 lines.</li>
+  <li>The saved bridges are encrypted with a key from your PIN vault (<code>bridges.bin</code>), kept out of backups and removed by Erase everything. Opening the links leaves the app; Telegram or the browser then sees that you asked for bridges.</li>
+</ul>
+<ul data-l="fa">
+  <li>فقط پل‌های obfs4 و پل‌های ساده پذیرفته می‌شوند. WebTunnel که Tor حالا در بعضی جاها توصیه می‌کند (مثلاً اینترنت موبایل در روسیه) در کتابخانهٔ Tor ما پشتیبانی نمی‌شود و برنامه به‌جای شکست بی‌صدا، همین را می‌گوید.</li>
+  <li>هر خط قبل از ذخیره سخت‌گیرانه بررسی می‌شود، چون خط‌ها به پورت کنترل Tor می‌روند: فقط شکل‌های شناخته‌شده، مجموعهٔ محدودی از پارامترها، ASCII ساده و حداکثر ۲۰ خط.</li>
+  <li>پل‌های ذخیره‌شده با کلیدی از گاوصندوق رمزت رمز می‌شوند (<code>bridges.bin</code>)، از بکاپ بیرون‌اند و «پاک کردن همه چیز» پاکشان می‌کند. باز کردن لینک‌ها از برنامه بیرون می‌برد؛ تلگرام یا مرورگر می‌بیند که پل خواسته‌ای.</li>
+</ul>
+<ul data-l="ckb">
+  <li>تەنها پردەکانی obfs4 و پردە سادەکان قبوڵ دەکرێن. WebTunnel کە Tor ئێستا لە هەندێک شوێن پێشنیاری دەکات (بۆ نموونە ئینتەرنێتی مۆبایل لە ڕوسیا) لە کتێبخانەی Torی ئێمەدا پشتگیری ناکرێت و ئەپەکە لە جیاتی شکستی بێدەنگ ئەوە دەڵێت.</li>
+  <li>هەر دێڕێک پێش هەڵگرتن بە توندی دەپشکنرێت، چونکە دێڕەکان دەچنە پۆرتی کۆنترۆڵی Tor: تەنها شێوە ناسراوەکان، کۆمەڵەیەکی سنووردار لە پارامیتەر، ASCIIی سادە و زۆرینە ٢٠ دێڕ.</li>
+  <li>پردە هەڵگیراوەکان بە کلیلێک لە گاوسندووقی PINەکەت نهێنی دەکرێن (<code>bridges.bin</code>)، لە باکئەپ دەرن و «سڕینەوەی هەموو شتێک» دەیانسڕێتەوە. کردنەوەی لینکەکان لە ئەپەکە دەردەچێت؛ تێلێگرام یان وێبگەڕ دەبینێت کە داوای پردت کردووە.</li>
+</ul>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en">Telegram itself can be watched. Asking the Tor bot shows your network (and Telegram) that you wanted bridges. If that is dangerous for you, ask someone you trust outside to send you bridge lines through a safe channel.</p>
+  <p data-l="fa">خود تلگرام می‌تواند زیر نظر باشد. پرسیدن از ربات Tor به شبکه (و تلگرام) نشان می‌دهد که پل خواسته‌ای. اگر این برایت خطرناک است، از یک نفر مورد اعتماد بیرون از کشور بخواه خط‌های پل را از یک کانال امن برایت بفرستد.</p>
+  <p data-l="ckb">خودی تێلێگرام دەکرێت چاودێری بکرێت. پرسین لە بۆتی Tor بە تۆڕ (و تێلێگرام) نیشان دەدات کە پردت خواستووە. ئەگەر ئەمە بۆ تۆ مەترسیدارە، لە کەسێکی متمانەپێکراوی دەرەوە بخوازە دێڕەکانی پرد لە ڕێگایەکی پارێزراوەوە بۆت بنێرێت.</p>
+</div></div>
+<div class="codewrap"><pre data-lang="bash"><code>adb exec-out run-as org.pocketpad.app cat no_backup/bridges.bin | xxd | head</code></pre></div>
+<div class="cl" data-cl="step3d">
+  <div class="cl-head"><b data-l="en">Step 3d checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۳d</b><b data-l="ckb">پشکنینەکانی قۆناغی ٣d</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="h1"><span><span data-l="en">The build and the unit tests are green (54 pure tests).</span><span data-l="fa">ساخت و unit testها سبز هستند (۵۴ تست).</span><span data-l="ckb">دروستکردن و unit testەکان سەوزن (٥٤ تێست).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="h2"><span><span data-l="en">Settings, Connection shows the method My own bridges, and the buttons Get bridges (Telegram bot), Get bridges (website) and Add bridges.</span><span data-l="fa">تنظیمات، اتصال، روش «پل‌های خودم» و دکمه‌های «گرفتن پل: ربات تلگرام»، «گرفتن پل: وب‌سایت» و «افزودن پل» را نشان می‌دهد.</span><span data-l="ckb">ڕێکخستنەکان، پەیوەندی، شێوازی «پردەکانی خۆم» و دوگمەکانی «وەرگرتنی پرد: بۆتی تێلێگرام»، «وەرگرتنی پرد: ماڵپەڕ» و «زیادکردنی پرد» نیشان دەدات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="h3"><span><span data-l="en">The Telegram button opens the bot t.me/GetBridgesBot. The website button opens bridges.torproject.org (it may be blocked in your country; Telegram is the better way).</span><span data-l="fa">دکمهٔ تلگرام ربات t.me/GetBridgesBot را باز می‌کند. دکمهٔ وب‌سایت bridges.torproject.org را باز می‌کند (ممکن است در کشور تو مسدود باشد؛ تلگرام راه بهتری است).</span><span data-l="ckb">دوگمەی تێلێگرام بۆتی t.me/GetBridgesBot دەکاتەوە. دوگمەی ماڵپەڕ bridges.torproject.org دەکاتەوە (ڕەنگە لە وڵاتی تۆ بلۆک کرابێت؛ تێلێگرام ڕێگای باشترە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="h4"><span><span data-l="en">In the bot send /obfs4 and copy the lines. Back in the app (unlock it), Add bridges, Paste, Save: the count shows the saved bridges.</span><span data-l="fa">در ربات /obfs4 را بفرست و خط‌ها را کپی کن. در برنامه (قفلش را باز کن)، «افزودن پل»، «چسباندن»، «ذخیره»: تعداد پل‌های ذخیره‌شده نمایش داده می‌شود.</span><span data-l="ckb">لە بۆتەکە /obfs4 بنێرە و دێڕەکان کۆپی بکە. لە ئەپەکە (قفڵی بکەرەوە)، «زیادکردنی پرد»، «لکاندن»، «هەڵگرتن»: ژمارەی پردە هەڵگیراوەکان پیشان دەدرێت.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="h5"><span><span data-l="en">Choose My own bridges and Connect: the text says Connecting through your bridges and reaches 100 percent.</span><span data-l="fa">«پل‌های خودم» را انتخاب کن و «اتصال» را بزن: متن «در حال اتصال از طریق پل‌های تو» را نشان می‌دهد و به ۱۰۰ درصد می‌رسد.</span><span data-l="ckb">«پردەکانی خۆم» هەڵبژێرە و «پەیوەندی بکە» دابگرە: دەقەکە «پەیوەندی لە ڕێگای پردەکانی تۆ» نیشان دەدات و دەگاتە ١٠٠ لە سەد.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="h6"><span><span data-l="en">Pasting a WebTunnel line shows that this type is not supported (with the line number); pasting nonsense shows a clear error and saves nothing.</span><span data-l="fa">چسباندن یک خط WebTunnel نشان می‌دهد که این نوع پشتیبانی نمی‌شود (با شمارهٔ خط)؛ چسباندن مزخرف خطای روشن می‌دهد و چیزی ذخیره نمی‌شود.</span><span data-l="ckb">لکاندنی دێڕێکی WebTunnel نیشان دەدات ئەم جۆرە پشتگیری ناکرێت (لەگەڵ ژمارەی دێڕ)؛ لکاندنی شتی بێمانا هەڵەی ڕوون نیشان دەدات و هیچ شتێک هەڵناگیرێت.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="h7"><span><span data-l="en">After saving, the clipboard is empty (pasting elsewhere gives nothing).</span><span data-l="fa">بعد از ذخیره، کلیپ‌بورد خالی است (چسباندن در جای دیگر چیزی نمی‌دهد).</span><span data-l="ckb">دوای هەڵگرتن، کلیپبۆرد بەتاڵە (لکاندن لە شوێنێکی تر هیچ نادات).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="h8"><span><span data-l="en">Remove deletes the saved bridges; if the method was My own bridges it goes back to Automatic.</span><span data-l="fa">«حذف» پل‌های ذخیره‌شده را پاک می‌کند؛ اگر روش «پل‌های خودم» بود به «خودکار» برمی‌گردد.</span><span data-l="ckb">«لابردن» پردە هەڵگیراوەکان دەسڕێتەوە؛ ئەگەر شێوازەکە «پردەکانی خۆم» بوو دەگەڕێتەوە بۆ «خۆکار».</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="h9"><span><span data-l="en">The bridges are encrypted on disk: <code>adb exec-out run-as org.pocketpad.app cat no_backup/bridges.bin | xxd | head</code> shows random bytes. After Erase everything the file is gone.</span><span data-l="fa">پل‌ها روی دیسک رمزشده‌اند: <code>adb exec-out run-as org.pocketpad.app cat no_backup/bridges.bin | xxd | head</code> بایت‌های تصادفی نشان می‌دهد. بعد از «پاک کردن همه چیز» فایل نیست.</span><span data-l="ckb">پردەکان لەسەر دیسک نهێنیکراون: <code>adb exec-out run-as org.pocketpad.app cat no_backup/bridges.bin | xxd | head</code> بایتی هەڕەمەکی نیشان دەدات. دوای «سڕینەوەی هەموو شتێک» فایلەکە نەماوە.</span></span></label>
 </div>
 </section>
 

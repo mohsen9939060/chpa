@@ -9,6 +9,7 @@ object SubKeys {
     private val IDENTITY_INFO = "chpa/identity/v1".toByteArray()
     private val FLAGS_INFO = "chpa/flags/v1".toByteArray()
     private val ONION_INFO = "chpa/onion/v1".toByteArray()
+    private val BRIDGES_INFO = "chpa/bridges/v1".toByteArray()
 
     /**
      * Raw SQLCipher key as the text `x'<64 hex digits>'`, which SQLCipher treats as a ready-made
@@ -29,4 +30,7 @@ object SubKeys {
 
     /** 32-byte key that seals the onion service private key. The caller must wipe it after use. */
     fun onionKey(dataKey: ByteArray): ByteArray = Hkdf.derive(dataKey, ByteArray(0), ONION_INFO, 32)
+
+    /** 32-byte key that seals the user's own bridge lines. The caller must wipe it after use. */
+    fun bridgesKey(dataKey: ByteArray): ByteArray = Hkdf.derive(dataKey, ByteArray(0), BRIDGES_INFO, 32)
 }

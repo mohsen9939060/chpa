@@ -103,4 +103,26 @@
     <string name="region_other">وڵاتێکی تر</string>
     <string name="tor_connecting_snowflake">پەیوەندی لە ڕێگای Snowflake… %1$d%%</string>
     <string name="tor_connecting_obfs4">پەیوەندی لە ڕێگای obfs4… %1$d%%</string>
+    <string name="bridge_custom">پردەکانی خۆم</string>
+    <string name="bridge_custom_hint">لە Tor پردی نوێ بخوازە، کۆپییان بکە و لێرە بیانلکێنە. لەو شوێنانەی پردە ناوخۆییەکان بلۆک کراون، ئەمانە باشتر کار دەکەن.</string>
+    <string name="bridge_get_telegram">وەرگرتنی پرد: بۆتی تێلێگرام</string>
+    <string name="bridge_get_web">وەرگرتنی پرد: ماڵپەڕ</string>
+    <string name="bridge_add">زیادکردنی پرد</string>
+    <string name="bridge_remove">لابردن</string>
+    <string name="bridge_count">پردە هەڵگیراوەکان: %1$d</string>
+    <string name="bridge_none">هێشتا هیچ پردێک هەڵنەگیراوە.</string>
+    <string name="tor_connecting_custom">پەیوەندی لە ڕێگای پردەکانی تۆ… %1$d%%</string>
+    <string name="bridge_dialog_title">زیادکردنی پرد</string>
+    <string name="bridge_dialog_steps">١) یەکێک لە دوگمەکانی «وەرگرتنی پرد» دابگرە و پردی obfs4 بخوازە (لە بۆتی تێلێگرام /obfs4 بنێرە). ٢) دێڕەکان کۆپی بکە. ٣) بگەڕێوە ئێرە و بیانلکێنە. ئەپەکە کاتێک جێیدەهێڵیت قفڵ دەبێت؛ ئەمە ئاساییە.</string>
+    <string name="bridge_paste">لکاندن</string>
+    <string name="bridge_save">هەڵگرتن</string>
+    <string name="bridge_err_empty">هیچ شتێک نییە بۆ هەڵگرتن. لانیکەم یەک پرد بلکێنە.</string>
+    <string name="bridge_err_too_many">دێڕەکان زۆرن (زۆرینە ٢٠).</string>
+    <string name="bridge_err_unsupported">دێڕی %1$d: ئەم جۆرە پردە پشتگیری ناکرێت (تەنها obfs4 و پردی سادە).</string>
+    <string name="bridge_err_address">دێڕی %1$d: ناونیشانەکە دروست نییە.</string>
+    <string name="bridge_err_fingerprint">دێڕی %1$d: ئاسەواری پەنجە (fingerprint) دروست نییە.</string>
+    <string name="bridge_err_cert">دێڕی %1$d: پردی obfs4 پێویستی بە بەشی cert= هەیە.</string>
+    <string name="bridge_err_param">دێڕی %1$d: شتێکی تێدایە کە ڕێگەپێدراو نییە.</string>
+    <string name="bridge_err_long">دێڕی %1$d: زۆر درێژە یان پیتی سەیری تێدایە.</string>
+    <string name="bridge_err_storage">هەڵنەگیرا. قفڵی ئەپەکە بکەرەوە و دووبارە هەوڵبدەرەوە.</string>
 </resources>

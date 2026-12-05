@@ -103,4 +103,26 @@
     <string name="region_other">کشور دیگر</string>
     <string name="tor_connecting_snowflake">در حال اتصال از طریق Snowflake… %1$d%%</string>
     <string name="tor_connecting_obfs4">در حال اتصال از طریق obfs4… %1$d%%</string>
+    <string name="bridge_custom">پل‌های خودم</string>
+    <string name="bridge_custom_hint">از Tor پل تازه بخواه، کپی‌شان کن و اینجا بچسبان. جایی که پل‌های داخلی مسدودند، این‌ها بهتر کار می‌کنند.</string>
+    <string name="bridge_get_telegram">گرفتن پل: ربات تلگرام</string>
+    <string name="bridge_get_web">گرفتن پل: وب‌سایت</string>
+    <string name="bridge_add">افزودن پل</string>
+    <string name="bridge_remove">حذف</string>
+    <string name="bridge_count">پل‌های ذخیره‌شده: %1$d</string>
+    <string name="bridge_none">هنوز پلی ذخیره نشده.</string>
+    <string name="tor_connecting_custom">در حال اتصال از طریق پل‌های تو… %1$d%%</string>
+    <string name="bridge_dialog_title">افزودن پل</string>
+    <string name="bridge_dialog_steps">۱) یکی از دکمه‌های «گرفتن پل» را بزن و پل obfs4 بخواه (در ربات تلگرام /obfs4 را بفرست). ۲) خط‌ها را کپی کن. ۳) برگرد اینجا و بچسبان. برنامه وقتی از آن خارج می‌شوی قفل می‌شود؛ این طبیعی است.</string>
+    <string name="bridge_paste">چسباندن</string>
+    <string name="bridge_save">ذخیره</string>
+    <string name="bridge_err_empty">چیزی برای ذخیره نیست. دست‌کم یک پل بچسبان.</string>
+    <string name="bridge_err_too_many">خط‌ها خیلی زیادند (حداکثر ۲۰).</string>
+    <string name="bridge_err_unsupported">خط %1$d: این نوع پل پشتیبانی نمی‌شود (فقط obfs4 و پل ساده).</string>
+    <string name="bridge_err_address">خط %1$d: آدرس معتبر نیست.</string>
+    <string name="bridge_err_fingerprint">خط %1$d: اثر انگشت (fingerprint) معتبر نیست.</string>
+    <string name="bridge_err_cert">خط %1$d: پل obfs4 به بخش cert= نیاز دارد.</string>
+    <string name="bridge_err_param">خط %1$d: چیزی دارد که مجاز نیست.</string>
+    <string name="bridge_err_long">خط %1$d: خیلی بلند است یا نویسهٔ عجیب دارد.</string>
+    <string name="bridge_err_storage">ذخیره نشد. قفل برنامه را باز کن و دوباره امتحان کن.</string>
 </resources>

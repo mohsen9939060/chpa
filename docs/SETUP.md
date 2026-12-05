@@ -45,12 +45,12 @@ gh auth status
 
 ```bash
 rm -rf /tmp/chpa-new && mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-03c.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-03d.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short
-git commit -m "Step 03c: bridges"
+git commit -m "Step 03d: your own bridges"
 git push
 gh run watch
 ```
@@ -100,6 +100,14 @@ adb shell run-as org.pocketpad.app ls -la no_backup
 ```
 
 فایل `onion.bin` باید بایت‌های تصادفی باشد (کلید رمزشده است). بعد از «پاک کردن همه چیز» نباید وجود داشته باشد.
+
+## بررسی پل‌های ذخیره‌شده با adb (فقط نسخهٔ debug)
+
+```bash
+adb exec-out run-as org.pocketpad.app cat no_backup/bridges.bin | xxd | head
+```
+
+باید بایت‌های تصادفی باشد (رمزشده است). بعد از «پاک کردن همه چیز» نباید وجود داشته باشد.
 
 ## اگر در خطر بودی (حذف)
 

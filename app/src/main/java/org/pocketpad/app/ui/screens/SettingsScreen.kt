@@ -1,5 +1,9 @@
 package org.pocketpad.app.ui.screens
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -54,6 +59,7 @@ import org.pocketpad.app.settings.UiSettings
 import org.pocketpad.app.stealth.AppDisguise
 import org.pocketpad.app.tor.BridgeMode
 import org.pocketpad.app.tor.BridgeRegion
+import org.pocketpad.app.tor.BridgeSaveResult
 import org.pocketpad.app.tor.BridgeStage
 import org.pocketpad.app.tor.BridgeUi
 import org.pocketpad.app.tor.TorPhase
@@ -79,10 +85,14 @@ fun SettingsScreen(
     onTorToggle: () -> Unit,
     onBridgeMode: (BridgeMode) -> Unit,
     onBridgeRegion: (BridgeRegion) -> Unit,
+    onSaveBridges: (String, (BridgeSaveResult) -> Unit) -> Unit,
+    onRemoveBridges: () -> Unit,
     onOnionToggle: () -> Unit,
     onOnionTest: () -> Unit,
 ) {
     var confirmPanic by remember { mutableStateOf(false) }
+    var showBridgeEditor by remember { mutableStateOf(false) }
+    val context = LocalContext.current
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -123,6 +133,7 @@ fun SettingsScreen(
                         when (tor.stage) {
                             BridgeStage.DIRECT -> R.string.tor_connecting
                             BridgeStage.SNOWFLAKE -> R.string.tor_connecting_snowflake
+                            BridgeStage.CUSTOM -> R.string.tor_connecting_custom
                             BridgeStage.OBFS4 -> R.string.tor_connecting_obfs4
                         },
                         tor.percent,
@@ -169,10 +180,33 @@ fun SettingsScreen(
             OptionRow(stringResource(R.string.bridge_direct), bridge.mode == BridgeMode.DIRECT) { onBridgeMode(BridgeMode.DIRECT) }
             OptionRow(stringResource(R.string.bridge_snowflake), bridge.mode == BridgeMode.SNOWFLAKE) { onBridgeMode(BridgeMode.SNOWFLAKE) }
             OptionRow(stringResource(R.string.bridge_obfs4), bridge.mode == BridgeMode.OBFS4) { onBridgeMode(BridgeMode.OBFS4) }
+            OptionRow(stringResource(R.string.bridge_custom), bridge.mode == BridgeMode.CUSTOM) { onBridgeMode(BridgeMode.CUSTOM) }
             Spacer(Modifier.height(8.dp))
             Text(text = stringResource(R.string.settings_bridge_region), style = MaterialTheme.typography.titleMedium)
             OptionRow(stringResource(R.string.region_iran), bridge.region == BridgeRegion.IRAN) { onBridgeRegion(BridgeRegion.IRAN) }
             OptionRow(stringResource(R.string.region_other), bridge.region == BridgeRegion.OTHER) { onBridgeRegion(BridgeRegion.OTHER) }
+            Spacer(Modifier.height(16.dp))
+            Text(text = stringResource(R.string.bridge_custom), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.bridge_custom_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = if (bridge.customCount > 0) stringResource(R.string.bridge_count, bridge.customCount) else stringResource(R.string.bridge_none),
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (bridge.mode == BridgeMode.CUSTOM && bridge.customCount == 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = { openLink(context, TELEGRAM_BOT_URL) }) { Text(stringResource(R.string.bridge_get_telegram)) }
+            OutlinedButton(onClick = { openLink(context, BRIDGES_WEB_URL) }) { Text(stringResource(R.string.bridge_get_web)) }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Button(onClick = { showBridgeEditor = true }) { Text(stringResource(R.string.bridge_add)) }
+                if (bridge.customCount > 0) {
+                    TextButton(onClick = onRemoveBridges) { Text(stringResource(R.string.bridge_remove)) }
+                }
+            }
         }
 
         SettingsCard(R.string.settings_onion, hint = R.string.settings_onion_hint) {
@@ -306,6 +340,9 @@ fun SettingsScreen(
             )
         }
     }
+    if (showBridgeEditor) {
+        BridgeEditorDialog(onSave = onSaveBridges, onDismiss = { showBridgeEditor = false })
+    }
     if (confirmPanic) {
         PanicDialog(
             onConfirm = {
@@ -355,5 +392,18 @@ private fun OptionRow(label: String, selected: Boolean, onClick: () -> Unit) {
         RadioButton(selected = selected, onClick = null)
         Spacer(Modifier.width(8.dp))
         Text(text = label, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+/** Official Tor Project places to ask for bridges (checked on support.torproject.org). */
+private const val TELEGRAM_BOT_URL = "https://t.me/GetBridgesBot"
+private const val BRIDGES_WEB_URL = "https://bridges.torproject.org/"
+
+/** Opens [url] in the app that handles it (Telegram or a browser). Does nothing if there is none. */
+private fun openLink(context: Context, url: String) {
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (e: ActivityNotFoundException) {
+        // No app can open the link.
     }
 }

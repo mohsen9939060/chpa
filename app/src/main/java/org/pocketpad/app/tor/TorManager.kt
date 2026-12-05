@@ -28,8 +28,9 @@ import org.pocketpad.app.settings.AppSettings
  * the app's no-backup folder, so a panic wipe removes it too. All start and stop work runs on one
  * background thread because the wrapper must not start and stop at the same time.
  *
- * Bridges: the wrapper ships bridge lists per country. Depending on the user's choice Tor connects
- * directly, through Snowflake or through obfs4. In automatic mode a monitor moves on to the next way
+ * Bridges: the wrapper ships bridge lists per country, and the user can save bridges of their own.
+ * Depending on the user's choice Tor connects directly, through Snowflake, through the user's bridges
+ * or through the built-in obfs4 bridges. In automatic mode a monitor moves on to the next way
  * when the connection does not finish in time (see [BridgePlanner]).
  */
 class TorManager private constructor(context: Context) {
@@ -42,6 +43,7 @@ class TorManager private constructor(context: Context) {
     private val eventExecutor: Executor = ContextCompat.getMainExecutor(app)
     private val wakeLockManager = AndroidWakeLockManagerFactory.createAndroidWakeLockManager(app)
     private val circumvention = CircumventionProviderFactory.createCircumventionProvider()
+    private val customBridges = CustomBridgeStore(app)
 
     private val _state = MutableStateFlow(TorUi())
     val state: StateFlow<TorUi> = _state.asStateFlow()
@@ -177,6 +179,11 @@ class TorManager private constructor(context: Context) {
             BridgeStage.SNOWFLAKE -> tor.enableBridges(
                 circumvention.getBridges(CircumventionProvider.BridgeType.SNOWFLAKE, region.countryCode),
             )
+            BridgeStage.CUSTOM -> {
+                val lines = customBridges.readLines()
+                if (lines.isNullOrEmpty()) throw IllegalStateException("No bridges of your own are saved")
+                tor.enableBridges(lines)
+            }
             BridgeStage.OBFS4 -> {
                 val type = if (region == BridgeRegion.IRAN) {
                     CircumventionProvider.BridgeType.NON_DEFAULT_OBFS4
@@ -209,7 +216,7 @@ class TorManager private constructor(context: Context) {
             return
         }
         val seconds = (SystemClock.elapsedRealtime() - stageSinceMs) / 1000L
-        val next = BridgePlanner.nextStage(mode, stage, seconds) ?: return
+        val next = BridgePlanner.nextStage(mode, stage, seconds, customBridges.exists()) ?: return
         try {
             applyStage(tor, next, region)
             stage = next

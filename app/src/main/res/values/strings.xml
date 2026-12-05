@@ -103,4 +103,26 @@
     <string name="region_other">Another country</string>
     <string name="tor_connecting_snowflake">Connecting through Snowflake… %1$d%%</string>
     <string name="tor_connecting_obfs4">Connecting through obfs4… %1$d%%</string>
+    <string name="bridge_custom">My own bridges</string>
+    <string name="bridge_custom_hint">Ask Tor for fresh bridges, copy them and paste them here. They work best where the built-in bridges are blocked.</string>
+    <string name="bridge_get_telegram">Get bridges: Telegram bot</string>
+    <string name="bridge_get_web">Get bridges: website</string>
+    <string name="bridge_add">Add bridges</string>
+    <string name="bridge_remove">Remove</string>
+    <string name="bridge_count">Saved bridges: %1$d</string>
+    <string name="bridge_none">No bridges saved yet.</string>
+    <string name="tor_connecting_custom">Connecting through your bridges… %1$d%%</string>
+    <string name="bridge_dialog_title">Add bridges</string>
+    <string name="bridge_dialog_steps">1) Press a Get bridges button and ask for obfs4 bridges (in the Telegram bot send /obfs4). 2) Copy the lines. 3) Come back here and paste them. The app locks while you are away; that is normal.</string>
+    <string name="bridge_paste">Paste</string>
+    <string name="bridge_save">Save</string>
+    <string name="bridge_err_empty">Nothing to save. Paste at least one bridge.</string>
+    <string name="bridge_err_too_many">Too many lines (at most 20).</string>
+    <string name="bridge_err_unsupported">Line %1$d: this type of bridge is not supported (only obfs4 and plain bridges).</string>
+    <string name="bridge_err_address">Line %1$d: the address is not valid.</string>
+    <string name="bridge_err_fingerprint">Line %1$d: the fingerprint is not valid.</string>
+    <string name="bridge_err_cert">Line %1$d: an obfs4 bridge needs a cert= part.</string>
+    <string name="bridge_err_param">Line %1$d: contains something that is not allowed.</string>
+    <string name="bridge_err_long">Line %1$d: the line is too long or has strange characters.</string>
+    <string name="bridge_err_storage">Could not save. Unlock the app and try again.</string>
 </resources>

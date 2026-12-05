@@ -154,3 +154,18 @@ dataKey       random 32 bytes, stored encrypted with kek (AES-256-GCM); protects
   keeping the library (and so the lists) up to date, a test in a really blocking network.
 - 41 pure unit tests pass locally.
 
+## Step 3d notes (D22)
+
+- **D22 Own bridges.** The user can paste bridge lines (from `https://t.me/GetBridgesBot` with `/obfs4`, or
+  `https://bridges.torproject.org/`; both are official Tor Project channels checked on support.torproject.org). `BridgeLineParser`
+  (pure, 13 unit tests) accepts only `[Bridge] [obfs4] IP:PORT [FINGERPRINT] [cert= iat-mode=]` or a plain `IP:PORT FINGERPRINT`,
+  with ASCII only and at most 20 lines. Reason: the lines are passed to Tor's control port with `enableBridges`, so injection must be impossible.
+- **Storage**: `AES-GCM(HKDF(dataKey, "chpa/bridges/v1"))` in `noBackupFilesDir/bridges.bin`, removed by panic wipe. Saving needs the
+  app to be unlocked. After a successful save the clipboard is cleared.
+- **Planner**: `BridgeMode.CUSTOM` uses only the user's bridges. In Automatic mode the order is direct (45 s), Snowflake (120 s), the
+  user's bridges (90 s, only if saved), built-in obfs4. The built-in obfs4 list is last because Tor's documentation says it is widely
+  known and often blocked, and it failed in the first test.
+- **Not supported**: WebTunnel (the library lists only obfs4, meek_lite and snowflake as client transports); the app reports it.
+  Supporting it would need the separate `webtunnel` client binary.
+- 54 pure unit tests pass locally.
+

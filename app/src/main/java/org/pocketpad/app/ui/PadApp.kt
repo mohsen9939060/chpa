@@ -186,6 +186,8 @@ private fun PadScaffold(
                     onTorToggle = torViewModel::toggle,
                     onBridgeMode = torViewModel::setBridgeMode,
                     onBridgeRegion = torViewModel::setBridgeRegion,
+                    onSaveBridges = torViewModel::saveBridges,
+                    onRemoveBridges = torViewModel::removeBridges,
                     onOnionToggle = onionViewModel::toggle,
                     onOnionTest = onionViewModel::selfTest,
                 )

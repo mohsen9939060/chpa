@@ -1,5 +1,12 @@
 # Changelog
 
+## Step 03d - Your own bridges
+- New connection method "My own bridges": paste obfs4 or plain bridge lines, checked strictly and stored encrypted.
+- Buttons that open the official Tor bridge sources (Telegram bot @GetBridgesBot and bridges.torproject.org).
+- Automatic mode now tries the user's bridges after Snowflake and before the built-in obfs4 list.
+- Clear message for unsupported lines (WebTunnel); clipboard cleared after saving.
+- 13 new unit tests (54 pure tests pass locally). Built-in obfs4 failing in the first test is documented.
+
 ## Step 03c - Bridges
 - Connection method: Automatic, Direct, Snowflake or obfs4, and a region (Iran or another country) for the built-in bridge lists.
 - Automatic mode tries direct (45 s), then Snowflake (up to 120 s), then obfs4; progress text names the bridge in use.
