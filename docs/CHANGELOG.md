@@ -1,5 +1,11 @@
 # Changelog
 
+## Step 04a - Noise core (no visible change)
+- Protocol decision: Noise XX over Tor instead of libsignal (evidence in `docs/ARCHITECTURE.md`, D23).
+- Noise engine for the 15 basic patterns with AES-256-GCM, X25519 (Tink) and SHA-256, with length-prefix framing.
+- All 15 official test vectors pass, plus tests for tampering, replay, reordering, wrong order, small-order keys and size limits.
+- 65 pure unit tests pass locally. Nothing in the user interface changes yet.
+
 ## Step 03d - Your own bridges
 - New connection method "My own bridges": paste obfs4 or plain bridge lines, checked strictly and stored encrypted.
 - Buttons that open the official Tor bridge sources (Telegram bot @GetBridgesBot and bridges.torproject.org).

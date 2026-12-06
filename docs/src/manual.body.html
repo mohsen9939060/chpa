@@ -254,7 +254,7 @@ git config --global init.defaultBranch main</code></pre></div>
     <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
     <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
     <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
-unzip -q ~/Downloads/chpa-step-03d.zip -d "$(dirname "$CHPA")"</code></pre></div>
+unzip -q ~/Downloads/chpa-step-04a.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
@@ -288,12 +288,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-03d.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-04a.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 03d: your own bridges"
+git commit -m "Step 04a: Noise core"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -766,6 +766,46 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
 </div>
 </section>
 
+<!-- ================= Noise core (Step 4a) ================= -->
+<section id="noise" data-title-en="Step 4a: Noise core" data-title-fa="مرحلهٔ ۴a: هستهٔ Noise" data-title-ckb="قۆناغی ٤a: ناوکی Noise"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="noise protocol xx handshake forward secrecy chat encryption libsignal vectors aesgcm x25519">
+<h2 data-l="en">Step 4a: Noise core</h2><h2 data-l="fa">مرحلهٔ ۴a: هستهٔ Noise</h2><h2 data-l="ckb">قۆناغی ٤a: ناوکی Noise</h2>
+<p class="lead" data-l="en">This is the encryption engine for chats. You see nothing new on the phone yet: contacts and messages use it in the next steps.</p>
+<p class="lead" data-l="fa">این موتور رمزنگاری گفتگوهاست. هنوز چیز تازه‌ای روی گوشی نمی‌بینی: مخاطبین و پیام‌ها در مرحله‌های بعد از آن استفاده می‌کنند.</p>
+<p class="lead" data-l="ckb">ئەمە بزوێنەری نهێنیکردنی گفتوگۆکانە. هێشتا هیچ شتێکی نوێ لەسەر مۆبایل نابینیت: پەیوەندیکەران و پەیامەکان لە قۆناغەکانی دواتر بەکاری دەهێنن.</p>
+<ul data-l="en">
+  <li><b>Decision:</b> chats use the Noise protocol (pattern XX, X25519, AES-256-GCM, SHA-256) over Tor, not libsignal. libsignal is stronger on paper, but its own README says use outside Signal is unsupported and its API changes without notice; its builds also live outside Maven Central and it would force us to drop the Ed25519 identity.</li>
+  <li><b>What it gives:</b> both sides prove their key (mutual authentication) and every connection gets fresh temporary keys, so recording today's traffic does not help someone who later steals a long-term key (forward secrecy per connection).</li>
+  <li><b>What it does not give:</b> the Double Ratchet's "healing after a break-in" and per-message key deletion. Messages are delivered directly while both phones are online; otherwise they wait in the outbox.</li>
+  <li><b>How it was checked:</b> the code follows the Noise specification and passes all 15 official test vectors of the basic patterns (cacophony), plus tests for tampering, replay, reordering, wrong order, small-order keys and size limits.</li>
+  <li><b>AES-GCM, not ChaCha20:</b> ChaCha20-Poly1305 with an explicit counter nonce is not available through the system on Android 8 and 9, and Tink adds its own random nonce. AES-GCM works everywhere.</li>
+</ul>
+<ul data-l="fa">
+  <li><b>تصمیم:</b> گفتگوها از پروتکل Noise (الگوی XX، X25519، AES-256-GCM، SHA-256) روی Tor استفاده می‌کنند، نه libsignal. libsignal روی کاغذ قوی‌تر است، ولی خود README آن می‌گوید استفاده بیرون از Signal پشتیبانی نمی‌شود و APIاش بدون خبر عوض می‌شود؛ ساخت‌هایش هم بیرون از Maven Central است و ما را مجبور می‌کرد هویت Ed25519 را کنار بگذاریم.</li>
+  <li><b>چه می‌دهد:</b> هر دو طرف کلیدشان را اثبات می‌کنند (احراز هویت دوطرفه) و هر اتصال کلیدهای موقت تازه دارد، پس ضبط ترافیک امروز به کسی که بعداً کلید بلندمدت را بدزدد کمکی نمی‌کند (forward secrecy در سطح هر اتصال).</li>
+  <li><b>چه نمی‌دهد:</b> «ترمیم بعد از نفوذ» و پاک شدن کلید هر پیام که Double Ratchet دارد. پیام‌ها مستقیم و وقتی هر دو گوشی آنلاین‌اند تحویل می‌شوند؛ وگرنه در صف ارسال می‌مانند.</li>
+  <li><b>چطور بررسی شد:</b> کد از مشخصات Noise پیروی می‌کند و هر ۱۵ بردار تست رسمی الگوهای پایه (cacophony) را پاس می‌کند، به‌علاوهٔ تست‌های دست‌کاری، تکرار پیام، جابه‌جایی ترتیب، ترتیب غلط، کلید مرتبهٔ کوچک و حد اندازه.</li>
+  <li><b>AES-GCM، نه ChaCha20:</b> ChaCha20-Poly1305 با nonce شمارنده‌ای صریح در اندروید ۸ و ۹ از طریق سیستم در دسترس نیست و Tink هم nonce تصادفی خودش را می‌گذارد. AES-GCM همه‌جا کار می‌کند.</li>
+</ul>
+<ul data-l="ckb">
+  <li><b>بڕیار:</b> گفتوگۆکان پرۆتۆکۆلی Noise (شێوازی XX، X25519، AES-256-GCM، SHA-256) لەسەر Tor بەکاردەهێنن، نەک libsignal. libsignal لەسەر کاغەز بەهێزترە، بەڵام README ی خۆی دەڵێت بەکارهێنان لە دەرەوەی Signal پشتگیری ناکرێت و APIـەکەی بێ ئاگادارکردنەوە دەگۆڕێت؛ بیلدەکانی لە دەرەوەی Maven Centralن و ناچاری دەکردین ناسنامەی Ed25519 فەرامۆش بکەین.</li>
+  <li><b>چی دەدات:</b> هەردوو لا کلیلەکەیان سەلمێنراو دەکەن (ناسینەوەی دووالایەنە) و هەر پەیوەندییەک کلیلی کاتیی نوێی هەیە، بۆیە تۆمارکردنی هاتوچۆی ئەمڕۆ یارمەتی کەسێک نادات کە دواتر کلیلی درێژخایەن بدزێت (forward secrecy لە ئاستی هەر پەیوەندییەک).</li>
+  <li><b>چی نادات:</b> «چاکبوونەوە دوای دەستدرێژی» و سڕینەوەی کلیلی هەر پەیامێک کە Double Ratchet هەیەتی. پەیامەکان ڕاستەوخۆ و کاتێک هەردوو مۆبایل ئۆنلاینن دەگەیەنرێن؛ ئەگینا لە ڕیزی ناردن دەمێننەوە.</li>
+  <li><b>چۆن پشکنرا:</b> کۆدەکە لە دیاریکراوەکانی Noise پەیڕەو دەکات و هەر ١٥ بەردی تێستی فەرمیی شێوازە بنەڕەتییەکان (cacophony) تێدەپەڕێنێت، لەگەڵ تێستی دەستکاری، دووبارەکردنەوە، گۆڕینی ڕیز، ڕیزی هەڵە، کلیلی ڕیزی بچووک و سنووری قەبارە.</li>
+  <li><b>AES-GCM، نەک ChaCha20:</b> ChaCha20-Poly1305 بە nonceی ژمێرەری ڕوون لە ئەندرۆیدی ٨ و ٩ لە ڕێگای سیستەمەوە بەردەست نییە و Tink یش nonceی هەڕەمەکی خۆی دادەنێت. AES-GCM لە هەموو شوێنێک کار دەکات.</li>
+</ul>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en"><b>Honest limit:</b> I implemented Noise myself from the specification. It is the standard protocol and it passes the official vectors, but it has not been audited by outsiders. The project rule stands: use Briar and Signal first if your life is at risk.</p>
+  <p data-l="fa"><b>محدودیت صادقانه:</b> Noise را خودم از روی مشخصات پیاده کرده‌ام. پروتکل استاندارد است و بردارهای رسمی را پاس می‌کند، ولی توسط افراد بیرونی audit نشده. قانون پروژه پابرجاست: اگر جانت در خطر است اول Briar و Signal.</p>
+  <p data-l="ckb"><b>سنووری ڕاستگۆیانە:</b> Noiseم خۆم لە دیاریکراوەکانەوە جێبەجێ کردووە. پرۆتۆکۆلی ستانداردە و بەردە فەرمییەکان تێدەپەڕێنێت، بەڵام لەلایەن کەسانی دەرەکییەوە audit نەکراوە. یاسای پرۆژەکە بەردەوامە: ئەگەر گیانت لە مەترسیدایە سەرەتا Briar و Signal.</p>
+</div></div>
+<div class="cl" data-cl="step4a">
+  <div class="cl-head"><b data-l="en">Step 4a checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۴a</b><b data-l="ckb">پشکنینەکانی قۆناغی ٤a</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="n1"><span><span data-l="en">The build is green. The unit-test step must be green too: it runs the 15 official Noise vectors (65 pure tests in total).</span><span data-l="fa">ساخت سبز است. مرحلهٔ unit test هم باید سبز باشد: ۱۵ بردار رسمی Noise را اجرا می‌کند (در کل ۶۵ تست).</span><span data-l="ckb">دروستکردن سەوزە. هەنگاوی unit test یش دەبێت سەوز بێت: ١٥ بەردی فەرمی Noise کار پێ دەکات (لە کۆی گشتی ٦٥ تێست).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="n2"><span><span data-l="en">The app looks and works exactly as before (this step adds no screen).</span><span data-l="fa">برنامه دقیقاً مثل قبل به نظر می‌رسد و کار می‌کند (این مرحله هیچ صفحه‌ای اضافه نمی‌کند).</span><span data-l="ckb">ئەپەکە دەقاودەق وەک پێشوو دەبینرێت و کار دەکات (ئەم قۆناغە هیچ شاشەیەک زیاد ناکات).</span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -801,7 +841,8 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>While the app is unlocked the keys are in memory, so a rooted or compromised phone can read them. The existence and size of the encrypted database file are still visible. The identity has no backup.</li>
     <li>Emergency PIN and wipe: an empty app may not convince an informed adversary, copies made before the wipe are not affected, and erasing relies on the Android Keystore really deleting the key.</li>
     <li>Tor: with Direct (and in Automatic's first 45 seconds) your network operator can see that this phone uses Tor. Bridges help but are not magic: the built-in lists can be blocked, and Snowflake and obfs4 are untested in a really blocking network. Tor's local ports could be used by another app on the phone.</li>
-    <li>Your onion address: anyone who knows it can connect and see that you are online; the real protocol will require a proof of identity (step 4). The address is not yet signed by your identity.</li>
+    <li>Your onion address: anyone who knows it can connect and see that you are online; the real protocol will require a proof of identity (step 4c). The address is not yet signed by your identity.</li>
+    <li>Chat encryption (Noise) is implemented by me from the specification and passes the official vectors, but has not been audited. It gives forward secrecy per connection, not the Double Ratchet's healing after a break-in.</li>
   </ul>
   <ul data-l="fa">
     <li>حساب واقعی تو به پروژه وصل است. GitHub و Actions متعلق به مایکروسافت‌اند؛ کد و لاگ ساخت را می‌بینند و می‌توانند به درخواست‌های قانونی پاسخ دهند.</li>
@@ -814,7 +855,8 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>تا وقتی برنامه باز است کلیدها در حافظه‌اند، پس گوشی روت‌شده یا آلوده می‌تواند آن‌ها را بخواند. وجود و اندازهٔ فایل دیتابیس رمزشده هنوز دیده می‌شود. شناسه پشتیبان ندارد.</li>
     <li>رمز اضطراری و پاک‌سازی: برنامهٔ خالی ممکن است حریف مطلع را قانع نکند، کپی‌هایی که قبل از پاک‌سازی گرفته شده تغییر نمی‌کنند، و پاک شدن به این وابسته است که Android Keystore واقعاً کلید را حذف کند.</li>
     <li>Tor: با «مستقیم» (و در ۴۵ ثانیهٔ اول حالت «خودکار») اپراتور شبکه می‌تواند ببیند این گوشی از Tor استفاده می‌کند. پل‌ها کمک می‌کنند ولی جادو نیستند: فهرست‌های داخلی ممکن است مسدود شوند، و Snowflake و obfs4 در یک شبکهٔ واقعاً مسدودکننده تست نشده‌اند. پورت‌های محلی Tor را برنامهٔ دیگری روی گوشی می‌تواند استفاده کند.</li>
-    <li>آدرس onion تو: هر کس آن را بداند می‌تواند وصل شود و ببیند آنلاین هستی؛ پروتکل واقعی اثبات هویت می‌خواهد (مرحلهٔ ۴). آدرس هنوز با هویتت امضا نشده.</li>
+    <li>آدرس onion تو: هر کس آن را بداند می‌تواند وصل شود و ببیند آنلاین هستی؛ پروتکل واقعی اثبات هویت می‌خواهد (مرحلهٔ ۴c). آدرس هنوز با هویتت امضا نشده.</li>
+    <li>رمزنگاری گفتگو (Noise) را خودم از روی مشخصات پیاده کرده‌ام و بردارهای رسمی را پاس می‌کند، ولی audit نشده. forward secrecy در سطح هر اتصال می‌دهد، نه «ترمیم بعد از نفوذ» Double Ratchet.</li>
   </ul>
   <ul data-l="ckb">
     <li>ئەکاونتی ڕاستەقینەی تۆ بە پرۆژەکەوە بەستراوە. GitHub و Actions هی مایکرۆسۆفتن؛ کۆد و لۆگی دروستکردن دەبینن و دەتوانن وەڵامی داواکاری یاسایی بدەنەوە.</li>
@@ -827,7 +869,8 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>تا ئەپەکە کراوەیە کلیلەکان لە بیرگەدان، بۆیە مۆبایلی root کراو یان تێکچوو دەتوانێت بیانخوێنێتەوە. بوون و قەبارەی فایلی داتابەیسی نهێنیکراو هێشتا دەبینرێت. ناسنامەکە باکئەپی نییە.</li>
     <li>PINی بەپەلە و سڕینەوە: ئەپێکی بەتاڵ ڕەنگە دوژمنێکی ئاگادار قایل نەکات، ئەو کۆپیانەی پێش سڕینەوە گیراون ناگۆڕێن، و سڕینەوە پشت دەبەستێت بەوەی Android Keystore بەڕاستی کلیلەکە بسڕێتەوە.</li>
     <li>Tor: بە «ڕاستەوخۆ» (و لە ٤٥ چرکەی یەکەمی «خۆکار») ئۆپەراتۆری تۆڕ دەتوانێت ببینێت ئەم مۆبایلە Tor بەکاردەهێنێت. پردەکان یارمەتی دەدەن بەڵام سیحر نین: لیستە ناوخۆییەکان دەکرێت بلۆک بکرێن، و Snowflake و obfs4 لە تۆڕێکی بەڕاستی بلۆککەر تاقی نەکراونەتەوە. پۆرتە ناوخۆییەکانی Tor ئەپێکی تر لەسەر مۆبایل دەتوانێت بەکاری بهێنێت.</li>
-    <li>ناونیشانی onionی تۆ: هەر کەسێک بیزانێت دەتوانێت پەیوەندی بکات و ببینێت ئۆنلاینیت؛ پرۆتۆکۆلی ڕاستەقینە بەڵگەی ناسنامە دەخوازێت (قۆناغی ٤). ناونیشانەکە هێشتا بە ناسنامەکەت واژۆ نەکراوە.</li>
+    <li>ناونیشانی onionی تۆ: هەر کەسێک بیزانێت دەتوانێت پەیوەندی بکات و ببینێت ئۆنلاینیت؛ پرۆتۆکۆلی ڕاستەقینە بەڵگەی ناسنامە دەخوازێت (قۆناغی ٤c). ناونیشانەکە هێشتا بە ناسنامەکەت واژۆ نەکراوە.</li>
+    <li>نهێنیکردنی گفتوگۆ (Noise) من خۆم لە دیاریکراوەکانەوە جێبەجێم کردووە و بەردە فەرمییەکان تێدەپەڕێنێت، بەڵام audit نەکراوە. forward secrecy لە ئاستی هەر پەیوەندییەک دەدات، نەک «چاکبوونەوە دوای دەستدرێژی»ی Double Ratchet.</li>
   </ul>
 </div></div>
 <footer class="end">

@@ -15,6 +15,7 @@ from memory and must be confirmed before any public release.
 | AndroidX (Room, Compose, Navigation, Lifecycle...) | app framework | Apache-2.0 | check |
 | Kotlin standard library | language runtime | Apache-2.0 | check |
 | Vazirmatn font (subset) | typeface in app and docs | SIL Open Font License 1.1 | check (see `tools/assets/FONT_NOTICE.md`) |
+| Noise test vectors (cacophony) | test data only, in `app/src/test/resources` | check (public test data; confirm the license) | check |
 | JUnit 4 | tests only, not shipped | EPL-1.0 | check |
 
 ## Why AGPL-3.0-or-later

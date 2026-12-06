@@ -13,7 +13,7 @@ fewer plugins and annotation processors mean fewer opaque build failures.
 | D3 | Local DB: Room + SQLCipher; its key is the vault `dataKey` (see D13) | Encrypted at rest | Done in 2b: `net.zetetic:sqlcipher-android` with Room 2.x `SupportOpenHelperFactory` (documented integration), KSP |
 | D4 | Identity: Ed25519 keypair generated on device, via Google Tink (`tink-android`, raw 32-byte keys, subtle API) | No accounts; Tink is reviewed and avoids native code | Done in 2b; checked against RFC 8032 test vector 1 in CI |
 | D5 | Transport: Tor v3 through Briar's `onionwrapper` 0.1.7 with `tor-android` 0.4.9.15 and `lyrebird-android` 0.6.2 (obfs4, meek_lite, snowflake) | The wrapper already manages the Tor process, hidden services and bridges and is used in production by Briar; the version set is copied from Briar's build | Done in 3a. WebTunnel is not listed by the wrapper (unverified). onionwrapper is GPL-3.0-or-later |
-| D6 | 1:1 crypto: an established Double Ratchet implementation (candidate: libsignal) or Noise from a reviewed library | Do not invent crypto | **Open**: libsignal is AGPL; confirm license fit, availability and size in Step 4 |
+| D6 | 1:1 crypto: **Noise XX** (`Noise_XX_25519_AESGCM_SHA256`) over Tor, implemented from the specification and verified with the official vectors; libsignal rejected (see D23) | Decided in step 4 | Done in 4a; the identity binding comes in 4c |
 | D7 | Cells (<= ~20 members): pairwise fan-out over the 1:1 ratchets, not a shared group key | Simpler, per-message forward secrecy, fewer new primitives. Cost: up to 20 sends | Revisit if delivery is too slow |
 | D8 | Board: signed events (`id, author, type, payload, timestamp, signature`), gossip sync by exchanging ID sets and fetching missing events | Works offline, no server | Event format fixed in Step 7 |
 | D9 | Release signing: decision deferred to Step 8 | Key in GitHub Secrets = trust in GitHub; local signing = more manual work | Compare both in Step 8 |
@@ -168,4 +168,26 @@ dataKey       random 32 bytes, stored encrypted with kek (AES-256-GCM); protects
 - **Not supported**: WebTunnel (the library lists only obfs4, meek_lite and snowflake as client transports); the app reports it.
   Supporting it would need the separate `webtunnel` client binary.
 - 54 pure unit tests pass locally.
+
+## Step 4: contacts and chat, plan and Step 4a notes (D23)
+
+Step 4 is split: **4a** Noise core (done), **4b** contact model and the first real database migration, **4c** invite and handshake
+over Tor (replaces the PING listener), **4d** QR code (show and scan).
+
+- **D23 Noise instead of libsignal.** Evidence checked in the official repositories: libsignal's README says use outside Signal is
+  unsupported and APIs change without notice (v0.109.1); current builds are published to Signal's own Maven repository, not Maven
+  Central; its identity keys are Curve25519, so the Ed25519 identity would have to go. Noise XX fits our model: both phones are
+  onion services, delivery is direct, offline delivery is an outbox retry, so each connection gets a fresh handshake (forward secrecy
+  per connection). Not given: post-compromise healing and per-message key deletion; a Double Ratchet could be layered later.
+- **Suite**: `Noise_XX_25519_AESGCM_SHA256`. AES-GCM because ChaCha20-Poly1305 with an explicit counter nonce is not available
+  through the system on Android 8 and 9 (minSdk 26) and Tink's ChaCha20-Poly1305 adds its own random nonce. X25519 comes from Tink
+  (`com.google.crypto.tink.subtle.X25519`, whose API was read in Tink's source); AES-GCM, SHA-256 and HMAC from the Java provider.
+- **Engine**: `HandshakeState` interprets the 15 basic patterns (N K X NN KN NK KK NX KX XN IN XK IK XX IX) without PSK; the app uses
+  XX. All 15 pass the official vectors (cacophony). Extra tests: tampering, wrong prologue, wrong order, replay and reorder, small-order
+  public key, size limits, length-prefix framing (2 bytes, max 65535).
+- **Planned identity binding (4c)**: the XX payloads carry a statement signed by the Ed25519 identity over the Noise static key and
+  the onion address, so a contact can check that the key and the address really belong to the identity from the invite.
+- **Planned invite (4c/4d)**: one-time secret plus the identity key and onion address, shown in person (QR in 4d). The listener accepts
+  only an invite proof or a known contact, which also ends the "anyone can see you are online" leak of step 3b.
+- 65 pure unit tests pass locally.
 
