@@ -125,4 +125,9 @@
     <string name="bridge_err_param">خط %1$d: چیزی دارد که مجاز نیست.</string>
     <string name="bridge_err_long">خط %1$d: خیلی بلند است یا نویسهٔ عجیب دارد.</string>
     <string name="bridge_err_storage">ذخیره نشد. قفل برنامه را باز کن و دوباره امتحان کن.</string>
+    <string name="contacts_error">مخاطبین بارگذاری نشدند. برنامه را قفل و دوباره باز کن تا دوباره امتحان شود.</string>
+    <string name="contacts_loading">در حال بارگذاری…</string>
+    <string name="trust_unverified">هنوز حضوری مقایسه نشده</string>
+    <string name="trust_verified">حضوری مقایسه شده</string>
+    <string name="trust_changed">کلید عوض شده: به این مخاطب اعتماد نکن</string>
 </resources>

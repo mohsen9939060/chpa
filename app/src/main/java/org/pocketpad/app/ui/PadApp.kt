@@ -26,6 +26,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import org.pocketpad.app.R
+import org.pocketpad.app.contacts.ContactsUi
+import org.pocketpad.app.contacts.ContactsViewModel
 import org.pocketpad.app.identity.IdentityUi
 import org.pocketpad.app.identity.IdentityViewModel
 import org.pocketpad.app.security.DuressUi
@@ -39,6 +41,7 @@ import org.pocketpad.app.onion.OnionViewModel
 import org.pocketpad.app.tor.BridgeUi
 import org.pocketpad.app.tor.TorUi
 import org.pocketpad.app.tor.TorViewModel
+import org.pocketpad.app.ui.screens.ContactsScreen
 import org.pocketpad.app.ui.screens.DuressSetupScreen
 import org.pocketpad.app.ui.screens.LockScreen
 import org.pocketpad.app.ui.screens.PlaceholderScreen
@@ -61,6 +64,7 @@ fun PadApp(
     duressViewModel: DuressViewModel,
     torViewModel: TorViewModel,
     onionViewModel: OnionViewModel,
+    contactsViewModel: ContactsViewModel,
     onLanguageChanged: () -> Unit,
 ) {
     val ui by viewModel.state.collectAsState()
@@ -70,6 +74,7 @@ fun PadApp(
     val torUi by torViewModel.state.collectAsState()
     val bridgeUi by torViewModel.bridge.collectAsState()
     val onionUi by onionViewModel.state.collectAsState()
+    val contactsUi by contactsViewModel.state.collectAsState()
     val dark = isDarkTheme(ui.theme)
     SystemBarsEffect(dark)
     PadTheme(dark = dark, language = ui.language) {
@@ -84,7 +89,7 @@ fun PadApp(
                     onCancel = duressViewModel::cancel,
                 )
             } else {
-                PadScaffold(viewModel, lockViewModel, duressViewModel, torViewModel, onionViewModel, ui, identityUi, duressUi, torUi, bridgeUi, onionUi, onLanguageChanged)
+                PadScaffold(viewModel, lockViewModel, duressViewModel, torViewModel, onionViewModel, ui, identityUi, duressUi, torUi, bridgeUi, onionUi, contactsUi, onLanguageChanged)
             }
         } else {
             LockScreen(
@@ -128,6 +133,7 @@ private fun PadScaffold(
     tor: TorUi,
     bridge: BridgeUi,
     onion: OnionUi,
+    contacts: ContactsUi,
     onLanguageChanged: () -> Unit,
 ) {
     val nav = rememberNavController()
@@ -160,7 +166,7 @@ private fun PadScaffold(
             startDestination = HomeTab.CHATS.route,
             modifier = Modifier.padding(inner),
         ) {
-            composable(HomeTab.CHATS.route) { PlaceholderScreen(R.string.chats_title, R.string.chats_empty) }
+            composable(HomeTab.CHATS.route) { ContactsScreen(contacts) }
             composable(HomeTab.BOARD.route) { PlaceholderScreen(R.string.board_title, R.string.board_empty) }
             composable(HomeTab.SETTINGS.route) {
                 SettingsScreen(

@@ -45,12 +45,12 @@ gh auth status
 
 ```bash
 rm -rf /tmp/chpa-new && mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-04a.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-04b.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short
-git commit -m "Step 04a: Noise core"
+git commit -m "Step 04b: contacts and database upgrade"
 git push
 gh run watch
 ```
@@ -108,6 +108,14 @@ adb exec-out run-as org.pocketpad.app cat no_backup/bridges.bin | xxd | head
 ```
 
 باید بایت‌های تصادفی باشد (رمزشده است). بعد از «پاک کردن همه چیز» نباید وجود داشته باشد.
+
+## ارتقای دیتابیس (مرحلهٔ ۴b)
+
+قبل از نصب، «تنظیمات، شناسهٔ تو» را باز کن و کد را روی کاغذ بنویس. بعد از نصب با `adb install -r` و باز کردن قفل، همان کد باید دیده شود. اگر خطا دیدی:
+
+```bash
+adb logcat -d | grep -i -E "room|sqlite|migrat|pocketpad" | tail -40
+```
 
 ## اگر در خطر بودی (حذف)
 

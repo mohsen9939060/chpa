@@ -44,6 +44,8 @@ A state that controls domestic ISPs and servers. Assumed capabilities:
 | Phone seized, coerced unlock | Emergency PIN: destroys the keys and data, then opens an empty profile; panic wipe from Settings or from the PIN screen | 2c done | An informed adversary may not accept an empty app; copies made before the wipe are unaffected; erasing relies on the Keystore deleting the key |
 | Screenshots or recent-apps leak | FLAG_SECURE on the only activity | 2a done | Camera pointed at the screen |
 | App identified on the phone | Neutral name and icon (activity-alias), no permissions, backups off | 1 (done) | Package name `org.pocketpad.app` and the APK are still findable in system settings |
+| Contact impersonation or silently changed key | One identity key per contact; a different key for a known contact is marked KEY_CHANGED and never trusted automatically; short code compared in person | 4b done (policy), 4c (use) | The user must notice and act on the warning |
+| Old address brought back (replay) | Address changes are statements signed by the identity with a rising number; stale numbers are refused | 4b done (policy) | Needs the signed statement flow of 4c |
 | Stolen or forged identity | Ed25519 key pair made on the phone, private seed sealed in the encrypted database, short ID compared in person | 2b done, 4 | No backup by design; trust depends on the in-person comparison |
 | Infiltrators | Invite-only web of trust, minimal metadata | 4, 6, 7 | A trusted member can still leak |
 | Tampered APK | Signed releases, published checksum | 8 | Users must verify; no store review |

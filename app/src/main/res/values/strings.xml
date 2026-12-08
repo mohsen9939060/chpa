@@ -125,4 +125,9 @@
     <string name="bridge_err_param">Line %1$d: contains something that is not allowed.</string>
     <string name="bridge_err_long">Line %1$d: the line is too long or has strange characters.</string>
     <string name="bridge_err_storage">Could not save. Unlock the app and try again.</string>
+    <string name="contacts_error">Could not load your contacts. Lock and unlock the app to try again.</string>
+    <string name="contacts_loading">Loading…</string>
+    <string name="trust_unverified">Not compared in person yet</string>
+    <string name="trust_verified">Compared in person</string>
+    <string name="trust_changed">The key changed: do not trust this contact</string>
 </resources>

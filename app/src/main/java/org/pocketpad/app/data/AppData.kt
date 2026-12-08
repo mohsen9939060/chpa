@@ -22,6 +22,7 @@ class AppData private constructor(context: Context) {
         val factory = SupportOpenHelperFactory(passphrase)
         val db = Room.databaseBuilder(appContext, PadDatabase::class.java, DB_NAME)
             .openHelperFactory(factory)
+            .addMigrations(MIGRATION_1_2)
             .build()
         database = db
         return db

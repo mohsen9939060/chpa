@@ -1,5 +1,12 @@
 # Changelog
 
+## Step 04b - Contacts and database upgrade
+- Database version 2 with a `contact` table and a hand-written migration from version 1 (identity must survive).
+- Contact model with validation, trust levels and the rule that a changed identity key is never trusted automatically.
+- Signed, numbered address statements (new onion address without changing the identity; no replay of old ones).
+- Chats tab now lists contacts (name, short code, trust); no way to add one yet (step 4c).
+- 9 new unit tests (74 pure tests pass locally).
+
 ## Step 04a - Noise core (no visible change)
 - Protocol decision: Noise XX over Tor instead of libsignal (evidence in `docs/ARCHITECTURE.md`, D23).
 - Noise engine for the 15 basic patterns with AES-256-GCM, X25519 (Tink) and SHA-256, with length-prefix framing.

@@ -559,7 +559,7 @@ git config --global init.defaultBranch main</code></pre></div>
     <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
     <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
     <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
-unzip -q ~/Downloads/chpa-step-04a.zip -d "$(dirname "$CHPA")"</code></pre></div>
+unzip -q ~/Downloads/chpa-step-04b.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
@@ -593,12 +593,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-04a.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-04b.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 04a: Noise core"
+git commit -m "Step 04b: contacts and database upgrade"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -1111,6 +1111,51 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
 </div>
 </section>
 
+<!-- ================= Contacts and upgrade (Step 4b) ================= -->
+<section id="contacts" data-title-en="Step 4b: contacts and database upgrade" data-title-fa="مرحلهٔ ۴b: مخاطبین و ارتقای دیتابیس" data-title-ckb="قۆناغی ٤b: پەیوەندیکەران و نوێکردنەوەی داتابەیس"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="contact contacts migration database upgrade key change address version trust">
+<h2 data-l="en">Step 4b: contacts and database upgrade</h2><h2 data-l="fa">مرحلهٔ ۴b: مخاطبین و ارتقای دیتابیس</h2><h2 data-l="ckb">قۆناغی ٤b: پەیوەندیکەران و نوێکردنەوەی داتابەیس</h2>
+<p class="lead" data-l="en">The database learns to store contacts. This is the first change to the database's structure, so it is also the first real test of upgrading it without losing your ID. You still cannot add a contact; that comes with the invite in step 4c.</p>
+<p class="lead" data-l="fa">دیتابیس یاد می‌گیرد مخاطبین را نگه دارد. این اولین تغییر در ساختار دیتابیس است، پس اولین آزمون واقعی ارتقای آن بدون از دست دادن شناسه‌ات هم هست. هنوز نمی‌توانی مخاطب اضافه کنی؛ آن با دعوت‌نامه در مرحلهٔ ۴c می‌آید.</p>
+<p class="lead" data-l="ckb">داتابەیس فێردەبێت پەیوەندیکەران هەڵبگرێت. ئەمە یەکەم گۆڕانە لە پێکهاتەی داتابەیس، بۆیە یەکەم تاقیکردنەوەی ڕاستەقینەی نوێکردنەوەکەشە بێ لەدەستدانی کۆدی ناسنامەکەت. هێشتا ناتوانیت پەیوەندیکەر زیاد بکەیت؛ ئەوە لەگەڵ بانگهێشتنامە لە قۆناغی ٤c دێت.</p>
+<ul data-l="en">
+  <li>A contact is one person with <b>one identity key and one onion address</b>. There are no multiple devices: a new phone means a new identity, added again in person. This keeps trust simple and the attack surface small.</li>
+  <li>The contact list lives in the encrypted database. The Chats tab shows each contact's name, the short identity code and whether you compared it in person.</li>
+  <li><b>A changed key is never trusted automatically.</b> If a known contact shows a different identity key, the app marks the contact "The key changed" and waits for your decision.</li>
+  <li><b>An address can change, the identity cannot.</b> A contact can publish a new onion address by signing a numbered statement with the identity key. The app accepts it only for the same identity, only with a valid signature and only if the number is higher than the last one, so an old address cannot be brought back.</li>
+  <li>The upgrade runs inside one database transaction. If it fails, nothing changes and the app shows an error instead of losing data.</li>
+</ul>
+<ul data-l="fa">
+  <li>مخاطب یعنی یک نفر با <b>یک کلید هویت و یک آدرس onion</b>. چند دستگاه نداریم: گوشی تازه یعنی هویت تازه که دوباره حضوری اضافه می‌شود. این اعتماد را ساده و سطح حمله را کوچک نگه می‌دارد.</li>
+  <li>فهرست مخاطبین در دیتابیس رمزشده است. تب گفتگوها نام هر مخاطب، کد کوتاه هویت و اینکه حضوری مقایسه کرده‌ای یا نه را نشان می‌دهد.</li>
+  <li><b>کلید عوض‌شده هرگز خودکار مورد اعتماد نیست.</b> اگر مخاطبی شناخته‌شده کلید هویت دیگری نشان دهد، برنامه آن را «کلید عوض شده» علامت می‌زند و منتظر تصمیم تو می‌ماند.</li>
+  <li><b>آدرس می‌تواند عوض شود، هویت نه.</b> مخاطب می‌تواند با امضای یک بیانیهٔ شماره‌دار با کلید هویتش آدرس onion تازه‌ای اعلام کند. برنامه فقط برای همان هویت، فقط با امضای معتبر و فقط اگر شماره از آخری بیشتر باشد می‌پذیرد، پس آدرس قدیمی را نمی‌شود برگرداند.</li>
+  <li>ارتقا داخل یک تراکنش دیتابیس اجرا می‌شود. اگر شکست بخورد چیزی عوض نمی‌شود و برنامه به‌جای از دست رفتن داده، خطا نشان می‌دهد.</li>
+</ul>
+<ul data-l="ckb">
+  <li>پەیوەندیکەر واتە یەک کەس بە <b>یەک کلیلی ناسنامە و یەک ناونیشانی onion</b>. چەند ئامێرمان نییە: مۆبایلی نوێ واتە ناسنامەی نوێ کە دووبارە بە ڕووبەڕوو زیاد دەکرێتەوە. ئەمە متمانە ساکار و ڕووی هێرش بچووک دەهێڵێتەوە.</li>
+  <li>لیستی پەیوەندیکەران لە داتابەیسی نهێنیکراودایە. تابی گفتوگۆکان ناوی هەر پەیوەندیکەرێک، کۆدی کورتی ناسنامە و ئەوە نیشان دەدات کە بە ڕووبەڕوو بەراوردت کردووە یان نا.</li>
+  <li><b>کلیلی گۆڕاو هەرگیز خۆکارانە متمانەی پێ ناکرێت.</b> ئەگەر پەیوەندیکەرێکی ناسراو کلیلی ناسنامەی جیاواز نیشان بدات، ئەپەکە دەیکاتە «کلیل گۆڕاوە» و چاوەڕێی بڕیاری تۆ دەکات.</li>
+  <li><b>ناونیشان دەتوانێت بگۆڕێت، ناسنامە نا.</b> پەیوەندیکەر دەتوانێت بە واژۆکردنی بەیاننامەیەکی ژمارەدار بە کلیلی ناسنامەی ناونیشانێکی onionی نوێ ڕابگەیەنێت. ئەپەکە تەنها بۆ هەمان ناسنامە، تەنها بە واژۆی دروست و تەنها ئەگەر ژمارەکە لە دوایینەکە زیاتر بێت قبوڵی دەکات، بۆیە ناونیشانی کۆن ناگەڕێندرێتەوە.</li>
+  <li>نوێکردنەوەکە لەناو یەک مامەڵەی داتابەیس کار دەکات. ئەگەر شکستی هێنا هیچ ناگۆڕێت و ئەپەکە لە جیاتی لەدەستدانی زانیاری هەڵە نیشان دەدات.</li>
+</ul>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en"><b>First real database upgrade, untested on a phone.</b> I could not run Room here, so the upgrade SQL was written to match Room's expectations exactly but only your phone proves it. Write your ID code down first (check m1), then compare it after the update (check m3).</p>
+  <p data-l="fa"><b>اولین ارتقای واقعی دیتابیس، روی گوشی تست نشده.</b> اینجا نتوانستم Room را اجرا کنم، پس SQL ارتقا دقیقاً مطابق انتظار Room نوشته شده ولی فقط گوشی تو آن را ثابت می‌کند. اول کد شناسه‌ات را بنویس (مورد m1)، بعد از به‌روزرسانی مقایسه‌اش کن (مورد m3).</p>
+  <p data-l="ckb"><b>یەکەم نوێکردنەوەی ڕاستەقینەی داتابەیس، لەسەر مۆبایل تاقی نەکراوەتەوە.</b> لێرە نەمتوانی Room کار پێ بکەم، بۆیە SQLی نوێکردنەوە ڕێک وەک چاوەڕوانی Room نووسراوە بەڵام تەنها مۆبایلەکەی تۆ دەیسەلمێنێت. سەرەتا کۆدی ناسنامەکەت بنووسە (خاڵی m1)، دوای نوێکردنەوە بەراوردی بکە (خاڵی m3).</p>
+</div></div>
+<div class="cl" data-cl="step4b">
+  <div class="cl-head"><b data-l="en">Step 4b checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۴b</b><b data-l="ckb">پشکنینەکانی قۆناغی ٤b</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="m1"><span><span data-l="en">BEFORE installing: open Settings, Your ID and write the ID code down on paper.</span><span data-l="fa">قبل از نصب: تنظیمات، «شناسهٔ تو» را باز کن و کد شناسه را روی کاغذ بنویس.</span><span data-l="ckb">پێش دامەزراندن: ڕێکخستنەکان، «کۆدی ناسنامەکەت» بکەرەوە و کۆدی ناسنامە لەسەر کاغەز بنووسە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="m2"><span><span data-l="en">The build and the unit tests are green (74 pure tests).</span><span data-l="fa">ساخت و unit testها سبز هستند (۷۴ تست).</span><span data-l="ckb">دروستکردن و unit testەکان سەوزن (٧٤ تێست).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="m3"><span><span data-l="en">Install over the old version (adb install -r) and unlock with your PIN: the ID code in Settings is EXACTLY the one you wrote down. This proves the database upgrade kept your data.</span><span data-l="fa">روی نسخهٔ قبلی نصب کن (adb install -r) و با رمزت قفل را باز کن: کد شناسه در تنظیمات دقیقاً همانی است که نوشته بودی. این ثابت می‌کند ارتقای دیتابیس اطلاعاتت را نگه داشته.</span><span data-l="ckb">لەسەر وەشانی کۆن دایبمەزرێنە (adb install -r) و بە PINەکەت قفڵ بکەرەوە: کۆدی ناسنامە لە ڕێکخستنەکان دەقاودەق ئەوەیە کە نووسیبووت. ئەمە دەسەلمێنێت نوێکردنەوەی داتابەیس زانیارییەکانی هێشتووەتەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="m4"><span><span data-l="en">The Chats tab shows the empty message (&quot;No chats yet...&quot;) and no error text.</span><span data-l="fa">تب گفتگوها پیام خالی («هنوز گفتگویی نیست…») را نشان می‌دهد و هیچ متن خطایی نیست.</span><span data-l="ckb">تابی گفتوگۆکان پەیامی بەتاڵ («هێشتا گفتوگۆیەک نییە…») نیشان دەدات و هیچ دەقی هەڵەیەک نییە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="m5"><span><span data-l="en">Lock and unlock, change the language and use Settings as before: nothing is broken.</span><span data-l="fa">قفل و باز کردن، عوض کردن زبان و استفاده از تنظیمات مثل قبل: چیزی خراب نشده.</span><span data-l="ckb">قفڵکردن و کردنەوە، گۆڕینی زمان و بەکارهێنانی ڕێکخستنەکان وەک پێشوو: هیچ شتێک تێک نەچووە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="m6"><span><span data-l="en">After Erase everything and a new PIN, a NEW ID appears and the Chats tab is empty without errors (a fresh version-2 database).</span><span data-l="fa">بعد از «پاک کردن همه چیز» و رمز تازه، یک شناسهٔ تازه ظاهر می‌شود و تب گفتگوها بدون خطا خالی است (دیتابیس تازهٔ نسخهٔ ۲).</span><span data-l="ckb">دوای «سڕینەوەی هەموو شتێک» و PINی نوێ، کۆدێکی نوێ دەردەکەوێت و تابی گفتوگۆکان بێ هەڵە بەتاڵە (داتابەیسی نوێی وەشانی ٢).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="m7"><span><span data-l="en">If the card says &quot;The ID could not be prepared&quot; or the Chats tab says contacts could not be loaded, the upgrade failed. Your data is safe (a failed upgrade is undone). Send me: <code>adb logcat -d | grep -i -E &quot;room|sqlite|migrat|pocketpad&quot; | tail -40</code></span><span data-l="fa">اگر کارت می‌گوید «شناسه آماده نشد» یا تب گفتگوها می‌گوید مخاطبین بارگذاری نشدند، ارتقا شکست خورده. اطلاعاتت سالم است (ارتقای ناموفق برگردانده می‌شود). این را برایم بفرست: <code>adb logcat -d | grep -i -E &quot;room|sqlite|migrat|pocketpad&quot; | tail -40</code></span><span data-l="ckb">ئەگەر کارتەکە دەڵێت «کۆدی ناسنامە ئامادە نەکرا» یان تابی گفتوگۆکان دەڵێت پەیوەندیکەرەکان بار نەکران، نوێکردنەوەکە شکستی هێنا. زانیارییەکانت پارێزراوە (نوێکردنەوەی سەرنەکەوتوو دەگەڕێندرێتەوە). ئەمە بۆم بنێرە: <code>adb logcat -d | grep -i -E &quot;room|sqlite|migrat|pocketpad&quot; | tail -40</code></span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -1148,6 +1193,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>Tor: with Direct (and in Automatic's first 45 seconds) your network operator can see that this phone uses Tor. Bridges help but are not magic: the built-in lists can be blocked, and Snowflake and obfs4 are untested in a really blocking network. Tor's local ports could be used by another app on the phone.</li>
     <li>Your onion address: anyone who knows it can connect and see that you are online; the real protocol will require a proof of identity (step 4c). The address is not yet signed by your identity.</li>
     <li>Chat encryption (Noise) is implemented by me from the specification and passes the official vectors, but has not been audited. It gives forward secrecy per connection, not the Double Ratchet's healing after a break-in.</li>
+    <li>The contact database upgrade (version 1 to 2) has not run on a real phone yet. A failed upgrade is undone, so data is safe, but contacts would not load until it is fixed.</li>
   </ul>
   <ul data-l="fa">
     <li>حساب واقعی تو به پروژه وصل است. GitHub و Actions متعلق به مایکروسافت‌اند؛ کد و لاگ ساخت را می‌بینند و می‌توانند به درخواست‌های قانونی پاسخ دهند.</li>
@@ -1162,6 +1208,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>Tor: با «مستقیم» (و در ۴۵ ثانیهٔ اول حالت «خودکار») اپراتور شبکه می‌تواند ببیند این گوشی از Tor استفاده می‌کند. پل‌ها کمک می‌کنند ولی جادو نیستند: فهرست‌های داخلی ممکن است مسدود شوند، و Snowflake و obfs4 در یک شبکهٔ واقعاً مسدودکننده تست نشده‌اند. پورت‌های محلی Tor را برنامهٔ دیگری روی گوشی می‌تواند استفاده کند.</li>
     <li>آدرس onion تو: هر کس آن را بداند می‌تواند وصل شود و ببیند آنلاین هستی؛ پروتکل واقعی اثبات هویت می‌خواهد (مرحلهٔ ۴c). آدرس هنوز با هویتت امضا نشده.</li>
     <li>رمزنگاری گفتگو (Noise) را خودم از روی مشخصات پیاده کرده‌ام و بردارهای رسمی را پاس می‌کند، ولی audit نشده. forward secrecy در سطح هر اتصال می‌دهد، نه «ترمیم بعد از نفوذ» Double Ratchet.</li>
+    <li>ارتقای دیتابیس مخاطبین (نسخهٔ ۱ به ۲) هنوز روی گوشی واقعی اجرا نشده. ارتقای ناموفق برگردانده می‌شود، پس اطلاعات سالم است، ولی تا اصلاحش مخاطبین بارگذاری نمی‌شوند.</li>
   </ul>
   <ul data-l="ckb">
     <li>ئەکاونتی ڕاستەقینەی تۆ بە پرۆژەکەوە بەستراوە. GitHub و Actions هی مایکرۆسۆفتن؛ کۆد و لۆگی دروستکردن دەبینن و دەتوانن وەڵامی داواکاری یاسایی بدەنەوە.</li>
@@ -1176,6 +1223,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>Tor: بە «ڕاستەوخۆ» (و لە ٤٥ چرکەی یەکەمی «خۆکار») ئۆپەراتۆری تۆڕ دەتوانێت ببینێت ئەم مۆبایلە Tor بەکاردەهێنێت. پردەکان یارمەتی دەدەن بەڵام سیحر نین: لیستە ناوخۆییەکان دەکرێت بلۆک بکرێن، و Snowflake و obfs4 لە تۆڕێکی بەڕاستی بلۆککەر تاقی نەکراونەتەوە. پۆرتە ناوخۆییەکانی Tor ئەپێکی تر لەسەر مۆبایل دەتوانێت بەکاری بهێنێت.</li>
     <li>ناونیشانی onionی تۆ: هەر کەسێک بیزانێت دەتوانێت پەیوەندی بکات و ببینێت ئۆنلاینیت؛ پرۆتۆکۆلی ڕاستەقینە بەڵگەی ناسنامە دەخوازێت (قۆناغی ٤c). ناونیشانەکە هێشتا بە ناسنامەکەت واژۆ نەکراوە.</li>
     <li>نهێنیکردنی گفتوگۆ (Noise) من خۆم لە دیاریکراوەکانەوە جێبەجێم کردووە و بەردە فەرمییەکان تێدەپەڕێنێت، بەڵام audit نەکراوە. forward secrecy لە ئاستی هەر پەیوەندییەک دەدات، نەک «چاکبوونەوە دوای دەستدرێژی»ی Double Ratchet.</li>
+    <li>نوێکردنەوەی داتابەیسی پەیوەندیکەران (وەشانی ١ بۆ ٢) هێشتا لەسەر مۆبایلی ڕاستەقینە کار نەکردووە. نوێکردنەوەی سەرنەکەوتوو دەگەڕێندرێتەوە، بۆیە زانیاری پارێزراوە، بەڵام تا چاککردنی پەیوەندیکەران بار ناکرێن.</li>
   </ul>
 </div></div>
 <footer class="end">
@@ -1210,7 +1258,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     auto:        { fa: 'خودکار', ckb: 'خۆکار', en: 'Auto' },
     light:       { fa: 'روشن', ckb: 'ڕووناک', en: 'Light' },
     dark:        { fa: 'تیره', ckb: 'تاریک', en: 'Dark' },
-    sfoot:       { fa: 'مرحلهٔ ۴a · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٤a · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 4a · docs are updated together with the code' },
+    sfoot:       { fa: 'مرحلهٔ ۴b · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٤b · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 4b · docs are updated together with the code' },
     copy:        { fa: 'کپی', ckb: 'کۆپی', en: 'Copy' },
     copied:      { fa: 'کپی شد ✓', ckb: 'کۆپی کرا ✓', en: 'Copied ✓' },
     failed:      { fa: 'کپی نشد', ckb: 'کۆپی نەکرا', en: 'Copy failed' },

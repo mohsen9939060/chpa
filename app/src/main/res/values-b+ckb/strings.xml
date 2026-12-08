@@ -125,4 +125,9 @@
     <string name="bridge_err_param">دێڕی %1$d: شتێکی تێدایە کە ڕێگەپێدراو نییە.</string>
     <string name="bridge_err_long">دێڕی %1$d: زۆر درێژە یان پیتی سەیری تێدایە.</string>
     <string name="bridge_err_storage">هەڵنەگیرا. قفڵی ئەپەکە بکەرەوە و دووبارە هەوڵبدەرەوە.</string>
+    <string name="contacts_error">پەیوەندیکەرەکان بار نەکران. ئەپەکە قفڵ بکە و دووبارە بیکەرەوە بۆ هەوڵدانەوە.</string>
+    <string name="contacts_loading">بارکردن…</string>
+    <string name="trust_unverified">هێشتا بە ڕووبەڕوو بەراورد نەکراوە</string>
+    <string name="trust_verified">بە ڕووبەڕوو بەراورد کراوە</string>
+    <string name="trust_changed">کلیلەکە گۆڕاوە: متمانە بەم پەیوەندیکەرە مەکە</string>
 </resources>

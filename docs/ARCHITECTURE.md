@@ -191,3 +191,18 @@ over Tor (replaces the PING listener), **4d** QR code (show and scan).
   only an invite proof or a known contact, which also ends the "anyone can see you are online" leak of step 3b.
 - 65 pure unit tests pass locally.
 
+## Step 4b notes (D24)
+
+- **D24 Contact model.** One contact = one Ed25519 identity key + one onion address (+ the pinned Noise static key after the first
+  handshake, + a trust level). No multiple devices: it keeps trust and the attack surface small and keeps wipe and the emergency PIN
+  honest. A lost phone means a new identity added again in person.
+- **Policies (pure, tested)**: `ContactRules` (name cleaned, at most 40 characters, no control characters; 32-byte keys; 56-character onion),
+  `ContactPolicy.classify` (NEW, SAME, CHANGED: a changed key is never trusted automatically) and `AddressStatement` (a statement
+  "my address is now X, number N" signed by the identity; `AddressUpdatePolicy` accepts it only for the same identity, with a valid
+  signature and a number higher than the stored one).
+- **Database version 2**: new table `contact` (unique index on `identityKey`). `MIGRATION_1_2` is hand-written SQL that must equal what
+  Room generates for `ContactEntity`; Room runs it in one transaction, so a failure leaves version 1 untouched. `exportSchema` stays off
+  for now; instrumented migration tests are planned for step 8. The onion key stays in its sealed file (it moves into the database later).
+- **UI**: the Chats tab lists contacts (name, short code, trust). Adding contacts needs the invite (4c).
+- 74 pure unit tests pass locally; the migration itself can only be proven on a phone (checks m1 to m7 in the manual).
+
