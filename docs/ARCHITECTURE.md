@@ -185,10 +185,7 @@ over Tor (replaces the PING listener), **4d** QR code (show and scan).
 - **Engine**: `HandshakeState` interprets the 15 basic patterns (N K X NN KN NK KK NX KX XN IN XK IK XX IX) without PSK; the app uses
   XX. All 15 pass the official vectors (cacophony). Extra tests: tampering, wrong prologue, wrong order, replay and reorder, small-order
   public key, size limits, length-prefix framing (2 bytes, max 65535).
-- **Planned identity binding (4c)**: the XX payloads carry a statement signed by the Ed25519 identity over the Noise static key and
-  the onion address, so a contact can check that the key and the address really belong to the identity from the invite.
-- **Planned invite (4c/4d)**: one-time secret plus the identity key and onion address, shown in person (QR in 4d). The listener accepts
-  only an invite proof or a known contact, which also ends the "anyone can see you are online" leak of step 3b.
+- **Identity binding and invite**: see D25 (the contact sessions use IK, not XX; XX stays available in the engine).
 - 65 pure unit tests pass locally.
 
 ## Step 4b notes (D24)
@@ -205,4 +202,28 @@ over Tor (replaces the PING listener), **4d** QR code (show and scan).
   for now; instrumented migration tests are planned for step 8. The onion key stays in its sealed file (it moves into the database later).
 - **UI**: the Chats tab lists contacts (name, short code, trust). Adding contacts needs the invite (4c).
 - 74 pure unit tests pass locally; the migration itself can only be proven on a phone (checks m1 to m7 in the manual).
+
+## Step 4c-1 notes (D25)
+
+- **D25 Contact sessions use Noise IK, not XX.** With XX the responder sends its identity block in message 2 before it knows who
+  called, so anyone who knew only the onion address would learn the identity key. With IK the initiator already knows the
+  responder's chat key (from the invitation or the contact record) and sends its own proof in message 1; the responder answers
+  only when everything is valid. A refusal is silence (identical to offline). The engine passes the official IK vectors.
+- **Chat key** (`NoiseStaticKey`): derived from the identity seed with HKDF (`chpa/noise-static/v1`); nothing extra is stored.
+- **Invitation** (`InviteCodec`): `chpa1:` + Base32 of version(1) | identity(32) | chat key(32) | onion(56) | secret(16) | checksum(4).
+  The checksum catches typing mistakes only; it is not a security feature.
+- **Identity proof** (`AuthBlock`): identity key(32) | onion(56) | Ed25519 signature(64) over
+  `context | role | own chat key | peer chat key | initiator's ephemeral key | onion`. It is bound to the role, both chat keys and the
+  session, so it cannot be replayed in another session or toward another peer.
+- **Prologue** = `chpa/session/v1/` + responder onion: a connection cannot be redirected to another address.
+- **Messages**: initiator `Hello` = kind(INVITE or HELLO) | block | secret (invite only); responder `Reply` = accepted(1) | block.
+  Sizes are capped (first message 2048 bytes, reply 1024). Rules in `SessionPolicy`: an invitation is consumed only for a person we do
+  not know yet; HELLO needs a known, not-blocked contact whose pinned chat key matches (first contact pins it); our own identity with our own chat key is the self test.
+- **Known weakness of IK**: the first message is protected by the responder's long-term chat key, so a later theft of that key lets a
+  recorded first message reveal the initiator's identity block. Later messages have forward secrecy.
+- **Trust**: the invited friend stores the inviter as VERIFIED (key came from the invitation in person); the inviter stores the friend as
+  UNVERIFIED until the short codes are compared. The inviter names the person when creating the invitation.
+- The responder needs the data key to look contacts up, so it only answers while the app is unlocked (background operation: step 5).
+- 92 pure unit tests pass locally, including full handshakes over loopback sockets (success, one-time use, expiry, stranger, wrong address,
+  wrong identity, key mismatch, failure to store, self test).
 

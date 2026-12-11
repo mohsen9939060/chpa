@@ -1,7 +1,7 @@
 # chpa
 
 A text-only, peer-to-peer messenger for Android, designed for people who need to
-coordinate peacefully under censorship and surveillance. **Status: Step 4b (contact storage; contacts cannot be added yet). The app locks with a PIN, has an emergency PIN and a panic wipe,
+coordinate peacefully under censorship and surveillance. **Status: Step 4c-1 (invitation protocol written and tested; no screen to add contacts yet). The app locks with a PIN, has an emergency PIN and a panic wipe,
 creates an identity, connects to Tor (also through Snowflake and bridges you paste) and publishes its own onion address;
 it cannot send messages yet.**
 

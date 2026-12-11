@@ -194,6 +194,18 @@ class HandshakeState(
     /** The static key the other side sent (or that was known beforehand). */
     val peerStatic: ByteArray? get() = remoteStatic
 
+    /** The other side's temporary public key, once its first message has been read. */
+    val peerEphemeral: ByteArray? get() = remoteEphemeral
+
+    /**
+     * Our temporary public key. It is created on first use and then kept, so a signature that covers it can
+     * be made before the message that carries it is written.
+     */
+    fun ephemeralPublic(): ByteArray {
+        val pair = ephemeral ?: (fixedEphemeral ?: dh.generate()).also { ephemeral = it }
+        return pair.publicKey
+    }
+
     init {
         symmetric.mixHash(prologue)
         pattern.initiatorPre.forEach {
@@ -216,8 +228,7 @@ class HandshakeState(
         for (token in pattern.messages[messageIndex]) {
             when (token) {
                 "e" -> {
-                    val pair = fixedEphemeral ?: dh.generate()
-                    ephemeral = pair
+                    val pair = ephemeral ?: (fixedEphemeral ?: dh.generate()).also { ephemeral = it }
                     out.write(pair.publicKey)
                     symmetric.mixHash(pair.publicKey)
                 }

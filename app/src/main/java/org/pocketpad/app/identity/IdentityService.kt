@@ -52,6 +52,18 @@ class IdentityService(
         }
     }
 
+    /** The chat (Noise) key pair that belongs to the identity (see [NoiseStaticKey]). */
+    fun noiseStatic(dataKey: ByteArray, dh: org.pocketpad.app.noise.NoiseDh): org.pocketpad.app.noise.DhKeyPair {
+        val stored = store.load() ?: throw IdentityException("There is no identity yet")
+        val seed = IdentityCrypto.open(stored.sealedSeed, dataKey, stored.publicKey)
+            ?: throw IdentityException("The stored identity cannot be opened")
+        try {
+            return NoiseStaticKey.derive(seed, dh)
+        } finally {
+            seed.fill(0)
+        }
+    }
+
     private fun create(dataKey: ByteArray): Identity {
         val pair = ed25519.generate()
         try {

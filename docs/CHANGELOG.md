@@ -1,5 +1,11 @@
 # Changelog
 
+## Step 04c-1 - Invitation protocol (no visible change)
+- Contact sessions use Noise IK (a stranger who only knows the address gets silence); decision recorded as D25.
+- Invitation format with checksum, signed identity proof bound to role, both chat keys and the session, one-time secret rules.
+- Chat key derived from the identity seed; Base32 decoding; accessors for the temporary key in the Noise engine.
+- 18 new tests (92 pure tests pass locally), including handshakes over real loopback sockets. The Noise vectors still pass.
+
 ## Step 04b - Contacts and database upgrade
 - Database version 2 with a `contact` table and a hand-written migration from version 1 (identity must survive).
 - Contact model with validation, trust levels and the rule that a changed identity key is never trusted automatically.

@@ -307,12 +307,12 @@ gh auth status
 </code></pre>
 <h2>چرخهٔ به‌روزرسانی (هر مرحله)</h2>
 <pre><code class="language-bash">rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-04b.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-04c1.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ &quot;$CHPA&quot;/
 cd &quot;$CHPA&quot;
 git add -A
 git status --short
-git commit -m &quot;Step 04b: contacts and database upgrade&quot;
+git commit -m &quot;Step 04c-1: invitation protocol&quot;
 git push
 gh run watch
 </code></pre>

@@ -559,7 +559,7 @@ git config --global init.defaultBranch main</code></pre></div>
     <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
     <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
     <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
-unzip -q ~/Downloads/chpa-step-04b.zip -d "$(dirname "$CHPA")"</code></pre></div>
+unzip -q ~/Downloads/chpa-step-04c1.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
@@ -593,12 +593,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-04b.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-04c1.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 04b: contacts and database upgrade"
+git commit -m "Step 04c-1: invitation protocol"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -1156,6 +1156,49 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
 </div>
 </section>
 
+<!-- ================= Invitation protocol (Step 4c-1) ================= -->
+<section id="invite" data-title-en="Step 4c-1: invitation protocol" data-title-fa="مرحلهٔ ۴c-1: پروتکل دعوت" data-title-ckb="قۆناغی ٤c-1: پرۆتۆکۆڵی بانگهێشت"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="invite invitation handshake noise ik secret one time contact silence proof identity binding">
+<h2 data-l="en">Step 4c-1: invitation protocol</h2><h2 data-l="fa">مرحلهٔ ۴c-1: پروتکل دعوت</h2><h2 data-l="ckb">قۆناغی ٤c-1: پرۆتۆکۆڵی بانگهێشت</h2>
+<p class="lead" data-l="en">The rules for adding a friend and for talking to a contact are now written and tested. The screens that use them (create an invitation, add by invitation) come in step 4c-2, so nothing new shows on the phone yet.</p>
+<p class="lead" data-l="fa">قواعد افزودن دوست و حرف زدن با مخاطب حالا نوشته و تست شده‌اند. صفحه‌هایی که از آن‌ها استفاده می‌کنند (ساخت دعوت‌نامه، افزودن با دعوت‌نامه) در مرحلهٔ 4c-2 می‌آیند، پس هنوز چیز تازه‌ای روی گوشی دیده نمی‌شود.</p>
+<p class="lead" data-l="ckb">یاساکانی زیادکردنی هاوڕێ و قسەکردن لەگەڵ پەیوەندیکەر ئێستا نووسراون و تاقی کراونەتەوە. شاشەکانی کە بەکاریان دەهێنن (دروستکردنی بانگهێشتنامە، زیادکردن بە بانگهێشتنامە) لە قۆناغی 4c-2 دێن، بۆیە هێشتا هیچ شتێکی نوێ لەسەر مۆبایل نابینرێت.</p>
+<ul data-l="en">
+  <li><b>The invitation</b> holds your identity key, your chat key, your onion address and a one-time secret. It is shown in person (as text now, as a QR code in step 4d). It carries a checksum that catches typing mistakes.</li>
+  <li><b>Silence for strangers.</b> The connection uses Noise IK instead of the XX pattern planned earlier: XX would have shown your identity to anyone who only knew your address. With IK the friend sends the first message already encrypted for your chat key, and you answer only if everything is valid. Anyone else gets silence, which looks the same as being offline.</li>
+  <li><b>Proof of who is who.</b> Both sides sign "this chat key and this address are mine" with their identity key. The signature also covers the other side's chat key and this session's temporary key, so it cannot be reused later or toward someone else. The address is part of the handshake, so a connection cannot be redirected to another address.</li>
+  <li><b>One time only.</b> An invitation works once. If it was already used, wrong or expired, you simply get no answer. Someone you already know cannot be added again with it.</li>
+  <li><b>Trust levels.</b> The friend who scanned your invitation marks you as compared (the key came from you in person). You mark the friend as not compared yet, because the invitation could have been photographed; you compare the short codes in person afterwards.</li>
+  <li><b>Test to myself:</b> a connection from your own identity and chat key is accepted, so you can check your address end to end without a second phone.</li>
+</ul>
+<ul data-l="fa">
+  <li><b>دعوت‌نامه</b> کلید هویت، کلید گفتگو، آدرس onion و یک راز یک‌بارمصرف تو را دارد. حضوری نشان داده می‌شود (فعلاً متن، در مرحلهٔ ۴d کد QR). یک checksum دارد که اشتباه تایپی را می‌گیرد.</li>
+  <li><b>سکوت برای غریبه‌ها.</b> اتصال از Noise IK استفاده می‌کند، نه الگوی XX که قبلاً برنامه‌ریزی کرده بودم: XX هویتت را به هر کسی که فقط آدرست را بداند نشان می‌داد. با IK دوست پیام اول را از قبل برای کلید گفتگوی تو رمز می‌کند و تو فقط وقتی همه‌چیز معتبر است جواب می‌دهی. هر کس دیگر سکوت می‌بیند، که با آفلاین بودن فرقی ندارد.</li>
+  <li><b>اثبات اینکه چه کسی کیست.</b> هر دو طرف با کلید هویتشان امضا می‌کنند «این کلید گفتگو و این آدرس مال من است». امضا کلید گفتگوی طرف مقابل و کلید موقت همین جلسه را هم می‌پوشاند، پس بعداً یا برای کس دیگری قابل استفادهٔ دوباره نیست. آدرس بخشی از handshake است، پس اتصال را نمی‌شود به آدرس دیگری منحرف کرد.</li>
+  <li><b>فقط یک بار.</b> دعوت‌نامه یک بار کار می‌کند. اگر قبلاً استفاده شده، غلط یا منقضی باشد، فقط جوابی نمی‌گیری. کسی را که از قبل می‌شناسی با آن نمی‌شود دوباره اضافه کرد.</li>
+  <li><b>سطح اعتماد.</b> دوستی که دعوت‌نامه‌ات را اسکن کرده تو را «مقایسه‌شده» علامت می‌زند (کلید حضوری از خودت آمده). تو دوست را «هنوز مقایسه نشده» علامت می‌زنی، چون ممکن است از دعوت‌نامه عکس گرفته شده باشد؛ بعداً کدهای کوتاه را حضوری مقایسه می‌کنید.</li>
+  <li><b>تست به خودم:</b> اتصالی از هویت و کلید گفتگوی خودت پذیرفته می‌شود، پس بدون گوشی دوم می‌توانی آدرست را سرتاسر بسنجی.</li>
+</ul>
+<ul data-l="ckb">
+  <li><b>بانگهێشتنامە</b> کلیلی ناسنامە، کلیلی گفتوگۆ، ناونیشانی onion و نهێنییەکی یەکجاریی تۆی تێدایە. بە ڕووبەڕوو نیشان دەدرێت (ئێستا دەق، لە قۆناغی ٤d کۆدی QR). checksumـێکی هەیە کە هەڵەی نووسین دەگرێت.</li>
+  <li><b>بێدەنگی بۆ نەناسراوان.</b> پەیوەندییەکە Noise IK بەکاردەهێنێت نەک شێوازی XX کە پێشتر پلانم دانابوو: XX ناسنامەکەتی نیشانی هەر کەسێک دەدا کە تەنها ناونیشانەکەتی بزانیایە. بە IK هاوڕێ پەیامی یەکەم لە پێشەوە بۆ کلیلی گفتوگۆی تۆ نهێنی دەکات و تۆ تەنها کاتێک وەڵام دەدەیتەوە کە هەموو شتێک دروستە. هەر کەسێکی تر بێدەنگی دەبینێت، کە لەگەڵ ئۆفلاین بوون جیاواز نییە.</li>
+  <li><b>بەڵگە کە کێ کێیە.</b> هەردوو لا بە کلیلی ناسنامەیان واژۆ دەکەن «ئەم کلیلی گفتوگۆ و ئەم ناونیشانە هی منە». واژۆکە کلیلی گفتوگۆی لای بەرامبەر و کلیلی کاتیی هەمان دانیشتنیش دەگرێتەوە، بۆیە دواتر یان بۆ کەسێکی تر ناکرێت دووبارە بەکاربهێنرێت. ناونیشانەکە بەشێکە لە handshake، بۆیە پەیوەندییەکە ناکرێت بۆ ناونیشانێکی تر بگۆڕدرێت.</li>
+  <li><b>تەنها یەک جار.</b> بانگهێشتنامە یەک جار کار دەکات. ئەگەر پێشتر بەکارهاتبێت، هەڵە بێت یان بەسەرچووبێت، تەنها وەڵام وەرناگریت. کەسێک کە لە پێشەوە دەیناسیت پێی ناکرێت دووبارە زیاد بکرێت.</li>
+  <li><b>ئاستی متمانە.</b> ئەو هاوڕێیەی بانگهێشتنامەکەتی سکان کردووە تۆ بە «بەراوردکراو» دیاری دەکات (کلیلەکە بە ڕووبەڕوو لە خۆتەوە هاتووە). تۆ هاوڕێکە بە «هێشتا بەراورد نەکراو» دیاری دەکەیت، چونکە ڕەنگە وێنەی بانگهێشتنامەکە گیرابێت؛ دواتر بە ڕووبەڕوو کۆدە کورتەکان بەراورد دەکەن.</li>
+  <li><b>تێست بۆ خۆم:</b> پەیوەندییەک لە ناسنامە و کلیلی گفتوگۆی خۆتەوە قبوڵ دەکرێت، بۆیە بێ مۆبایلی دووەم دەتوانیت ناونیشانەکەت لە سەرەتاوە تا کۆتایی بپشکنیت.</li>
+</ul>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en"><b>Honest limits.</b> Anyone who sees or photographs your invitation before it is used can add themselves, so keep it between you and the friend, and compare the short codes in person afterwards. In this handshake the friend's first message is protected by your long-term chat key: if that key were ever stolen, a recorded first message could later reveal who the friend was. Your contacts only get answers while the app is unlocked (the key is needed to check them); working in the background comes with step 5.</p>
+  <p data-l="fa"><b>محدودیت‌های صادقانه.</b> هر کس دعوت‌نامه‌ات را قبل از استفاده ببیند یا از آن عکس بگیرد می‌تواند خودش را اضافه کند، پس آن را بین خودت و دوست نگه دار و بعدش کدهای کوتاه را حضوری مقایسه کن. در این handshake پیام اول دوست با کلید بلندمدت گفتگوی تو محافظت می‌شود: اگر آن کلید دزدیده شود، پیام اول ضبط‌شده می‌تواند بعداً نشان بدهد دوست چه کسی بوده. مخاطبین فقط وقتی برنامه باز است جواب می‌گیرند (برای بررسی‌شان کلید لازم است)؛ کار در پس‌زمینه با مرحلهٔ ۵ می‌آید.</p>
+  <p data-l="ckb"><b>سنووری ڕاستگۆیانە.</b> هەر کەسێک بانگهێشتنامەکەت پێش بەکارهێنان ببینێت یان وێنەی بگرێت دەتوانێت خۆی زیاد بکات، بۆیە لە نێوان خۆت و هاوڕێدا بیهێڵەرەوە و دواتر بە ڕووبەڕوو کۆدە کورتەکان بەراورد بکە. لەم handshakeـەدا پەیامی یەکەمی هاوڕێ بە کلیلی گفتوگۆی درێژخایەنی تۆ دەپارێزرێت: ئەگەر ئەو کلیلە بدزرێت، پەیامی یەکەمی تۆمارکراو دەتوانێت دواتر نیشان بدات هاوڕێکە کێ بووە. پەیوەندیکەران تەنها کاتێک وەڵام وەردەگرن کە ئەپەکە کراوەیە (بۆ پشکنینیان کلیل پێویستە)؛ کارکردن لە پاشبنەما لەگەڵ قۆناغی ٥ دێت.</p>
+</div></div>
+<div class="cl" data-cl="step4c1">
+  <div class="cl-head"><b data-l="en">Step 4c-1 checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۴c-1</b><b data-l="ckb">پشکنینەکانی قۆناغی ٤c-1</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="i1"><span><span data-l="en">The build and the unit tests are green (92 pure tests, including the invitation protocol over real sockets).</span><span data-l="fa">ساخت و unit testها سبز هستند (۹۲ تست، از جمله پروتکل دعوت روی سوکت واقعی).</span><span data-l="ckb">دروستکردن و unit testەکان سەوزن (٩٢ تێست، لەوانە پرۆتۆکۆڵی بانگهێشت لەسەر سۆکێتی ڕاستەقینە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="i2"><span><span data-l="en">The app looks and works exactly as before (this step adds no screen). The ID code is unchanged.</span><span data-l="fa">برنامه دقیقاً مثل قبل به نظر می‌رسد و کار می‌کند (این مرحله صفحه‌ای اضافه نمی‌کند). کد شناسه عوض نشده.</span><span data-l="ckb">ئەپەکە دەقاودەق وەک پێشوو دەبینرێت و کار دەکات (ئەم قۆناغە شاشەیەک زیاد ناکات). کۆدی ناسنامە نەگۆڕاوە.</span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -1258,7 +1301,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     auto:        { fa: 'خودکار', ckb: 'خۆکار', en: 'Auto' },
     light:       { fa: 'روشن', ckb: 'ڕووناک', en: 'Light' },
     dark:        { fa: 'تیره', ckb: 'تاریک', en: 'Dark' },
-    sfoot:       { fa: 'مرحلهٔ ۴b · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٤b · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 4b · docs are updated together with the code' },
+    sfoot:       { fa: 'مرحلهٔ ۴c-1 · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٤c-1 · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 4c-1 · docs are updated together with the code' },
     copy:        { fa: 'کپی', ckb: 'کۆپی', en: 'Copy' },
     copied:      { fa: 'کپی شد ✓', ckb: 'کۆپی کرا ✓', en: 'Copied ✓' },
     failed:      { fa: 'کپی نشد', ckb: 'کۆپی نەکرا', en: 'Copy failed' },
