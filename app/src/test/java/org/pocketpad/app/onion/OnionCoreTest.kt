@@ -1,6 +1,5 @@
 package org.pocketpad.app.onion
 
-import java.io.ByteArrayInputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -62,29 +61,4 @@ class OnionCoreTest {
         assertEquals(32, SubKeys.onionKey(dataKey).size)
     }
 
-    @Test
-    fun pingPongRoundTrip() {
-        val nonce = SelfTestProtocol.newNonce()
-        assertEquals(16, nonce.length)
-        val reply = SelfTestProtocol.replyFor(SelfTestProtocol.pingLine(nonce).trim())
-        assertNotNull(reply)
-        assertTrue(SelfTestProtocol.isValidPong(nonce, reply!!))
-        assertFalse(SelfTestProtocol.isValidPong("0000000000000000", reply))
-    }
-
-    @Test
-    fun listenerIgnoresAnythingThatIsNotAPing() {
-        assertNull(SelfTestProtocol.replyFor("GET / HTTP/1.1"))
-        assertNull(SelfTestProtocol.replyFor("PING nothex!!"))
-        assertNull(SelfTestProtocol.replyFor("PING " + "a".repeat(40)))
-        assertNull(SelfTestProtocol.replyFor(""))
-    }
-
-    @Test
-    fun boundedReaderStopsAtTheLimit() {
-        assertEquals("hello", BoundedLineReader.readLine(ByteArrayInputStream("hello\nrest".toByteArray()), 64))
-        assertNull(BoundedLineReader.readLine(ByteArrayInputStream("no newline".toByteArray()), 64))
-        assertNull(BoundedLineReader.readLine(ByteArrayInputStream(("x".repeat(100) + "\n").toByteArray()), 64))
-        assertEquals("", BoundedLineReader.readLine(ByteArrayInputStream("\n".toByteArray()), 64))
-    }
 }

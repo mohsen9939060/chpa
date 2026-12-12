@@ -45,6 +45,17 @@ class ContactRepository(private val dao: ContactDao) {
         return AddContactResult.Added(id)
     }
 
+    fun findById(id: Long): Contact? = dao.byId(id)?.toContact()
+
+    /** Remembers the chat key a contact used for the first time. Returns false if the contact is unknown. */
+    fun pinNoiseStatic(identityKey: ByteArray, noiseStatic: ByteArray): Boolean {
+        val e = dao.byIdentity(identityKey) ?: return false
+        dao.update(
+            ContactEntity(e.id, e.displayName, e.identityKey, e.onion, e.addressVersion, noiseStatic, e.trust, e.createdAtMs),
+        )
+        return true
+    }
+
     fun delete(id: Long) = dao.delete(id)
 
     private fun ContactEntity.toContact() = Contact(

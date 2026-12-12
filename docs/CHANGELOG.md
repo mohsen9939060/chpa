@@ -1,5 +1,12 @@
 # Changelog
 
+## Step 04c-2 - Add contacts (first two-phone test)
+- Chats tab: Create invitation (name the invitee, copy the text), Add by invitation, and Check connection on every contact.
+- The onion listener now serves the real session protocol; the PING test of step 3b was removed and "Test: connect to myself" uses a real session.
+- `SessionHub` ties identity, contacts, invitations and Tor together; invitations are memory-only and forgotten on lock.
+- New contacts appear on both phones: the friend as compared, the inviter's view as not compared yet.
+- 6 new unit tests for the invitation book (95 pure tests pass locally).
+
 ## Step 04c-1 - Invitation protocol (no visible change)
 - Contact sessions use Noise IK (a stranger who only knows the address gets silence); decision recorded as D25.
 - Invitation format with checksum, signed identity proof bound to role, both chat keys and the session, one-time secret rules.

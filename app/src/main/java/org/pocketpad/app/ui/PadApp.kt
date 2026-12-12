@@ -89,7 +89,7 @@ fun PadApp(
                     onCancel = duressViewModel::cancel,
                 )
             } else {
-                PadScaffold(viewModel, lockViewModel, duressViewModel, torViewModel, onionViewModel, ui, identityUi, duressUi, torUi, bridgeUi, onionUi, contactsUi, onLanguageChanged)
+                PadScaffold(viewModel, lockViewModel, duressViewModel, torViewModel, onionViewModel, contactsViewModel, ui, identityUi, duressUi, torUi, bridgeUi, onionUi, contactsUi, onLanguageChanged)
             }
         } else {
             LockScreen(
@@ -127,6 +127,7 @@ private fun PadScaffold(
     duressViewModel: DuressViewModel,
     torViewModel: TorViewModel,
     onionViewModel: OnionViewModel,
+    contactsViewModel: ContactsViewModel,
     ui: UiSettings,
     identity: IdentityUi,
     duress: DuressUi,
@@ -166,7 +167,14 @@ private fun PadScaffold(
             startDestination = HomeTab.CHATS.route,
             modifier = Modifier.padding(inner),
         ) {
-            composable(HomeTab.CHATS.route) { ContactsScreen(contacts) }
+            composable(HomeTab.CHATS.route) {
+                ContactsScreen(
+                    ui = contacts,
+                    onCreateInvite = contactsViewModel::createInvite,
+                    onAddByInvite = contactsViewModel::addByInvite,
+                    onCheck = contactsViewModel::check,
+                )
+            }
             composable(HomeTab.BOARD.route) { PlaceholderScreen(R.string.board_title, R.string.board_empty) }
             composable(HomeTab.SETTINGS.route) {
                 SettingsScreen(

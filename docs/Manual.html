@@ -559,7 +559,7 @@ git config --global init.defaultBranch main</code></pre></div>
     <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
     <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
     <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
-unzip -q ~/Downloads/chpa-step-04c1.zip -d "$(dirname "$CHPA")"</code></pre></div>
+unzip -q ~/Downloads/chpa-step-04c2.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
@@ -593,12 +593,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-04c1.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-04c2.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 04c-1: invitation protocol"
+git commit -m "Step 04c-2: add contacts"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -1199,6 +1199,64 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
 </div>
 </section>
 
+<!-- ================= Add contacts (Step 4c-2) ================= -->
+<section id="addcontacts" data-title-en="Step 4c-2: add contacts" data-title-fa="مرحلهٔ ۴c-2: افزودن مخاطب" data-title-ckb="قۆناغی ٤c-2: زیادکردنی پەیوەندیکەر"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="invite add contact two phones test check connection listener hub session">
+<h2 data-l="en">Step 4c-2: add contacts</h2><h2 data-l="fa">مرحلهٔ ۴c-2: افزودن مخاطب</h2><h2 data-l="ckb">قۆناغی ٤c-2: زیادکردنی پەیوەندیکەر</h2>
+<p class="lead" data-l="en">For the first time two phones talk to each other. You can create an invitation, add a friend with one, and check that a contact is reachable. There are still no messages; they come in step 5. You need two phones for this test.</p>
+<p class="lead" data-l="fa">برای اولین بار دو گوشی با هم حرف می‌زنند. می‌توانی دعوت‌نامه بسازی، با آن دوستی را اضافه کنی و بررسی کنی مخاطب در دسترس است. هنوز پیامی نیست؛ پیام‌ها در مرحلهٔ ۵ می‌آیند. برای این تست دو گوشی لازم داری.</p>
+<p class="lead" data-l="ckb">بۆ یەکەم جار دوو مۆبایل لەگەڵ یەکتر قسە دەکەن. دەتوانیت بانگهێشتنامە دروست بکەیت، هاوڕێیەک پێی زیاد بکەیت و بپشکنیت پەیوەندیکەر بەردەستە. هێشتا پەیام نییە؛ پەیامەکان لە قۆناغی ٥ دێن. بۆ ئەم تاقیکردنەوەیە دوو مۆبایلت پێویستە.</p>
+<ul data-l="en">
+  <li>The old test listener of step 3b (PING) is gone. The onion service now answers only the real session protocol, and "Test: connect to myself" uses it too.</li>
+  <li><b>Who may connect:</b> only someone with a valid, unused invitation, or a contact you already have whose key matches. Everyone else gets silence, the same as if you were offline.</li>
+  <li><b>The name:</b> you choose the name of the person when you create the invitation (you know who it is for); your friend chooses what to call you when adding.</li>
+  <li><b>Open invitations:</b> at most 3 at a time, each valid for 15 minutes and for one use. They are kept in memory only and forgotten when the app locks.</li>
+  <li><b>Check connection</b> opens a real session to the contact and verifies its identity, so "Reachable" also proves the key and the address are still the right ones.</li>
+  <li>Both phones need Tor and a published address, because the added person's address travels inside the proof. A phone answers only while the app is unlocked.</li>
+</ul>
+<ul data-l="fa">
+  <li>شنوندهٔ تست قدیمی مرحلهٔ 3b (PING) حذف شد. سرویس onion حالا فقط به پروتکل واقعی جلسه جواب می‌دهد و «تست: اتصال به خودم» هم از همان استفاده می‌کند.</li>
+  <li><b>چه کسی می‌تواند وصل شود:</b> فقط کسی که دعوت‌نامهٔ معتبر و استفاده‌نشده دارد، یا مخاطبی که از قبل داری و کلیدش می‌خواند. همهٔ دیگران سکوت می‌بینند، مثل وقتی که آفلاین باشی.</li>
+  <li><b>نام:</b> نام شخص را موقع ساخت دعوت‌نامه خودت انتخاب می‌کنی (می‌دانی برای کیست)؛ دوستت موقع اضافه کردن انتخاب می‌کند تو را چه صدا بزند.</li>
+  <li><b>دعوت‌نامه‌های باز:</b> حداکثر ۳ تا هم‌زمان، هرکدام ۱۵ دقیقه و یک بار مصرف. فقط در حافظه‌اند و با قفل شدن برنامه فراموش می‌شوند.</li>
+  <li><b>بررسی اتصال</b> یک جلسهٔ واقعی با مخاطب باز می‌کند و هویتش را راستی‌آزمایی می‌کند، پس «در دسترس است» ثابت می‌کند کلید و آدرس هنوز درست‌اند.</li>
+  <li>هر دو گوشی به Tor و آدرس منتشرشده نیاز دارند، چون آدرس شخص اضافه‌شده داخل اثبات می‌رود. هر گوشی فقط وقتی برنامه قفل‌باز است جواب می‌دهد.</li>
+</ul>
+<ul data-l="ckb">
+  <li>گوێگری تێستی کۆنی قۆناغی 3b (PING) نەماوە. خزمەتگوزاری onion ئێستا تەنها وەڵامی پرۆتۆکۆڵی ڕاستەقینەی دانیشتن دەداتەوە و «تێست: پەیوەندی بە خۆمەوە» یش ئەوە بەکاردەهێنێت.</li>
+  <li><b>کێ دەتوانێت پەیوەندی بکات:</b> تەنها کەسێک کە بانگهێشتنامەی دروست و بەکارنەهاتووی هەیە، یان پەیوەندیکەرێک کە پێشتر هەتە و کلیلەکەی دەگونجێت. هەموو کەسێکی تر بێدەنگی دەبینێت، وەک ئەوەی ئۆفلاین بیت.</li>
+  <li><b>ناو:</b> ناوی کەسەکە لە کاتی دروستکردنی بانگهێشتنامە خۆت هەڵدەبژێریت (دەزانیت بۆ کێیە)؛ هاوڕێکەت لە کاتی زیادکردن هەڵدەبژێرێت تۆ بە چی بانگ بکات.</li>
+  <li><b>بانگهێشتنامە کراوەکان:</b> زۆرینە ٣ لە یەک کاتدا، هەریەکەیان ١٥ خولەک و یەک جار. تەنها لە بیرگەدان و کاتێک ئەپەکە قفڵ دەبێت لەبیر دەکرێن.</li>
+  <li><b>پشکنینی پەیوەندی</b> دانیشتنێکی ڕاستەقینە لەگەڵ پەیوەندیکەر دەکاتەوە و ناسنامەکەی دەپشکنێت، بۆیە «بەردەستە» دەسەلمێنێت کلیل و ناونیشان هێشتا ڕاستن.</li>
+  <li>هەردوو مۆبایل پێویستیان بە Tor و ناونیشانی بڵاوکراوە هەیە، چونکە ناونیشانی کەسی زیادکراو لەناو بەڵگەکەدا دەڕوات. هەر مۆبایلێک تەنها کاتێک وەڵام دەداتەوە کە ئەپەکە قفڵی کراوەیە.</li>
+</ul>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en"><b>First real two-phone test.</b> I could not run Tor or two phones here. The protocol itself is tested over real sockets (95 tests), but the connection through Tor, the screens and the database code are new and only your phones prove them. If a check fails, send me its number and the exact message from both phones.</p>
+  <p data-l="fa"><b>اولین تست واقعی با دو گوشی.</b> اینجا نتوانستم Tor یا دو گوشی را اجرا کنم. خود پروتکل روی سوکت واقعی تست شده (۹۵ تست)، ولی اتصال از طریق Tor، صفحه‌ها و کد دیتابیس تازه‌اند و فقط گوشی‌های تو آن‌ها را ثابت می‌کنند. اگر موردی شکست خورد، شماره‌اش و متن دقیق دو گوشی را برایم بفرست.</p>
+  <p data-l="ckb"><b>یەکەم تاقیکردنەوەی ڕاستەقینەی دوو مۆبایل.</b> لێرە نەمتوانی Tor یان دوو مۆبایل کار پێ بکەم. خودی پرۆتۆکۆڵ لەسەر سۆکێتی ڕاستەقینە تاقی کراوەتەوە (٩٥ تێست)، بەڵام پەیوەندی لە ڕێگای Tor، شاشەکان و کۆدی داتابەیس نوێن و تەنها مۆبایلەکانی تۆ دەیانسەلمێنن. ئەگەر خاڵێک شکستی هێنا، ژمارەکەی و دەقە ورددەکەی هەردوو مۆبایل بۆم بنێرە.</p>
+</div></div>
+<div class="callout bad"><span class="ic">!</span><div>
+  <p data-l="en">Sending the invitation text over a network is for this test only. Anyone who receives it before your friend can add themselves. In real use you show it in person (QR code, step 4d) and then compare the short codes.</p>
+  <p data-l="fa">فرستادن متن دعوت‌نامه از طریق شبکه فقط برای همین تست است. هر کس قبل از دوستت آن را بگیرد می‌تواند خودش را اضافه کند. در استفادهٔ واقعی آن را حضوری نشان می‌دهی (کد QR، مرحلهٔ ۴d) و بعد کدهای کوتاه را مقایسه می‌کنی.</p>
+  <p data-l="ckb">ناردنی دەقی بانگهێشتنامە لە ڕێگای تۆڕەوە تەنها بۆ ئەم تاقیکردنەوەیە. هەر کەسێک پێش هاوڕێکەت وەریبگرێت دەتوانێت خۆی زیاد بکات. لە بەکارهێنانی ڕاستەقینە بە ڕووبەڕوو نیشانی دەدەیت (کۆدی QR، قۆناغی ٤d) و پاشان کۆدە کورتەکان بەراورد دەکەیت.</p>
+</div></div>
+<div class="cl" data-cl="step4c2">
+  <div class="cl-head"><b data-l="en">Step 4c-2 checks (two phones)</b><b data-l="fa">بررسی‌های مرحلهٔ ۴c-2 (دو گوشی)</b><b data-l="ckb">پشکنینەکانی قۆناغی ٤c-2 (دوو مۆبایل)</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="c1"><span><span data-l="en">The build and the unit tests are green (95 pure tests).</span><span data-l="fa">ساخت و unit testها سبز هستند (۹۵ تست).</span><span data-l="ckb">دروستکردن و unit testەکان سەوزن (٩٥ تێست).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c2"><span><span data-l="en">Both phones: update with adb install -r, unlock, connect to Tor, press Make me reachable and wait for Published to the network. Set Lock when I leave the app to 5 minutes and keep the app open.</span><span data-l="fa">هر دو گوشی: با adb install -r به‌روز کن، قفل را باز کن، به Tor وصل شو، «قابل دسترس شو» را بزن و منتظر «در شبکه منتشر شد» بمان. «قفل شدن هنگام خروج» را روی ۵ دقیقه بگذار و برنامه را باز نگه دار.</span><span data-l="ckb">هەردوو مۆبایل: بە adb install -r نوێی بکەرەوە، قفڵ بکەرەوە، بە Tor پەیوەندی بکە، «بمکە بەردەست» دابگرە و چاوەڕێی «لە تۆڕدا بڵاو کرایەوە» بە. «قفڵبوون کاتێک ئەپەکە جێدەهێڵم» بکە بە ٥ خولەک و ئەپەکە کراوە بهێڵەرەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c3"><span><span data-l="en">On each phone, Settings, Your address, Test: connect to myself passes. It now uses the real protocol, so this proves the whole new path.</span><span data-l="fa">روی هر گوشی، تنظیمات، آدرس تو، «تست: اتصال به خودم» موفق می‌شود. حالا از پروتکل واقعی استفاده می‌کند، پس کل مسیر تازه را ثابت می‌کند.</span><span data-l="ckb">لەسەر هەر مۆبایلێک، ڕێکخستنەکان، ناونیشانی تۆ، «تێست: پەیوەندی بە خۆمەوە» سەردەکەوێت. ئێستا پرۆتۆکۆلی ڕاستەقینە بەکاردەهێنێت، بۆیە هەموو ڕێگا نوێیەکە دەسەلمێنێت.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c4"><span><span data-l="en">Phone A: Chats, Create invitation, type a name for your friend, Create. An invitation text starting with chpa1: appears. Copy it.</span><span data-l="fa">گوشی A: گفتگوها، «ساخت دعوت‌نامه»، اسم دوستت را بنویس، «بساز». متن دعوت‌نامه‌ای که با chpa1: شروع می‌شود ظاهر می‌شود. کپی‌اش کن.</span><span data-l="ckb">مۆبایلی A: گفتوگۆکان، «دروستکردنی بانگهێشتنامە»، ناوی هاوڕێکەت بنووسە، «دروست بکە». دەقی بانگهێشتنامە کە بە chpa1: دەست پێدەکات دەردەکەوێت. کۆپی بکە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c5"><span><span data-l="en">FOR TESTING ONLY: send that text to phone B through any channel. In real use you will show a QR code in person (step 4d).</span><span data-l="fa">فقط برای تست: آن متن را از هر راهی به گوشی B بفرست. در استفادهٔ واقعی کد QR را حضوری نشان می‌دهی (مرحلهٔ ۴d).</span><span data-l="ckb">تەنها بۆ تاقیکردنەوە: ئەو دەقە بە هەر ڕێگایەک بۆ مۆبایلی B بنێرە. لە بەکارهێنانی ڕاستەقینە کۆدی QR بە ڕووبەڕوو نیشان دەدەیت (قۆناغی ٤d).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c6"><span><span data-l="en">Phone B: Chats, Add by invitation, Paste, give the person a name, Add. Within about a minute and a half it says Added.</span><span data-l="fa">گوشی B: گفتگوها، «افزودن با دعوت‌نامه»، «چسباندن»، یک نام برای آن شخص بگذار، «اضافه کن». ظرف حدود یک دقیقه و نیم می‌گوید «اضافه شد».</span><span data-l="ckb">مۆبایلی B: گفتوگۆکان، «زیادکردن بە بانگهێشتنامە»، «لکاندن»، ناوێک بۆ ئەو کەسە دابنێ، «زیاد بکە». لە نزیکەی یەک خولەک و نیودا دەڵێت «زیاد کرا».</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c7"><span><span data-l="en">Both phones now list each other. On B the contact says Compared in person; on A it says Not compared in person yet. A's list shows the name you typed when creating the invitation.</span><span data-l="fa">هر دو گوشی حالا همدیگر را فهرست می‌کنند. در B مخاطب «حضوری مقایسه شده» است؛ در A «هنوز حضوری مقایسه نشده». فهرست A نامی را نشان می‌دهد که موقع ساخت دعوت‌نامه نوشتی.</span><span data-l="ckb">هەردوو مۆبایل ئێستا یەکتر لیست دەکەن. لە B پەیوەندیکەر «بە ڕووبەڕوو بەراورد کراوە»؛ لە A «هێشتا بە ڕووبەڕوو بەراورد نەکراوە». لیستی A ئەو ناوە نیشان دەدات کە لە کاتی دروستکردنی بانگهێشتنامە نووسیت.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c8"><span><span data-l="en">Compare the short code on each contact card with the other phone's Settings, Your ID. They must be identical (this is the real check against a photographed invitation).</span><span data-l="fa">کد کوتاه روی کارت هر مخاطب را با «شناسهٔ تو» در تنظیمات گوشی دیگر مقایسه کن. باید یکسان باشند (این بررسی واقعی در برابر دعوت‌نامهٔ عکس‌گرفته‌شده است).</span><span data-l="ckb">کۆدی کورت لەسەر کارتی هەر پەیوەندیکەرێک بەراورد بکە لەگەڵ «کۆدی ناسنامەکەت»ی ڕێکخستنەکانی مۆبایلی تر. دەبێت وەک یەک بن (ئەمە پشکنینی ڕاستەقینەیە بەرامبەر بانگهێشتنامەی وێنەگیراو).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c9"><span><span data-l="en">On both phones press Check connection on the contact: it says Reachable, and the key matches.</span><span data-l="fa">روی هر دو گوشی «بررسی اتصال» را روی مخاطب بزن: می‌گوید «در دسترس است و کلید درست است».</span><span data-l="ckb">لەسەر هەردوو مۆبایل «پشکنینی پەیوەندی» لەسەر پەیوەندیکەر دابگرە: دەڵێت «بەردەستە و کلیلەکە دروستە».</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c10"><span><span data-l="en">Use the same invitation text again (on B, or on a third phone): you get No answer. An invitation works only once.</span><span data-l="fa">همان متن دعوت‌نامه را دوباره استفاده کن (در B یا روی گوشی سوم): «جوابی نیامد». دعوت‌نامه فقط یک بار کار می‌کند.</span><span data-l="ckb">هەمان دەقی بانگهێشتنامە دووبارە بەکاربهێنە (لە B یان لەسەر مۆبایلی سێیەم): «وەڵام نەهات». بانگهێشتنامە تەنها یەک جار کار دەکات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c11"><span><span data-l="en">Let phone A lock, then press Check connection on B: No answer (A answers only while unlocked). Unlock A and try again: Reachable.</span><span data-l="fa">بگذار گوشی A قفل شود، بعد در B «بررسی اتصال» را بزن: «جوابی نیامد» (A فقط وقتی قفل‌باز است جواب می‌دهد). A را باز کن و دوباره امتحان کن: «در دسترس است».</span><span data-l="ckb">با مۆبایلی A قفڵ بێت، پاشان لە B «پشکنینی پەیوەندی» دابگرە: «وەڵام نەهات» (A تەنها کاتێک قفڵی کراوەیە وەڵام دەداتەوە). A بکەرەوە و دووبارە هەوڵبدەرەوە: «بەردەستە».</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="c12"><span><span data-l="en">If something fails, tell me which check number and the exact message you saw on each phone.</span><span data-l="fa">اگر چیزی شکست خورد، شمارهٔ مورد و متن دقیقی را که روی هر گوشی دیدی برایم بفرست.</span><span data-l="ckb">ئەگەر شتێک شکستی هێنا، ژمارەی خاڵەکە و دەقە ورددەکەی کە لەسەر هەر مۆبایلێک بینیت بۆم بنێرە.</span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -1235,6 +1293,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>Emergency PIN and wipe: an empty app may not convince an informed adversary, copies made before the wipe are not affected, and erasing relies on the Android Keystore really deleting the key.</li>
     <li>Tor: with Direct (and in Automatic's first 45 seconds) your network operator can see that this phone uses Tor. Bridges help but are not magic: the built-in lists can be blocked, and Snowflake and obfs4 are untested in a really blocking network. Tor's local ports could be used by another app on the phone.</li>
     <li>Your onion address: anyone who knows it can connect and see that you are online; the real protocol will require a proof of identity (step 4c). The address is not yet signed by your identity.</li>
+    <li>Adding contacts runs over Tor for the first time in step 4c-2 and has only been tested over local sockets so far. The invitation text is sent over a network during this test; that is not how it will be used.</li>
     <li>Chat encryption (Noise) is implemented by me from the specification and passes the official vectors, but has not been audited. It gives forward secrecy per connection, not the Double Ratchet's healing after a break-in.</li>
     <li>The contact database upgrade (version 1 to 2) has not run on a real phone yet. A failed upgrade is undone, so data is safe, but contacts would not load until it is fixed.</li>
   </ul>
@@ -1250,6 +1309,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>رمز اضطراری و پاک‌سازی: برنامهٔ خالی ممکن است حریف مطلع را قانع نکند، کپی‌هایی که قبل از پاک‌سازی گرفته شده تغییر نمی‌کنند، و پاک شدن به این وابسته است که Android Keystore واقعاً کلید را حذف کند.</li>
     <li>Tor: با «مستقیم» (و در ۴۵ ثانیهٔ اول حالت «خودکار») اپراتور شبکه می‌تواند ببیند این گوشی از Tor استفاده می‌کند. پل‌ها کمک می‌کنند ولی جادو نیستند: فهرست‌های داخلی ممکن است مسدود شوند، و Snowflake و obfs4 در یک شبکهٔ واقعاً مسدودکننده تست نشده‌اند. پورت‌های محلی Tor را برنامهٔ دیگری روی گوشی می‌تواند استفاده کند.</li>
     <li>آدرس onion تو: هر کس آن را بداند می‌تواند وصل شود و ببیند آنلاین هستی؛ پروتکل واقعی اثبات هویت می‌خواهد (مرحلهٔ ۴c). آدرس هنوز با هویتت امضا نشده.</li>
+    <li>افزودن مخاطب در مرحلهٔ 4c-2 برای اولین بار روی Tor اجرا می‌شود و تا اینجا فقط روی سوکت‌های محلی تست شده. در این تست متن دعوت‌نامه از طریق شبکه فرستاده می‌شود؛ روش استفادهٔ واقعی این نیست.</li>
     <li>رمزنگاری گفتگو (Noise) را خودم از روی مشخصات پیاده کرده‌ام و بردارهای رسمی را پاس می‌کند، ولی audit نشده. forward secrecy در سطح هر اتصال می‌دهد، نه «ترمیم بعد از نفوذ» Double Ratchet.</li>
     <li>ارتقای دیتابیس مخاطبین (نسخهٔ ۱ به ۲) هنوز روی گوشی واقعی اجرا نشده. ارتقای ناموفق برگردانده می‌شود، پس اطلاعات سالم است، ولی تا اصلاحش مخاطبین بارگذاری نمی‌شوند.</li>
   </ul>
@@ -1265,6 +1325,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     <li>PINی بەپەلە و سڕینەوە: ئەپێکی بەتاڵ ڕەنگە دوژمنێکی ئاگادار قایل نەکات، ئەو کۆپیانەی پێش سڕینەوە گیراون ناگۆڕێن، و سڕینەوە پشت دەبەستێت بەوەی Android Keystore بەڕاستی کلیلەکە بسڕێتەوە.</li>
     <li>Tor: بە «ڕاستەوخۆ» (و لە ٤٥ چرکەی یەکەمی «خۆکار») ئۆپەراتۆری تۆڕ دەتوانێت ببینێت ئەم مۆبایلە Tor بەکاردەهێنێت. پردەکان یارمەتی دەدەن بەڵام سیحر نین: لیستە ناوخۆییەکان دەکرێت بلۆک بکرێن، و Snowflake و obfs4 لە تۆڕێکی بەڕاستی بلۆککەر تاقی نەکراونەتەوە. پۆرتە ناوخۆییەکانی Tor ئەپێکی تر لەسەر مۆبایل دەتوانێت بەکاری بهێنێت.</li>
     <li>ناونیشانی onionی تۆ: هەر کەسێک بیزانێت دەتوانێت پەیوەندی بکات و ببینێت ئۆنلاینیت؛ پرۆتۆکۆلی ڕاستەقینە بەڵگەی ناسنامە دەخوازێت (قۆناغی ٤c). ناونیشانەکە هێشتا بە ناسنامەکەت واژۆ نەکراوە.</li>
+    <li>زیادکردنی پەیوەندیکەر لە قۆناغی 4c-2 بۆ یەکەم جار لەسەر Tor کار دەکات و تا ئێستا تەنها لەسەر سۆکێتی ناوخۆیی تاقی کراوەتەوە. لەم تاقیکردنەوەیەدا دەقی بانگهێشتنامە لە ڕێگای تۆڕەوە دەنێردرێت؛ شێوازی ڕاستەقینە ئەوە نییە.</li>
     <li>نهێنیکردنی گفتوگۆ (Noise) من خۆم لە دیاریکراوەکانەوە جێبەجێم کردووە و بەردە فەرمییەکان تێدەپەڕێنێت، بەڵام audit نەکراوە. forward secrecy لە ئاستی هەر پەیوەندییەک دەدات، نەک «چاکبوونەوە دوای دەستدرێژی»ی Double Ratchet.</li>
     <li>نوێکردنەوەی داتابەیسی پەیوەندیکەران (وەشانی ١ بۆ ٢) هێشتا لەسەر مۆبایلی ڕاستەقینە کار نەکردووە. نوێکردنەوەی سەرنەکەوتوو دەگەڕێندرێتەوە، بۆیە زانیاری پارێزراوە، بەڵام تا چاککردنی پەیوەندیکەران بار ناکرێن.</li>
   </ul>
@@ -1301,7 +1362,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     auto:        { fa: 'خودکار', ckb: 'خۆکار', en: 'Auto' },
     light:       { fa: 'روشن', ckb: 'ڕووناک', en: 'Light' },
     dark:        { fa: 'تیره', ckb: 'تاریک', en: 'Dark' },
-    sfoot:       { fa: 'مرحلهٔ ۴c-1 · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٤c-1 · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 4c-1 · docs are updated together with the code' },
+    sfoot:       { fa: 'مرحلهٔ ۴c-2 · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٤c-2 · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 4c-2 · docs are updated together with the code' },
     copy:        { fa: 'کپی', ckb: 'کۆپی', en: 'Copy' },
     copied:      { fa: 'کپی شد ✓', ckb: 'کۆپی کرا ✓', en: 'Copied ✓' },
     failed:      { fa: 'کپی نشد', ckb: 'کۆپی نەکرا', en: 'Copy failed' },

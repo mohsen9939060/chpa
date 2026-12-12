@@ -12,6 +12,9 @@ interface ContactDao {
     @Query("SELECT * FROM contact ORDER BY displayName COLLATE NOCASE")
     fun all(): List<ContactEntity>
 
+    @Query("SELECT * FROM contact WHERE id = :id LIMIT 1")
+    fun byId(id: Long): ContactEntity?
+
     @Query("SELECT * FROM contact WHERE identityKey = :identityKey LIMIT 1")
     fun byIdentity(identityKey: ByteArray): ContactEntity?
 

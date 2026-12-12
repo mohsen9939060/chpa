@@ -8,11 +8,11 @@ import java.util.concurrent.Executor
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * Local listener that Tor forwards connections to. It only listens on 127.0.0.1, so nothing but the
- * Tor process on this phone can reach it. In step 3b it only answers the PING test; it never reads more
- * than one short line, times out quickly and handles a few connections at a time.
+ * Local listener that Tor forwards connections to. It only listens on 127.0.0.1, so nothing but the Tor
+ * process on this phone can reach it. Each connection is handed to [handler] on a background thread; at most
+ * [MAX_ACTIVE] connections are served at the same time and the others are closed at once.
  */
-class OnionListener(private val executor: Executor) {
+class OnionListener(private val executor: Executor, private val handler: (Socket) -> Unit) {
 
     private val server = ServerSocket(0, BACKLOG, InetAddress.getByName("127.0.0.1"))
     private val active = AtomicInteger(0)
@@ -49,26 +49,14 @@ class OnionListener(private val executor: Executor) {
             }
             executor.execute {
                 try {
-                    handle(socket)
+                    handler(socket)
+                } catch (e: Exception) {
+                    // Any error just ends this connection.
                 } finally {
                     active.decrementAndGet()
                     closeQuietly(socket)
                 }
             }
-        }
-    }
-
-    private fun handle(socket: Socket) {
-        try {
-            socket.soTimeout = READ_TIMEOUT_MS
-            val line = BoundedLineReader.readLine(socket.getInputStream(), SelfTestProtocol.MAX_LINE) ?: return
-            val reply = SelfTestProtocol.replyFor(line) ?: return
-            socket.getOutputStream().apply {
-                write(reply.toByteArray(Charsets.UTF_8))
-                flush()
-            }
-        } catch (e: IOException) {
-            // A broken or slow connection: just drop it.
         }
     }
 
@@ -83,6 +71,5 @@ class OnionListener(private val executor: Executor) {
     private companion object {
         const val BACKLOG = 16
         const val MAX_ACTIVE = 8
-        const val READ_TIMEOUT_MS = 5_000
     }
 }

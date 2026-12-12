@@ -227,3 +227,19 @@ over Tor (replaces the PING listener), **4d** QR code (show and scan).
 - 92 pure unit tests pass locally, including full handshakes over loopback sockets (success, one-time use, expiry, stranger, wrong address,
   wrong identity, key mismatch, failure to store, self test).
 
+## Step 4c-2 notes (D26)
+
+- **D26 `SessionHub`** connects the pure protocol to the app. Incoming: the onion listener (`OnionListener`, loopback only, 8 connections at
+  most) hands each socket to `SessionHub.handleIncoming`, which runs `SessionHandshake.accept` inside `AppLock.withDataKey`: the identity,
+  the chat key (derived per call and wiped afterwards), the signer and the contact list come from the encrypted database. Locked app = silence.
+  Outgoing: `dial` opens a SOCKS connection through Tor to an unresolved `<onion>.onion` name and runs `SessionHandshake.connect`.
+- **Invitations**: `InviteBook` (memory only, 3 open, 15 minutes, one use, constant-time comparison) is emptied by `AppLock.lock()`.
+  The inviter names the invitee at creation. The invited friend stores the inviter as VERIFIED, the inviter stores the friend as UNVERIFIED.
+- **Check connection** = a real `HELLO` session; `Reachable` also verifies identity, chat key and address. The first successful HELLO of a
+  contact without a pinned chat key pins it.
+- **Self test** ("Test: connect to myself") is now a real session from our own identity and chat key; the PING test protocol of step 3b was removed.
+- **Events**: `ContactEvents` tells `ContactsViewModel` to reload when the server added a contact.
+- **Open work**: exact check of rejected-duplicate behaviour on a real phone, rate limiting beyond the connection cap, answering while
+  locked (needs a design for step 5), QR (4d).
+- 95 pure unit tests pass locally.
+

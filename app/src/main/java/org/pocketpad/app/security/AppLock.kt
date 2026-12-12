@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.pocketpad.app.data.AppData
 import org.pocketpad.app.onion.OnionManager
+import org.pocketpad.app.session.SessionState
 import org.pocketpad.app.tor.TorManager
 import org.pocketpad.app.security.vault.KeystoreSecretWrapper
 import org.pocketpad.app.security.vault.LockoutPolicy
@@ -103,6 +104,7 @@ class AppLock private constructor(context: Context) {
             dataKey?.fill(0)
             dataKey = null
             backgroundedAtMs = 0L
+            SessionState.invites.clear()
             _unlocked.value = false
         }
     }

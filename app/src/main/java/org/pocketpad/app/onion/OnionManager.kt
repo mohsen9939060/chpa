@@ -2,9 +2,6 @@ package org.pocketpad.app.onion
 
 import android.content.Context
 import java.io.IOException
-import java.net.InetSocketAddress
-import java.net.Proxy
-import java.net.Socket
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,6 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.pocketpad.app.security.AppLock
+import org.pocketpad.app.session.SessionHub
 import org.pocketpad.app.tor.TorManager
 import org.pocketpad.app.tor.TorPhase
 
@@ -75,34 +73,21 @@ class OnionManager private constructor(context: Context) {
         control.execute { stopLocal() }
     }
 
-    /** Connects to our own address through Tor and checks the answer. Takes up to a minute and a half. */
+    /** The address of the published service (56 characters, without ".onion"), or null when it is not published. */
+    fun currentOnion(): String? = onion
+
+    /** Connects to our own address through Tor with a real session and checks the answer. Takes up to a minute and a half. */
     fun selfTest() {
-        val address = onion ?: return
+        if (onion == null) return
         if (_state.value.selfTest == SelfTestState.RUNNING) return
         _state.update { it.copy(selfTest = SelfTestState.RUNNING) }
         ioExecutor.execute {
             val ok = try {
-                runPing(address)
+                SessionHub.get(app).selfTest()
             } catch (e: Exception) {
                 false
             }
             _state.update { it.copy(selfTest = if (ok) SelfTestState.OK else SelfTestState.FAILED) }
-        }
-    }
-
-    private fun runPing(address: String): Boolean {
-        val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress("127.0.0.1", TorManager.SOCKS_PORT))
-        return Socket(proxy).use { socket ->
-            socket.soTimeout = SELF_TEST_TIMEOUT_MS
-            // An unresolved address makes Tor resolve the onion name, so nothing is looked up locally.
-            socket.connect(InetSocketAddress.createUnresolved("$address.onion", ONION_PORT), SELF_TEST_TIMEOUT_MS)
-            val nonce = SelfTestProtocol.newNonce()
-            socket.getOutputStream().apply {
-                write(SelfTestProtocol.pingLine(nonce).toByteArray(Charsets.UTF_8))
-                flush()
-            }
-            val line = BoundedLineReader.readLine(socket.getInputStream(), SelfTestProtocol.MAX_LINE)
-            line != null && SelfTestProtocol.isValidPong(nonce, line)
         }
     }
 
@@ -117,7 +102,7 @@ class OnionManager private constructor(context: Context) {
         var newListener: OnionListener? = null
         try {
             val lock = AppLock.get(app)
-            newListener = OnionListener(ioExecutor).also { it.start() }
+            newListener = OnionListener(ioExecutor) { socket -> SessionHub.get(app).handleIncoming(socket) }.also { it.start() }
 
             val saved = store.read()?.let { blob -> lock.withDataKey { key -> OnionStoreFormat.open(blob, key) } }
             val props = wrapper.publishHiddenService(newListener.port, ONION_PORT, saved?.privateKey)
@@ -167,7 +152,6 @@ class OnionManager private constructor(context: Context) {
     companion object {
         /** The port other phones connect to (the "virtual" port of the onion service). */
         const val ONION_PORT = 7777
-        private const val SELF_TEST_TIMEOUT_MS = 90_000
 
         @Volatile
         private var instance: OnionManager? = null
