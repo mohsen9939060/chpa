@@ -146,7 +146,7 @@
     <string name="invite_done">تەواو</string>
     <string name="invite_copy">کۆپی</string>
     <string name="invite_created">بانگهێشتنامە دروست کرا. یەک جار و تا %1$d خولەک کار دەکات. ئەم ئەپە کراوە و قفڵکراو نەبێت بهێڵەرەوە تا هاوڕێکەت بەکاری بهێنێت.</string>
-    <string name="invite_warning">تەنها بۆ تاقیکردنەوە: لە بەکارهێنانی ڕاستەقینە بە ڕووبەڕوو نیشانی بدە (کۆدی QR دێت). هەر کەسێک ئەم دەقە بە کات وەربگرێت دەتوانێت خۆی زیاد بکات.</string>
+    <string name="invite_warning">دەقی خوارەوە و دوگمەی کۆپی تەنها بۆ تاقیکردنەوەیە: هەر کەسێک ئەم دەقە بە کات وەربگرێت دەتوانێت خۆی زیاد بکات. لە بەکارهێنانی ڕاستەقینە تەنها کۆدی QR بە ڕووبەڕوو نیشان بدە.</string>
     <string name="invite_err_name">ناوێک بنووسە (زۆرینە ٤٠ پیت).</string>
     <string name="invite_err_too_many">لە پێشەوە ٣ بانگهێشتنامەی کراوەت هەیە. چاوەڕێ بکە یان یەکێک بەکاربهێنە.</string>
     <string name="invite_add_title">زیادکردن بە بانگهێشتنامە</string>
@@ -160,4 +160,10 @@
     <string name="invite_err_no_answer">وەڵام نەهات. ڕەنگە بانگهێشتنامەکە بەکارهاتبێت یان بەسەرچووبێت، یان مۆبایلی بەرامبەر ئۆفلاین، قفڵکراو یان نەگەیشتوو بێت.</string>
     <string name="invite_err_failed">لای بەرامبەر نەیتوانی بسەلمێنێت کێیە. هیچ شتێک زیاد نەکرا.</string>
     <string name="invite_err_storage">پەیوەندیکەر هەڵنەگیرا.</string>
+    <string name="invite_scan_button">سکانکردنی کۆدی QR</string>
+    <string name="invite_show_qr">با هاوڕێکەت ئەم کۆدە بە «زیادکردن بە بانگهێشتنامە» و «سکانکردنی کۆدی QR» سکان بکات.</string>
+    <string name="scan_title">سکانکردنی بانگهێشتنامە</string>
+    <string name="scan_hint">کامێرا ئاڕاستەی کۆدی QRی شاشەی هاوڕێکەت بکە. جێگیر بیگرە، نزیکەی ٢٠ سانتیمەتر دوور.</string>
+    <string name="scan_permission_needed">بۆ سکانکردنی کۆدەکە کامێرا پێویستە. دەتوانیت ڕێگە بدەیت، یان بگەڕێیتەوە و دەقی بانگهێشتنامە بلکێنیت.</string>
+    <string name="scan_allow">ڕێگەدان بە کامێرا</string>
 </resources>

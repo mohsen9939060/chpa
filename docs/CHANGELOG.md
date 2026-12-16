@@ -1,5 +1,11 @@
 # Changelog
 
+## Step 04d - QR code
+- The invitation is shown as a QR code (black on white, secure screen); "Add by invitation" has a "Scan QR code" button.
+- ZXing core for making and reading codes, CameraX for camera frames; no Google services. Camera permission asked only when scanning.
+- Invitation text in capitals for a compact QR code; only valid invitations are accepted from a scan.
+- 6 new tests with the real ZXing (101 pure tests pass locally).
+
 ## Step 04c-2 - Add contacts (first two-phone test)
 - Chats tab: Create invitation (name the invitee, copy the text), Add by invitation, and Check connection on every contact.
 - The onion listener now serves the real session protocol; the PING test of step 3b was removed and "Test: connect to myself" uses a real session.

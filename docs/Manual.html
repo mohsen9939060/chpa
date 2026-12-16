@@ -559,7 +559,7 @@ git config --global init.defaultBranch main</code></pre></div>
     <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
     <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
     <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
-unzip -q ~/Downloads/chpa-step-04c2.zip -d "$(dirname "$CHPA")"</code></pre></div>
+unzip -q ~/Downloads/chpa-step-04d.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
@@ -593,12 +593,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-04c2.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-04d.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 04c-2: add contacts"
+git commit -m "Step 04d: QR code"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -1257,6 +1257,53 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
 </div>
 </section>
 
+<!-- ================= QR code (Step 4d) ================= -->
+<section id="qr" data-title-en="Step 4d: QR code" data-title-fa="مرحلهٔ ۴d: کد QR" data-title-ckb="قۆناغی ٤d: کۆدی QR"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="qr code scan camera permission zxing camerax invitation in person">
+<h2 data-l="en">Step 4d: QR code</h2><h2 data-l="fa">مرحلهٔ ۴d: کد QR</h2><h2 data-l="ckb">قۆناغی ٤d: کۆدی QR</h2>
+<p class="lead" data-l="en">The invitation is now shown as a QR code that your friend scans in person. This is the real way to add someone; the text copy stays only for testing.</p>
+<p class="lead" data-l="fa">دعوت‌نامه حالا به‌صورت کد QR نشان داده می‌شود که دوستت حضوری اسکن می‌کند. این روش واقعی اضافه کردن کسی است؛ کپی متن فقط برای تست می‌ماند.</p>
+<p class="lead" data-l="ckb">بانگهێشتنامە ئێستا وەک کۆدی QR نیشان دەدرێت کە هاوڕێکەت بە ڕووبەڕوو سکانی دەکات. ئەمە ڕێگای ڕاستەقینەی زیادکردنی کەسێکە؛ کۆپیکردنی دەق تەنها بۆ تاقیکردنەوە دەمێنێتەوە.</p>
+<ul data-l="en">
+  <li><b>Showing:</b> the code is drawn on the screen, always black on white. The screen is protected against screenshots, so only a camera pointed at it can copy it. The invitation inside is the same one-time, 15-minute invitation.</li>
+  <li><b>Scanning:</b> the camera opens only when you press "Scan QR code", and the permission is asked for at that moment. The app reads each camera image for a QR code and accepts only a valid invitation; nothing is saved or sent, and the camera stops when you leave the screen.</li>
+  <li><b>No Google services.</b> QR codes are made and read with ZXing (open source, pure Java) and CameraX only supplies the images. There is no ML Kit and no Google Play Services, so the app still works on phones without them and stays possible for F-Droid.</li>
+  <li><b>Small codes:</b> the invitation is written in capital letters, which lets the QR code use its compact mode: it stays under 80 squares wide and is easy to scan.</li>
+  <li>If you deny the camera, the app keeps working: you can paste the invitation text instead.</li>
+</ul>
+<ul data-l="fa">
+  <li><b>نمایش:</b> کد روی صفحه کشیده می‌شود، همیشه سیاه روی سفید. صفحه در برابر اسکرین‌شات محافظت شده، پس فقط دوربینی که رویش گرفته شود می‌تواند آن را کپی کند. دعوت‌نامهٔ داخلش همان دعوت‌نامهٔ یک‌بارمصرف ۱۵ دقیقه‌ای است.</li>
+  <li><b>اسکن:</b> دوربین فقط وقتی «اسکن کد QR» را بزنی باز می‌شود و مجوز همان لحظه خواسته می‌شود. برنامه هر تصویر دوربین را برای کد QR می‌خواند و فقط دعوت‌نامهٔ معتبر را می‌پذیرد؛ چیزی ذخیره یا ارسال نمی‌شود و دوربین با خروج از صفحه خاموش می‌شود.</li>
+  <li><b>بدون سرویس‌های Google.</b> کدهای QR با ZXing (متن‌باز، Java خالص) ساخته و خوانده می‌شوند و CameraX فقط تصویر می‌دهد. نه ML Kit داریم نه Google Play Services، پس برنامه روی گوشی‌های بدون آن‌ها هم کار می‌کند و برای F-Droid ممکن می‌ماند.</li>
+  <li><b>کد کوچک:</b> دعوت‌نامه با حروف بزرگ نوشته می‌شود که QR را در حالت فشرده نگه می‌دارد: عرضش زیر ۸۰ مربع می‌ماند و اسکنش آسان است.</li>
+  <li>اگر دوربین را رد کنی، برنامه کار می‌کند: می‌توانی به‌جایش متن دعوت‌نامه را بچسبانی.</li>
+</ul>
+<ul data-l="ckb">
+  <li><b>نیشاندان:</b> کۆدەکە لەسەر شاشە دەکێشرێت، هەمیشە ڕەش لەسەر سپی. شاشەکە لە screenshot پارێزراوە، بۆیە تەنها کامێرایەک کە ئاراستەی بکرێت دەتوانێت کۆپی بکات. بانگهێشتنامەی ناوی هەمان بانگهێشتنامەی یەکجار و ١٥ خولەکییە.</li>
+  <li><b>سکانکردن:</b> کامێرا تەنها کاتێک دەکرێتەوە کە «سکانکردنی کۆدی QR» دابگریت و مۆڵەتەکەش لەو ساتەدا دەخوازرێت. ئەپەکە هەر وێنەیەکی کامێرا بۆ کۆدی QR دەخوێنێتەوە و تەنها بانگهێشتنامەی دروست قبوڵ دەکات؛ هیچ شتێک هەڵناگیرێت یان نانێردرێت و کامێرا کاتێک شاشەکە جێدەهێڵیت دەوەستێت.</li>
+  <li><b>بێ خزمەتگوزاری Google.</b> کۆدی QR بە ZXing (کۆدکراوە، Javaی خاو) دروست و دەخوێنرێتەوە و CameraX تەنها وێنە دەدات. نە ML Kit هەیە نە Google Play Services، بۆیە ئەپەکە لەسەر مۆبایلەکانی بێ ئەوانیش کار دەکات و بۆ F-Droid دەکرێت.</li>
+  <li><b>کۆدی بچووک:</b> بانگهێشتنامە بە پیتی گەورە دەنووسرێت کە QR لە دۆخی پەستاو دەهێڵێتەوە: پانییەکەی لە ژێر ٨٠ چوارگۆشە دەمێنێتەوە و سکانکردنی ئاسانە.</li>
+  <li>ئەگەر کامێرا ڕەت بکەیتەوە، ئەپەکە کار دەکات: دەتوانیت لە جیاتی ئەوە دەقی بانگهێشتنامە بلکێنیت.</li>
+</ul>
+<div class="callout warn"><span class="ic">!</span><div>
+  <p data-l="en"><b>Honest limits.</b> The QR round trip is tested here with the real ZXing (including turned and small pictures), but I could not test a real camera. Anyone who points a camera at your screen while the code is shown, or sees it over your shoulder, can copy it; that is why it is one-time, expires after 15 minutes, and why you compare the short codes in person afterwards. The camera permission stays granted until you remove it in Android settings; the app uses it only on the scan screen.</p>
+  <p data-l="fa"><b>محدودیت‌های صادقانه.</b> رفت‌وبرگشت QR اینجا با ZXing واقعی تست شده (از جمله تصویر چرخیده و کوچک)، ولی نتوانستم دوربین واقعی را تست کنم. هر کس وقتی کد نشان داده می‌شود دوربینی روی صفحه‌ات بگیرد یا از پشت شانه‌ات ببیند می‌تواند آن را کپی کند؛ برای همین یک‌بارمصرف است، بعد از ۱۵ دقیقه منقضی می‌شود، و بعدش کدهای کوتاه را حضوری مقایسه می‌کنی. مجوز دوربین تا وقتی در تنظیمات اندروید برنداری باقی می‌ماند؛ برنامه فقط در صفحهٔ اسکن از آن استفاده می‌کند.</p>
+  <p data-l="ckb"><b>سنووری ڕاستگۆیانە.</b> گەشتی QR لێرە بە ZXingی ڕاستەقینە تاقی کراوەتەوە (لەوانە وێنەی چەماوە و بچووک)، بەڵام نەمتوانی کامێرای ڕاستەقینە تاقی بکەمەوە. هەر کەسێک کاتێک کۆدەکە نیشان دەدرێت کامێرایەک ئاراستەی شاشەکەت بکات یان لە پشت شانتەوە ببینێت دەتوانێت کۆپی بکات؛ لەبەر ئەوەیە یەکجارییە، دوای ١٥ خولەک بەسەردەچێت، و دواتر کۆدە کورتەکان بە ڕووبەڕوو بەراورد دەکەیت. مۆڵەتی کامێرا تا لە ڕێکخستنەکانی ئەندرۆید نەیسڕیتەوە دەمێنێتەوە؛ ئەپەکە تەنها لە شاشەی سکان بەکاری دەهێنێت.</p>
+</div></div>
+<div class="cl" data-cl="step4d">
+  <div class="cl-head"><b data-l="en">Step 4d checks (two phones)</b><b data-l="fa">بررسی‌های مرحلهٔ ۴d (دو گوشی)</b><b data-l="ckb">پشکنینەکانی قۆناغی ٤d (دوو مۆبایل)</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="q1"><span><span data-l="en">The build and the unit tests are green (101 pure tests, including QR codes made and read with the real ZXing).</span><span data-l="fa">ساخت و unit testها سبز هستند (۱۰۱ تست، از جمله QR که با ZXing واقعی ساخته و خوانده می‌شود).</span><span data-l="ckb">دروستکردن و unit testەکان سەوزن (١٠١ تێست، لەوانە QR کە بە ZXingی ڕاستەقینە دروست و دەخوێنرێتەوە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="q2"><span><span data-l="en">Phone A: Create invitation, type a name, Create: a square QR code is shown, black on white (also in the dark theme).</span><span data-l="fa">گوشی A: «ساخت دعوت‌نامه»، یک نام بنویس، «بساز»: یک کد QR مربع نشان داده می‌شود، سیاه روی سفید (در تم تیره هم).</span><span data-l="ckb">مۆبایلی A: «دروستکردنی بانگهێشتنامە»، ناوێک بنووسە، «دروست بکە»: کۆدی QRی چوارگۆشە نیشان دەدرێت، ڕەش لەسەر سپی (لە ڕووکاری تاریکیش).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="q3"><span><span data-l="en">Phone B: Add by invitation, Scan QR code. Only now does the app ask for the camera permission (not before). Allow it: the camera opens.</span><span data-l="fa">گوشی B: «افزودن با دعوت‌نامه»، «اسکن کد QR». فقط همین‌جا برنامه مجوز دوربین می‌خواهد (نه قبل از آن). اجازه بده: دوربین باز می‌شود.</span><span data-l="ckb">مۆبایلی B: «زیادکردن بە بانگهێشتنامە»، «سکانکردنی کۆدی QR». تەنها ئێرە ئەپەکە مۆڵەتی کامێرا دەخوازێت (نەک پێشتر). ڕێگە بدە: کامێرا دەکرێتەوە.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="q4"><span><span data-l="en">Hold the camera about 20 cm from A's screen: the invitation text fills in by itself and you return to the dialog. Give the person a name, Add: it says Added.</span><span data-l="fa">دوربین را حدود ۲۰ سانتی‌متر از صفحهٔ A نگه دار: متن دعوت‌نامه خودش پر می‌شود و به پنجره برمی‌گردی. یک نام بده، «اضافه کن»: «اضافه شد» می‌گوید.</span><span data-l="ckb">کامێرا نزیکەی ٢٠ سانتیمەتر لە شاشەی A بگرە: دەقی بانگهێشتنامە خۆی پڕ دەبێتەوە و دەگەڕێیتەوە بۆ پەنجەرەکە. ناوێک بدە، «زیاد بکە»: دەڵێت «زیاد کرا».</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="q5"><span><span data-l="en">Scanning something else (for example a QR code of a website) is ignored: the camera keeps looking and nothing is added.</span><span data-l="fa">اسکن چیز دیگری (مثلاً QR یک وب‌سایت) نادیده گرفته می‌شود: دوربین به جستجو ادامه می‌دهد و چیزی اضافه نمی‌شود.</span><span data-l="ckb">سکانکردنی شتێکی تر (بۆ نموونە QRی ماڵپەڕێک) فەرامۆش دەکرێت: کامێرا بەردەوام دەگەڕێت و هیچ شتێک زیاد ناکرێت.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="q6"><span><span data-l="en">Cancel in the scanner returns to the dialog. If you deny the camera, the scanner explains it and pasting the text still works.</span><span data-l="fa">«انصراف» در اسکنر به پنجره برمی‌گرداند. اگر دوربین را رد کنی، اسکنر توضیح می‌دهد و چسباندن متن هنوز کار می‌کند.</span><span data-l="ckb">«پاشگەزبوونەوە» لە سکانەرەکە دەگەڕێنێتەوە بۆ پەنجەرەکە. ئەگەر کامێرا ڕەت بکەیتەوە، سکانەرەکە ڕوونی دەکاتەوە و لکاندنی دەق هێشتا کار دەکات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="q7"><span><span data-l="en">Android Settings, Apps, this app, Permissions now lists Camera. Denying it afterwards is fine: everything except scanning keeps working.</span><span data-l="fa">تنظیمات اندروید، برنامه‌ها، این برنامه، دسترسی‌ها حالا «دوربین» را فهرست می‌کند. بعداً رد کردنش مشکلی ندارد: همه‌چیز جز اسکن کار می‌کند.</span><span data-l="ckb">ڕێکخستنەکانی ئەندرۆید، ئەپەکان، ئەم ئەپە، مۆڵەتەکان ئێستا «کامێرا» لیست دەکات. دواتر ڕەتکردنەوەی کێشە نییە: هەموو شتێک جگە لە سکان کار دەکات.</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="q8"><span><span data-l="en">Compare the short codes in person as in step 4c-2 (the code on the contact card must equal the other phone's Your ID).</span><span data-l="fa">کدهای کوتاه را مثل مرحلهٔ 4c-2 حضوری مقایسه کن (کد روی کارت مخاطب باید با «شناسهٔ تو» در گوشی دیگر یکی باشد).</span><span data-l="ckb">کۆدە کورتەکان وەک قۆناغی 4c-2 بە ڕووبەڕوو بەراورد بکە (کۆدی سەر کارتی پەیوەندیکەر دەبێت لەگەڵ «کۆدی ناسنامەکەت»ی مۆبایلی تر یەک بێت).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="q9"><span><span data-l="en">If scanning is hard (glare, dim screen, shaking), tell me the phones, the distance and the brightness you used.</span><span data-l="fa">اگر اسکن سخت بود (انعکاس نور، صفحهٔ کم‌نور، لرزش)، مدل گوشی‌ها، فاصله و روشنایی را بگو.</span><span data-l="ckb">ئەگەر سکان قورس بوو (ڕەنگدانەوەی ڕووناکی، شاشەی کەمڕووناک، لەرزین)، مۆدێلی مۆبایلەکان، دووری و ڕووناکییەکە بڵێ.</span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -1362,7 +1409,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     auto:        { fa: 'خودکار', ckb: 'خۆکار', en: 'Auto' },
     light:       { fa: 'روشن', ckb: 'ڕووناک', en: 'Light' },
     dark:        { fa: 'تیره', ckb: 'تاریک', en: 'Dark' },
-    sfoot:       { fa: 'مرحلهٔ ۴c-2 · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٤c-2 · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 4c-2 · docs are updated together with the code' },
+    sfoot:       { fa: 'مرحلهٔ ۴d · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٤d · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 4d · docs are updated together with the code' },
     copy:        { fa: 'کپی', ckb: 'کۆپی', en: 'Copy' },
     copied:      { fa: 'کپی شد ✓', ckb: 'کۆپی کرا ✓', en: 'Copied ✓' },
     failed:      { fa: 'کپی نشد', ckb: 'کۆپی نەکرا', en: 'Copy failed' },

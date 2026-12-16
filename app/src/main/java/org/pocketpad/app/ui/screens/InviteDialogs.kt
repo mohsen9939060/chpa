@@ -52,6 +52,10 @@ fun InviteCreateDialog(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Spacer(Modifier.height(8.dp))
+                    QrCodeImage(inviteText = created.text, modifier = Modifier.fillMaxWidth())
+                    Spacer(Modifier.height(4.dp))
+                    Text(text = stringResource(R.string.invite_show_qr), style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(8.dp))
                     Text(
                         text = created.text,
                         style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
@@ -124,11 +128,13 @@ private fun createError(result: InviteResult): String = when (result) {
 /** Asks for the invitation text and a name for the new contact, then connects through Tor. */
 @Composable
 fun InviteAddDialog(
+    initialText: String,
+    onScan: () -> Unit,
     onAdd: (String, String, (AddResult) -> Unit) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    var text by remember { mutableStateOf("") }
+    var text by remember(initialText) { mutableStateOf(initialText) }
     var name by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<AddResult?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -165,6 +171,7 @@ fun InviteAddDialog(
                                 }
                             },
                         ) { Text(stringResource(R.string.bridge_paste)) }
+                        TextButton(enabled = !busy, onClick = onScan) { Text(stringResource(R.string.invite_scan_button)) }
                     }
                     OutlinedTextField(
                         value = name,

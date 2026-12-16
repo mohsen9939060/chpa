@@ -146,7 +146,7 @@
     <string name="invite_done">Done</string>
     <string name="invite_copy">Copy</string>
     <string name="invite_created">Invitation created. It works once and for %1$d minutes. Keep this app open and unlocked until your friend has used it.</string>
-    <string name="invite_warning">For testing only: in real use, show it in person (a QR code is coming). Anyone who gets this text in time can add themselves.</string>
+    <string name="invite_warning">The text below and the Copy button are for testing only: anyone who gets this text in time can add themselves. In real use show only the QR code, in person.</string>
     <string name="invite_err_name">Enter a name (up to 40 characters).</string>
     <string name="invite_err_too_many">You already have 3 open invitations. Wait or use one.</string>
     <string name="invite_add_title">Add by invitation</string>
@@ -160,4 +160,10 @@
     <string name="invite_err_no_answer">No answer. The invitation may be used up or expired, or the other phone is offline, locked or not reachable.</string>
     <string name="invite_err_failed">The other side could not prove who it is. Nothing was added.</string>
     <string name="invite_err_storage">Could not save the contact.</string>
+    <string name="invite_scan_button">Scan QR code</string>
+    <string name="invite_show_qr">Let your friend scan this code with “Add by invitation”, “Scan QR code”.</string>
+    <string name="scan_title">Scan the invitation</string>
+    <string name="scan_hint">Point the camera at the QR code on your friend’s screen. Hold steady, about 20 centimetres away.</string>
+    <string name="scan_permission_needed">The camera is needed to scan the code. You can allow it, or go back and paste the invitation text instead.</string>
+    <string name="scan_allow">Allow the camera</string>
 </resources>

@@ -5,6 +5,10 @@
     <!-- Network access for Tor. WAKE_LOCK is added by the Tor wrapper library to keep Tor running. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Camera: only to scan the invitation QR code; asked for when the user presses Scan, never at start. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
     <!-- The wake lock helper library asks for this; we do not need it, so it is removed. -->
     <uses-permission
         android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"

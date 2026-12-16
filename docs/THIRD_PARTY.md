@@ -15,6 +15,8 @@ from memory and must be confirmed before any public release.
 | AndroidX (Room, Compose, Navigation, Lifecycle...) | app framework | Apache-2.0 | check |
 | Kotlin standard library | language runtime | Apache-2.0 | check |
 | Vazirmatn font (subset) | typeface in app and docs | SIL Open Font License 1.1 | check (see `tools/assets/FONT_NOTICE.md`) |
+| ZXing core 3.5.3 | making and reading QR codes | Apache-2.0 | verified (LICENSE of the project's repository) |
+| AndroidX CameraX 1.6.2 | camera images for the scanner | Apache-2.0 | check |
 | Noise test vectors (cacophony) | test data only, in `app/src/test/resources` | check (public test data; confirm the license) | check |
 | JUnit 4 | tests only, not shipped | EPL-1.0 | check |
 

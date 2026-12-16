@@ -45,12 +45,12 @@ gh auth status
 
 ```bash
 rm -rf /tmp/chpa-new && mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-04c2.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-04d.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short
-git commit -m "Step 04c-2: add contacts"
+git commit -m "Step 04d: QR code"
 git push
 gh run watch
 ```

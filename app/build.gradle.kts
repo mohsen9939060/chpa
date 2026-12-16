@@ -100,6 +100,13 @@ dependencies {
     implementation(libs.sqlcipher.android)
     implementation(libs.tink.android)
 
+    // QR codes: ZXing makes and reads them; CameraX only supplies camera frames (no ML Kit, no Play Services).
+    implementation(libs.zxing.core)
+    implementation(libs.androidx.camera.core)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.view)
+
     // Tor client wrapper (Briar), its wake lock helper, and the Tor and lyrebird binaries.
     implementation(libs.onionwrapper.android)
     implementation(libs.dont.kill.me.lib)

@@ -146,7 +146,7 @@
     <string name="invite_done">تمام</string>
     <string name="invite_copy">کپی</string>
     <string name="invite_created">دعوت‌نامه ساخته شد. یک بار و تا %1$d دقیقه کار می‌کند. این برنامه را باز و قفل‌باز نگه دار تا دوستت از آن استفاده کند.</string>
-    <string name="invite_warning">فقط برای تست: در استفادهٔ واقعی آن را حضوری نشان بده (کد QR می‌آید). هر کس این متن را به‌موقع بگیرد می‌تواند خودش را اضافه کند.</string>
+    <string name="invite_warning">متن زیر و دکمهٔ کپی فقط برای تست است: هر کس این متن را به‌موقع بگیرد می‌تواند خودش را اضافه کند. در استفادهٔ واقعی فقط کد QR را حضوری نشان بده.</string>
     <string name="invite_err_name">یک نام وارد کن (حداکثر ۴۰ نویسه).</string>
     <string name="invite_err_too_many">از قبل ۳ دعوت‌نامهٔ باز داری. صبر کن یا یکی را استفاده کن.</string>
     <string name="invite_add_title">افزودن با دعوت‌نامه</string>
@@ -160,4 +160,10 @@
     <string name="invite_err_no_answer">جوابی نیامد. شاید دعوت‌نامه استفاده شده یا منقضی شده، یا گوشی طرف مقابل آفلاین، قفل یا غیرقابل دسترس است.</string>
     <string name="invite_err_failed">طرف مقابل نتوانست اثبات کند کیست. چیزی اضافه نشد.</string>
     <string name="invite_err_storage">مخاطب ذخیره نشد.</string>
+    <string name="invite_scan_button">اسکن کد QR</string>
+    <string name="invite_show_qr">بگذار دوستت این کد را با «افزودن با دعوت‌نامه» و «اسکن کد QR» اسکن کند.</string>
+    <string name="scan_title">اسکن دعوت‌نامه</string>
+    <string name="scan_hint">دوربین را روی کد QR صفحهٔ دوستت بگیر. ثابت نگه دار، حدود ۲۰ سانتی‌متر دورتر.</string>
+    <string name="scan_permission_needed">برای اسکن کد به دوربین نیاز است. می‌توانی اجازه بدهی، یا برگردی و متن دعوت‌نامه را بچسبانی.</string>
+    <string name="scan_allow">اجازهٔ دوربین</string>
 </resources>

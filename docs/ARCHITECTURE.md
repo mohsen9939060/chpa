@@ -243,3 +243,17 @@ over Tor (replaces the PING listener), **4d** QR code (show and scan).
   locked (needs a design for step 5), QR (4d).
 - 95 pure unit tests pass locally.
 
+## Step 4d notes (D27)
+
+- **D27 QR codes without Google services.** ZXing core 3.5.3 (Apache-2.0, pure Java) makes and reads the codes; AndroidX CameraX 1.6.2 (verified
+  stable on developer.android.com) only delivers camera frames. No ML Kit, no Play Services (F-Droid compatible). The camera permission
+  (`CAMERA`, with `uses-feature camera required=false`) is requested only when the user presses "Scan QR code".
+- **Payload**: `InviteCodec.toQrText` = the invitation in capital letters, so the QR code uses alphanumeric mode: under 80 modules wide with
+  error correction M and a 2-module border. `decode` accepts both cases. The code is drawn on a canvas, black on white in every theme.
+- **Scan pipeline**: `ImageAnalysis` (keep only the latest frame) -> brightness plane -> `QrFrameDecoder` (ZXing `QRCodeReader`, TRY_HARDER, QR only) ->
+  accepted only if `InviteCodec.decode` succeeds -> the text goes into the "Add by invitation" dialog. Frames are never stored.
+- **Verified here with real ZXing** (6 tests): full round trip of an invitation, turned 90 and 180 degrees, a small picture (3 px per module), noise and empty
+  frames give nothing, a foreign QR code is read but is not an invitation, capitals give a much smaller code than mixed case.
+- **Not verified**: a real camera (focus, light, glare) and the CameraX API surface until the first CI build.
+- 101 pure unit tests pass locally.
+

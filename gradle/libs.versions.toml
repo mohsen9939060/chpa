@@ -19,6 +19,8 @@ onionwrapper = "0.1.7"
 tor = "0.4.9.15"
 lyrebird = "0.6.2"
 dontKillMe = "0.2.8"
+zxing = "3.5.3"                # QR codes (Apache-2.0, pure Java, no Google Play Services)
+camerax = "1.6.2"              # verified: stable CameraX release on developer.android.com
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -34,6 +36,11 @@ androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref =
 sqlcipher-android = { module = "net.zetetic:sqlcipher-android", version.ref = "sqlcipher" }
 onionwrapper-android = { module = "org.briarproject:onionwrapper-android", version.ref = "onionwrapper" }
 dont-kill-me-lib = { module = "org.briarproject:dont-kill-me-lib", version.ref = "dontKillMe" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+androidx-camera-core = { module = "androidx.camera:camera-core", version.ref = "camerax" }
+androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
+androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
 tink-android = { module = "com.google.crypto.tink:tink-android", version.ref = "tink" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
 

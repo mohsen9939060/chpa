@@ -29,6 +29,12 @@ object InviteCodec {
         return PREFIX + Base32.encode(payload + checksum(payload))
     }
 
+    /**
+     * The text put into a QR code: the same invitation in capital letters. Capitals and digits let the QR code use its
+     * compact "alphanumeric" mode, which makes the code much smaller and easier to scan. [decode] accepts both cases.
+     */
+    fun toQrText(inviteText: String): String = inviteText.uppercase()
+
     /** Reads an invitation; spaces, line breaks and dashes are ignored. Returns null for anything that is not valid. */
     fun decode(text: String): Invite? {
         val compact = text.filterNot { it.isWhitespace() || it == '-' }

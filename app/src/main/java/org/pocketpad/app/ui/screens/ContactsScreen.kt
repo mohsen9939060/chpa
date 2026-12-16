@@ -47,6 +47,23 @@ fun ContactsScreen(
 ) {
     var showCreate by remember { mutableStateOf(false) }
     var showAdd by remember { mutableStateOf(false) }
+    var showScanner by remember { mutableStateOf(false) }
+    var scanned by remember { mutableStateOf("") }
+
+    if (showScanner) {
+        QrScannerScreen(
+            onScanned = { text ->
+                scanned = text
+                showScanner = false
+                showAdd = true
+            },
+            onCancel = {
+                showScanner = false
+                showAdd = true
+            },
+        )
+        return
+    }
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(text = stringResource(R.string.chats_title), style = MaterialTheme.typography.titleLarge)
@@ -78,7 +95,20 @@ fun ContactsScreen(
     }
 
     if (showCreate) InviteCreateDialog(onCreate = onCreateInvite, onDismiss = { showCreate = false })
-    if (showAdd) InviteAddDialog(onAdd = onAddByInvite, onDismiss = { showAdd = false })
+    if (showAdd) {
+        InviteAddDialog(
+            initialText = scanned,
+            onScan = {
+                showAdd = false
+                showScanner = true
+            },
+            onAdd = onAddByInvite,
+            onDismiss = {
+                showAdd = false
+                scanned = ""
+            },
+        )
+    }
 }
 
 @Composable
