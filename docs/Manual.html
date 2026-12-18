@@ -559,7 +559,7 @@ git config --global init.defaultBranch main</code></pre></div>
     <div class="st" data-l="fa"><b>پروژه را باز کن (فقط بار اول)</b>ZIP را داخل پوشهٔ والد <code>$CHPA</code> باز کن. این کار پوشه‌ای به نام <code>chpa</code> داخل آن می‌سازد.</div>
     <div class="st" data-l="ckb"><b>پرۆژەکە بکەرەوە (تەنها یەکەم جار)</b>ZIP لەناو بوخچەی دایکی <code>$CHPA</code> بکەرەوە. ئەمە بوخچەیەک بە ناوی <code>chpa</code> لەناویدا دروست دەکات.</div>
     <div class="codewrap"><pre data-lang="bash"><code>mkdir -p "$(dirname "$CHPA")"
-unzip -q ~/Downloads/chpa-step-04d.zip -d "$(dirname "$CHPA")"</code></pre></div>
+unzip -q ~/Downloads/chpa-step-05a1.zip -d "$(dirname "$CHPA")"</code></pre></div>
   </li>
   <li>
     <div class="st" data-l="en"><b>Make the first commit</b>A commit is a saved snapshot of the project.</div>
@@ -593,12 +593,12 @@ git commit -m "Step 01: Android skeleton"</code></pre></div>
 <p class="lead" data-l="fa">هر مرحله یک ZIP کامل از پروژه می‌دهد. آن را جای دیگری باز کن و با نگه‌داشتن پوشهٔ مخفی <code>.git</code> داخل <code>$CHPA</code> همگام کن. بعد مثل هر پروژهٔ عادی commit و push کن.</p>
 <p class="lead" data-l="ckb">هەر قۆناغێک ZIPـێکی تەواوی پرۆژە دەدات. لە شوێنێکی تر بیکەرەوە و بە هێشتنەوەی بوخچەی شاراوەی <code>.git</code> لەگەڵ <code>$CHPA</code> هاوکاتی بکە. پاشان وەک هەر پرۆژەیەکی ئاسایی commit و push بکە.</p>
 <div class="codewrap"><pre data-lang="bash"><code>rm -rf /tmp/chpa-new &amp;&amp; mkdir /tmp/chpa-new
-unzip -q ~/Downloads/chpa-step-04d.zip -d /tmp/chpa-new
+unzip -q ~/Downloads/chpa-step-05a1.zip -d /tmp/chpa-new
 rsync -a --delete --exclude='.git' /tmp/chpa-new/chpa/ "$CHPA"/
 cd "$CHPA"
 git add -A
 git status --short       # review what changed
-git commit -m "Step 04d: QR code"
+git commit -m "Step 05a-1: message protocol"
 git push
 gh run watch             # follow the build (Ctrl+C to stop watching)</code></pre></div>
 <div class="callout warn"><span class="ic">!</span><div>
@@ -1304,6 +1304,46 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
 </div>
 </section>
 
+<!-- ================= Message protocol (Step 5a-1) ================= -->
+<section id="messages" data-title-en="Step 5a-1: message protocol" data-title-fa="مرحلهٔ ۵a-1: پروتکل پیام" data-title-ckb="قۆناغی ٥a-1: پرۆتۆکۆڵی پەیام"
+  data-group-en="On your phone" data-group-fa="روی گوشی" data-group-ckb="لەسەر مۆبایل" data-k="message chat protocol padding ack retry outbox foreground service notification locked key memory specialuse">
+<h2 data-l="en">Step 5a-1: message protocol</h2><h2 data-l="fa">مرحلهٔ ۵a-1: پروتکل پیام</h2><h2 data-l="ckb">قۆناغی ٥a-1: پرۆتۆکۆڵی پەیام</h2>
+<p class="lead" data-l="en">The rules for sending and receiving messages are written and tested. The screens and the database for messages come in step 5a-2, so nothing new shows on the phone yet.</p>
+<p class="lead" data-l="fa">قواعد فرستادن و گرفتن پیام نوشته و تست شده‌اند. صفحه‌ها و دیتابیس پیام‌ها در مرحلهٔ 5a-2 می‌آیند، پس هنوز چیز تازه‌ای روی گوشی دیده نمی‌شود.</p>
+<p class="lead" data-l="ckb">یاساکانی ناردن و وەرگرتنی پەیام نووسراون و تاقی کراونەتەوە. شاشەکان و داتابەیسی پەیامەکان لە قۆناغی 5a-2 دێن، بۆیە هێشتا هیچ شتێکی نوێ لەسەر مۆبایل نابینرێت.</p>
+<ul data-l="en">
+  <li><b>Same secure session.</b> A message travels inside the same encrypted session that already proves who is who. Only a known contact whose key matches can send; everyone else still gets silence.</li>
+  <li><b>Acknowledged one by one.</b> The receiver stores a message and then sends an acknowledgement; the sender sends the next one only after that. A message that was stored but whose acknowledgement got lost is simply sent again and stored once (each message has a random id).</li>
+  <li><b>Same size class.</b> Every frame is padded to a multiple of 256 bytes, so an observer of the encrypted traffic cannot tell "ok" from a paragraph (only coarse size classes show). A message may be at most 4096 bytes of text; control characters are refused.</li>
+  <li><b>Limits against abuse.</b> At most 256 messages per session, frames are checked strictly (wrong type, wrong padding, bad UTF-8 or a lying length ends the session), and the existing limits on connections still apply.</li>
+  <li><b>Retry plan.</b> A message that cannot be delivered is retried after 15 seconds, 30 seconds, 1, 2, 5 and then every 10 minutes, and given up after 7 days. The outbox that does this comes in step 5a-2.</li>
+</ul>
+<ul data-l="fa">
+  <li><b>همان جلسهٔ امن.</b> پیام داخل همان جلسهٔ رمزشده‌ای می‌رود که از قبل ثابت می‌کند چه کسی کیست. فقط مخاطب شناخته‌شده‌ای که کلیدش بخواند می‌تواند بفرستد؛ بقیه هنوز سکوت می‌بینند.</li>
+  <li><b>تأیید تک‌تک.</b> گیرنده پیام را ذخیره می‌کند و بعد تأیید می‌فرستد؛ فرستنده پیام بعدی را فقط بعد از آن می‌فرستد. پیامی که ذخیره شده ولی تأییدش گم شده دوباره فرستاده و فقط یک بار ذخیره می‌شود (هر پیام یک شناسهٔ تصادفی دارد).</li>
+  <li><b>هم‌اندازه.</b> هر frame تا مضرب ۲۵۶ بایت پر می‌شود، پس کسی که ترافیک رمزشده را می‌بیند «باشه» را از یک پاراگراف تشخیص نمی‌دهد (فقط دسته‌های درشت اندازه دیده می‌شود). پیام حداکثر ۴۰۹۶ بایت متن است؛ نویسه‌های کنترلی رد می‌شوند.</li>
+  <li><b>حد در برابر سوءاستفاده.</b> حداکثر ۲۵۶ پیام در هر جلسه، frameها سخت‌گیرانه بررسی می‌شوند (نوع غلط، padding غلط، UTF-8 خراب یا طول دروغ جلسه را تمام می‌کند)، و محدودیت‌های قبلی اتصال هنوز برقرارند.</li>
+  <li><b>برنامهٔ تلاش مجدد.</b> پیامی که نرسد بعد از ۱۵ ثانیه، ۳۰ ثانیه، ۱، ۲، ۵ دقیقه و بعد هر ۱۰ دقیقه دوباره امتحان می‌شود و بعد از ۷ روز رها می‌شود. صف ارسال که این کار را می‌کند در مرحلهٔ 5a-2 می‌آید.</li>
+</ul>
+<ul data-l="ckb">
+  <li><b>هەمان دانیشتنی پارێزراو.</b> پەیام لەناو هەمان دانیشتنی نهێنیکراودا دەڕوات کە پێشتر دەسەلمێنێت کێ کێیە. تەنها پەیوەندیکەرێکی ناسراو کە کلیلەکەی دەگونجێت دەتوانێت بنێرێت؛ هەموو کەسێکی تر هێشتا بێدەنگی دەبینێت.</li>
+  <li><b>پشتڕاستکردنەوەی یەک بە یەک.</b> وەرگر پەیامەکە هەڵدەگرێت و پاشان پشتڕاستکردنەوە دەنێرێت؛ نێرەر پەیامی دواتر تەنها دوای ئەوە دەنێرێت. پەیامێک کە هەڵگیراوە بەڵام پشتڕاستکردنەوەکەی ون بووە دووبارە دەنێردرێت و تەنها یەک جار هەڵدەگیرێت (هەر پەیامێک ناسنامەیەکی هەڕەمەکی هەیە).</li>
+  <li><b>هاوقەبارە.</b> هەر frameـێک بۆ چەند هێندەی ٢٥٦ بایت پڕ دەکرێت، بۆیە کەسێک کە هاتوچۆی نهێنیکراو دەبینێت «باشە» لە پەرەگرافێک جیا ناکاتەوە (تەنها پۆلە گەورەکانی قەبارە دەردەکەون). پەیام زۆرینە ٤٠٩٦ بایت دەقە؛ پیتی کۆنترۆڵ ڕەت دەکرێنەوە.</li>
+  <li><b>سنوور بەرامبەر خراپ بەکارهێنان.</b> زۆرینە ٢٥٦ پەیام لە هەر دانیشتنێک، frameـەکان بە توندی دەپشکنرێن (جۆری هەڵە، padding ی هەڵە، UTF-8ی تێکچوو یان درێژی درۆزن دانیشتنەکە تەواو دەکات)، و سنوورەکانی پێشووی پەیوەندی هێشتا ماون.</li>
+  <li><b>پلانی هەوڵدانەوە.</b> پەیامێک کە نەگات دوای ١٥ چرکە، ٣٠ چرکە، ١، ٢، ٥ خولەک و پاشان هەر ١٠ خولەک دووبارە تاقی دەکرێتەوە و دوای ٧ ڕۆژ وازی لێ دەهێنرێت. ڕیزی ناردن کە ئەمە دەکات لە قۆناغی 5a-2 دێت.</li>
+</ul>
+<div class="callout note"><span class="ic">i</span><div>
+  <p data-l="en"><b>Decisions made for the next steps.</b> (1) Receiving while the screen is locked: a switch that you turn on yourself, off by default. While it is on, the data key stays in memory so messages can arrive in the background; "Lock and stop" in the notification and Erase everything remove it at once. (2) The notification says only "New message", never a name or text. (3) The background service will use the Android type "specialUse", because the "dataSync" type has a time limit on Android 15 and Tor must stay connected.</p>
+  <p data-l="fa"><b>تصمیم‌هایی که برای مرحله‌های بعد گرفته شد.</b> (۱) دریافت وقتی صفحه قفل است: یک کلید که خودت روشن می‌کنی و پیش‌فرضش خاموش است. تا وقتی روشن است، کلید داده در حافظه می‌ماند تا پیام‌ها در پس‌زمینه برسند؛ «قفل و توقف» در اعلان و «پاک کردن همه چیز» آن را فوراً برمی‌دارند. (۲) اعلان فقط «پیام جدید» می‌گوید، هرگز نام یا متن. (۳) سرویس پس‌زمینه از نوع «specialUse» اندروید استفاده می‌کند، چون نوع «dataSync» در اندروید ۱۵ سقف زمانی دارد و Tor باید وصل بماند.</p>
+  <p data-l="ckb"><b>بڕیارەکان بۆ قۆناغەکانی دواتر.</b> (١) وەرگرتن کاتێک شاشە قفڵە: گۆڕکارێک کە خۆت دەیکەیتەوە و بنەڕەت کوژاوەیە. تا ئەو کاتەی کراوەیە، کلیلی داتا لە بیرگەدا دەمێنێتەوە تا پەیامەکان لە پاشبنەما بگەن؛ «قفڵ و وەستان» لە ئاگادارکردنەوەکە و «سڕینەوەی هەموو شتێک» دەستبەجێ لایدەبەن. (٢) ئاگادارکردنەوەکە تەنها «پەیامی نوێ» دەڵێت، هەرگیز ناو یان دەق. (٣) خزمەتگوزاری پاشبنەما جۆری «specialUse»ی ئەندرۆید بەکاردەهێنێت، چونکە جۆری «dataSync» لە ئەندرۆیدی ١٥ سنووری کاتی هەیە و Tor دەبێت پەیوەست بمێنێتەوە.</p>
+</div></div>
+<div class="cl" data-cl="step5a1">
+  <div class="cl-head"><b data-l="en">Step 5a-1 checks</b><b data-l="fa">بررسی‌های مرحلهٔ ۵a-1</b><b data-l="ckb">پشکنینەکانی قۆناغی ٥a-1</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset" data-i18n="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="p1"><span><span data-l="en">The build and the unit tests are green (117 pure tests, including full chat sessions over real sockets).</span><span data-l="fa">ساخت و unit testها سبز هستند (۱۱۷ تست، از جمله جلسه‌های کامل گفتگو روی سوکت واقعی).</span><span data-l="ckb">دروستکردن و unit testەکان سەوزن (١١٧ تێست، لەوانە دانیشتنی تەواوی گفتوگۆ لەسەر سۆکێتی ڕاستەقینە).</span></span></label>
+  <label class="chk"><input type="checkbox" data-id="p2"><span><span data-l="en">The app looks and works as before. Regression check: on both phones, Check connection on a contact still says Reachable (the handshake code changed a little).</span><span data-l="fa">برنامه مثل قبل به نظر می‌رسد و کار می‌کند. بررسی بازگشتی: روی هر دو گوشی «بررسی اتصال» روی مخاطب هنوز «در دسترس است» می‌گوید (کد handshake کمی عوض شده).</span><span data-l="ckb">ئەپەکە وەک پێشوو دەبینرێت و کار دەکات. پشکنینی گەڕانەوە: لەسەر هەردوو مۆبایل «پشکنینی پەیوەندی» لەسەر پەیوەندیکەر هێشتا دەڵێت «بەردەستە» (کۆدی handshake کەمێک گۆڕاوە).</span></span></label>
+</div>
+</section>
+
 <!-- ================= Checklist ================= -->
 <section id="checklist" data-title-en="Setup checklist" data-title-fa="چک‌لیست راه‌اندازی" data-title-ckb="لیستی پشکنینی ڕێکخستن"
   data-group-en="Verify" data-group-fa="بررسی" data-group-ckb="پشکنین" data-k="test checklist verify">
@@ -1409,7 +1449,7 @@ adb shell run-as org.pocketpad.app ls -la no_backup</code></pre></div>
     auto:        { fa: 'خودکار', ckb: 'خۆکار', en: 'Auto' },
     light:       { fa: 'روشن', ckb: 'ڕووناک', en: 'Light' },
     dark:        { fa: 'تیره', ckb: 'تاریک', en: 'Dark' },
-    sfoot:       { fa: 'مرحلهٔ ۴d · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٤d · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 4d · docs are updated together with the code' },
+    sfoot:       { fa: 'مرحلهٔ ۵a-1 · مستندات همراه کد به‌روز می‌شوند', ckb: 'قۆناغی ٥a-1 · بەڵگەکان لەگەڵ کۆد نوێ دەکرێنەوە', en: 'Step 5a-1 · docs are updated together with the code' },
     copy:        { fa: 'کپی', ckb: 'کۆپی', en: 'Copy' },
     copied:      { fa: 'کپی شد ✓', ckb: 'کۆپی کرا ✓', en: 'Copied ✓' },
     failed:      { fa: 'کپی نشد', ckb: 'کۆپی نەکرا', en: 'Copy failed' },

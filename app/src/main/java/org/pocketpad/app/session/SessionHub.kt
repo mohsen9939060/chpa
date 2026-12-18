@@ -55,7 +55,11 @@ class SessionHub private constructor(context: Context) {
                 },
                 commit = { decision, peer -> apply(decision, peer, repo) },
             )
-            if (result is ServerResult.Served && result.decision !is Decision.SelfTest) ContactEvents.notifyChanged()
+            if (result is ServerResult.Served) {
+                // Messages over this session come with the chat code; until then the keys are dropped.
+                result.transport.destroy()
+                if (result.decision !is Decision.SelfTest) ContactEvents.notifyChanged()
+            }
         }
     }
 
@@ -105,8 +109,9 @@ class SessionHub private constructor(context: Context) {
                 AddResult.AlreadyContact
             } else {
                 val target = ClientTarget(invite.onion, invite.noiseStatic, invite.identityKey)
-                when (dial(target, me, HelloKind.INVITE, invite.secret)) {
+                when (val reply = dial(target, me, HelloKind.INVITE, invite.secret)) {
                     is ClientResult.Accepted -> {
+                        reply.transport.destroy()
                         // The key came from the invitation shown in person, so the new contact starts as compared.
                         val added = repo.add(
                             name, invite.identityKey, invite.onion, invite.noiseStatic,
@@ -136,8 +141,11 @@ class SessionHub private constructor(context: Context) {
             if (contact == null || noise == null) {
                 CheckResult.NoKey
             } else {
-                when (dial(ClientTarget(contact.onion, noise, contact.identityKey), me, HelloKind.HELLO, null)) {
-                    is ClientResult.Accepted -> CheckResult.Reachable
+                when (val reply = dial(ClientTarget(contact.onion, noise, contact.identityKey), me, HelloKind.HELLO, null)) {
+                    is ClientResult.Accepted -> {
+                        reply.transport.destroy()
+                        CheckResult.Reachable
+                    }
                     ClientResult.NoAnswer -> CheckResult.NoAnswer
                     is ClientResult.Failed -> CheckResult.Failed
                 }
@@ -150,7 +158,9 @@ class SessionHub private constructor(context: Context) {
     fun selfTest(): Boolean {
         val onion = onions.currentOnion() ?: return false
         val result = withIdentity<Boolean>(onion) { me, _ ->
-            dial(ClientTarget(onion, me.noise.publicKey, me.identityKey), me, HelloKind.HELLO, null) is ClientResult.Accepted
+            val reply = dial(ClientTarget(onion, me.noise.publicKey, me.identityKey), me, HelloKind.HELLO, null)
+            if (reply is ClientResult.Accepted) reply.transport.destroy()
+            reply is ClientResult.Accepted
         }
         return result ?: false
     }

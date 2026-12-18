@@ -11,6 +11,7 @@ import org.pocketpad.app.noise.NoiseDh
 import org.pocketpad.app.noise.NoiseException
 import org.pocketpad.app.noise.NoiseFraming
 import org.pocketpad.app.noise.NoisePattern
+import org.pocketpad.app.noise.NoiseTransport
 
 /** Who we are in a session: identity key, chat key pair, our onion address and a way to sign with the identity. */
 class LocalIdentity(val identityKey: ByteArray, val noise: DhKeyPair, val onion: String, val signer: Signer)
@@ -22,8 +23,8 @@ class PeerInfo(val identityKey: ByteArray, val onion: String, val noiseStatic: B
 class ClientTarget(val onion: String, val noiseStatic: ByteArray, val identityKey: ByteArray)
 
 sealed interface ClientResult {
-    /** The responder accepted and proved it is the expected identity. */
-    class Accepted(val peer: PeerInfo) : ClientResult
+    /** The responder accepted and proved it is the expected identity. [transport] carries the encrypted messages that follow. */
+    class Accepted(val peer: PeerInfo, val transport: NoiseTransport) : ClientResult
 
     /** The connection ended without an answer: offline, or refused (a refusal is silence on purpose). */
     data object NoAnswer : ClientResult
@@ -33,7 +34,8 @@ sealed interface ClientResult {
 }
 
 sealed interface ServerResult {
-    class Served(val peer: PeerInfo, val decision: Decision) : ServerResult
+    /** [transport] carries the encrypted messages that may follow. Whoever does not use it must call destroy(). */
+    class Served(val peer: PeerInfo, val decision: Decision, val transport: NoiseTransport) : ServerResult
 
     /** Nothing was answered: unknown sender, bad message, refused or an error. */
     data object Dropped : ServerResult
@@ -79,8 +81,8 @@ object SessionHandshake {
             if (!parsed.block.verify(ed25519, Role.RESPONDER, responderNoise, me.noise.publicKey, ephemeral)) {
                 return ClientResult.Failed("Bad signature")
             }
-            hs.split().destroy()
-            return ClientResult.Accepted(PeerInfo(parsed.block.identityKey, parsed.block.onion, responderNoise))
+            val transport = hs.split()
+            return ClientResult.Accepted(PeerInfo(parsed.block.identityKey, parsed.block.onion, responderNoise), transport)
         } catch (e: NoiseException) {
             return ClientResult.Failed("Handshake failed")
         } catch (e: IOException) {
@@ -118,8 +120,8 @@ object SessionHandshake {
 
             val block = AuthBlock.create(Role.RESPONDER, me.identityKey, me.noise.publicKey, me.onion, peerNoise, peerEphemeral, me.signer)
             NoiseFraming.write(output, hs.writeMessage(Reply(block).encode()))
-            hs.split().destroy()
-            return ServerResult.Served(peer, decision)
+            val transport = hs.split()
+            return ServerResult.Served(peer, decision, transport)
         } catch (e: NoiseException) {
             return ServerResult.Dropped
         } catch (e: IOException) {

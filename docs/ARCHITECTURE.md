@@ -257,3 +257,21 @@ over Tor (replaces the PING listener), **4d** QR code (show and scan).
 - **Not verified**: a real camera (focus, light, glare) and the CameraX API surface until the first CI build.
 - 101 pure unit tests pass locally.
 
+## Step 5 plan and Step 5a-1 notes (D28, D29)
+
+Step 5 is split: **5a-1** message protocol (done), **5a-2** database version 3 (messages), outbox, chat screen, **5b** background service and notification,
+**5c** disappearing messages and "do not store".
+
+- **D28 Message protocol** (`chat` package, pure, 25 tests incl. sockets). Messages travel as transport frames of the same Noise IK session
+  (`SessionHandshake` now returns the `NoiseTransport`). Frame = type(1) | message: id(16) | sent time(8) | ttl seconds(4) | body length(2) | UTF-8 body;
+  ack: id(16); end marker. **Every frame is padded with zeros to a multiple of 256 bytes**; decoding accepts only canonical padding. Body at most 4096 bytes, plain
+  text (no control characters except newline and tab). The sender sends one message, waits for its ack, then sends the next; `ChatReceiver` stores via a
+  `MessageSink`, acknowledges duplicates again, stops without an ack when storing fails and accepts at most 256 messages per session.
+- **Retry** (`RetryPolicy`): delays 15 s, 30 s, 1, 2, 5, then 10 minutes; a message is given up after 7 days.
+- **D29 Background design, decided with the developer**: (a) receiving while locked is a **user-enabled switch, off by default**; while on, the data key stays in
+  memory (the UI lock still hides everything) so contacts can be checked and replies signed; the notification action "Lock and stop" and panic wipe clear it. A sealed
+  mailbox that works without the key was considered and postponed (new protocol). (b) The notification shows only **"New message"**. (c) Foreground service type
+  **`specialUse`** (declared with the matching permission and a manifest property): Android 14+ requires a declared type, and the documented `dataSync` type has a
+  time limit on Android 15, which does not fit a connection that must stay up; `remoteMessaging` is meant for moving text messages between a user's own devices.
+- 117 pure unit tests pass locally.
+

@@ -1,5 +1,12 @@
 # Changelog
 
+## Step 05a-1 - Message protocol (no visible change)
+- Chat frames (message, acknowledgement, end) inside the existing Noise session, every frame padded to 256-byte blocks.
+- Sender and receiver logic with one-by-one acknowledgements, duplicate handling, per-session limit and strict frame checks.
+- Retry schedule (15 s up to 10 min, give up after 7 days). The handshake now hands over its transport keys.
+- Decisions recorded for step 5b (user-enabled receiving while locked, generic notification, foreground service type specialUse).
+- 22 new tests (117 pure tests pass locally), including full chat sessions over real loopback sockets.
+
 ## Step 04d - QR code
 - The invitation is shown as a QR code (black on white, secure screen); "Add by invitation" has a "Scan QR code" button.
 - ZXing core for making and reading codes, CameraX for camera frames; no Google services. Camera permission asked only when scanning.
